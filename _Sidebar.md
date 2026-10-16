@@ -25,3 +25,8 @@
 - [🗺️ ROADMAP](ROADMAP)
 - [Defect Register (repo)](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md)
 - [Source docs (repo)](https://github.com/paulmann/RAGRAF/tree/main/docs)
+
+### 🔗 Links
+- [🌐 Website — ragraf.ru](https://ragraf.ru)
+- [📚 Documentation site (GitHub Pages)](https://paulmann.github.io/RAGRAF/)
+- [⭐ Repository](https://github.com/paulmann/RAGRAF)
