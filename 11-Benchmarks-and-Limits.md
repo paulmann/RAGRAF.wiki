@@ -107,3 +107,32 @@ Measured 2026-10-16 on the author's working tree — 648 files, 140 741 lines, l
 | Calls added by the CPG stage | 1 963 confirmed |
 | Full build | **74 s** — scan 1.0 s · AST 2.9 s · CPG **63 s** · lexvec 6.4 s |
 | Vector store | 3 956 vectors, 384 dims, norms not normalized (p50 3.52) |
+
+## Measured polygon (anonymised)
+
+Beyond the pilot, RAGRAF runs on the author's whole working polygon. The registry knows **28 corpora, 25 of them indexed** — 10 with the Joern CPG layer, 15 degraded without it. Below are the 16 corpora whose **revision record** was read on 2026-10-16, largest first; the totals come from those records, not from earlier prose.
+
+| Corpus | Kind | Files | Symbols | Edges | Mode |
+|---|---|---|---|---|---|
+| C-02 | PHP + JSON — web application | 2 722 | 32 761 | 355 192 | degraded |
+| C-04 | C# + JSON — service/desktop | 1 274 | 20 331 | 98 605 | degraded |
+| C-05 | PHP + Markdown — web application | 928 | 17 381 | 99 029 | full |
+| C-06 | Python + Markdown — service/tooling | 648 | 3 620 | 46 296 | full |
+| C-07 | Python + Markdown — service/tooling | 411 | 5 757 | 38 390 | full |
+| C-08 | PHP + JSON — web application | 297 | 4 498 | 56 106 | full |
+| C-09 | Markdown + PHP | 275 | 535 | 7 289 | degraded |
+| C-10 | Python + Markdown — service/tooling | 274 | 3 633 | 22 381 | full |
+| C-11 | Markdown + PHP | 257 | 2 290 | 27 128 | full |
+| C-15 | bash + Markdown | 115 | 1 188 | 13 164 | degraded |
+| C-18 | PowerShell + Markdown — automation toolkit | 81 | 324 | 4 214 | degraded |
+| C-19 | Markdown + JavaScript | 80 | 906 | 8 214 | full |
+| C-20 | PowerShell + Markdown — automation toolkit | 67 | 155 | 1 486 | degraded |
+| C-22 | bash + Markdown | 43 | 798 | 11 678 | degraded |
+| C-23 | Markdown + PowerShell | 37 | 167 | 1 184 | degraded |
+| C-24 | Markdown + bash | 18 | 184 | 1 515 | degraded |
+
+**Totals of the measured set:** 16 corpora · 7 527 files · 94 528 symbols · 791 871 edges · 86 790 chunks — 7 with the CPG layer, 9 without. Across all 28 registered corpora the registry records 62 350 files at their last index.
+
+**Anonymisation.** No project name, path, domain or hash appears in this table. Labels `C-01`…`C-28` are assigned by size, and only the author's private label map — kept outside this repository — resolves them. The `Kind` column is derived from each corpus's file-extension profile, never from its name. A corpus with no symbols is a registered or text-only corpus and is left out of the table.
+
+**A counting discrepancy worth knowing about.** For the *same* revision the corpus registry and the revision record disagree: `C-08` (rev-0004) — registry 8 721 symbols / 41 201 edges versus revision 4 498 / 56 106; `C-06` (rev-0156) — registry 13 800 / 45 361 versus revision 3 620 / 46 296. The table quotes the **revision's** counters, because those are what the answer envelope reports; the registry takes its numbers from a different aggregation path. The two are not interchangeable, and the cause of the difference is not located yet — the finding is registered as **E-10** in [`docs/DEFECTS.md`](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md), and corpus-level symbol and edge counts read from the registry are provisional until then.
