@@ -76,7 +76,7 @@ The fine-tuned model is perfect *because it was trained for exactly this*. An ar
 | Graph DB + Cypher/CPGQL | full expressiveness | the model cannot write valid queries (19–132/1278); a server to run; facts without an evidence contract |
 | Joern / CodeQL directly | real CPG, taint analysis | JVM/CodeQL weight; query language problem again; no freshness ledger; no fixed contract for an agent |
 
-**RAGRAF's position:** take the structural precision of a graph and the semantic reach of vectors, wrap them in a **fixed, verifiable, freshness-aware contract** of 22 operations, and store everything in files (SQLite) with zero services. The optional Joern layer adds interprocedural reach — and its absence is *reported*, never hidden.
+**RAGRAF's position:** take the structural precision of a graph and the semantic reach of vectors, wrap them in a **fixed, verifiable, freshness-aware contract** of 38 operations, and store everything in files (SQLite) with zero services. The optional Joern layer adds interprocedural reach — and its absence is *reported*, never hidden.
 
 ---
 

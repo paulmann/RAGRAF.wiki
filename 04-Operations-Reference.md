@@ -1,6 +1,6 @@
 # Operations Reference
 
-*All 22 facade operations, the answer envelope, and how to read it. Surface mapping: **22** facade `op_*` · **23** MCP tools (`ragraf_*` — adds `ensure`, omits `calibrate`) · **23** CLI `query` ops (adds `usage`, served via telemetry).*
+*All 38 facade operations, the answer envelope, and how to read it. Surface mapping, re-measured 2026-10-16: **38** facade `op_*` · **40** MCP tools (`ragraf_*`) · **39** CLI `query` ops (`OPS` in `cli.py`). Five tools have no facade operation of their own (`context`, `ensure`, `task`, `usage`, `use_project`); three facade operations are not exposed as tools (`calibrate`, `gate`, `task_set`).*
 
 ---
 

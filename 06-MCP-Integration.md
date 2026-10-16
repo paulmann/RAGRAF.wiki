@@ -35,7 +35,7 @@ Use the venv interpreter explicitly for reliability: `~/.ragraf/venv/Scripts/pyt
 
 > The config directory `config/` is machine-local and git-ignored by design — see [Configuration](07-Configuration).
 
-## 2. The 23 tools
+## 2. The 40 tools
 
 All tools are the facade operations (same names, same envelope), prefixed `ragraf_`:
 
@@ -141,7 +141,7 @@ Forbidden:
   python tools/ragraf-mcp.py --project config/mycorpus.yaml --agent probe
 ```
 
-Expect: `serverInfo` in response 1; 23 tools in response 2. Then in your client, first call of the session: `ragraf_index_status`.
+Expect: `serverInfo` in response 1; 40 tools in response 2. Then in your client, first call of the session: `ragraf_index_status`.
 
 ---
 

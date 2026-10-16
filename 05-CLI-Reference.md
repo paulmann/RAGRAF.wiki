@@ -1,6 +1,6 @@
 # CLI Reference
 
-*Exact surface of `ragraf` (console command after `pip install -e .`, or `python tools/ragraf.py`, or `scripts/ragraf.ps1`). Verified against `src/ragraf/cli.py` at revision `df7c1be`.*
+*Exact surface of `ragraf` (console command after `pip install -e .`, or `python tools/ragraf.py`, or `scripts/ragraf.ps1`). Re-measured against `src/ragraf/cli.py` on 2026-10-16: 14 subcommands, 39 `query` operation names.*
 
 ---
 
@@ -93,7 +93,7 @@ Call telemetry and effect estimate. `--agent-kind ∈ autoclaw · external · in
 
 ---
 
-## `query <op>` — the 23 facade operations
+## `query <op>` — the 38 facade operations (39 CLI names)
 
 ```
 ragraf -p <cfg> [--json] query <op> [text] [flags]

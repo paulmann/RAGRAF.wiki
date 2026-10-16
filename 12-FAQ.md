@@ -7,7 +7,7 @@
 ### General
 
 **What IS RAGRAF, in one sentence?**
-A local, file-based (SQLite) knowledge index of a codebase that answers an agent's navigation/structure/schema questions through 22 fixed operations — every fact with `file:line`, provenance and freshness marks. → [Home](Home)
+A local, file-based (SQLite) knowledge index of a codebase that answers an agent's navigation/structure/schema questions through 38 fixed operations — every fact with `file:line`, provenance and freshness marks. → [Home](Home)
 
 **Is it a RAG framework? A vector DB? An agent?**
 No, no, no. Vectors are one supplementary layer (FTS5 lexicon + graph are primary, P5). It answers; the agent edits. → [Problem Statement §6](01-Problem-Statement#6-scope--what-ragraf-is-not)
@@ -19,7 +19,7 @@ RAG + GRAph + Facts: retrieval-augmented graph of verifiable facts. (The product
 Zero services. Python 3.13+, ~2.5 GB environment, ~1 MB index per 1–2 source files, optional ~5–6 GB Joern layer, one 240 MB model download. No admin rights, no Docker, no DB server. → [Getting Started](02-Getting-Started#requirements)
 
 **Which languages?**
-16 tree-parsed (PHP, Python, JS, TS, Java, C#, C, C++, Ruby, Lua, Go, Perl, bash, PowerShell, CSS, HTML) + 10 text-attached (Markdown, SQL, YAML, JSON, TOML, INI, XML, RST, batch, text). PHP is the most battle-tested (the pilot); the CPG layer currently targets PHP via php2cpg. → [Configuration](07-Configuration#languages)
+16 tree-parsed (PHP, Python, JS, TS, Java, C#, C, C++, Ruby, Lua, Go, Perl, bash, PowerShell, CSS, HTML) + 11 text-attached (Markdown, SQL, YAML, JSON, TOML, INI, XML, RST, Rust, batch, text). PHP is the most battle-tested (the pilot); the CPG layer currently targets PHP via php2cpg. → [Configuration](07-Configuration#languages)
 
 ### Behavior
 
@@ -69,8 +69,8 @@ Release 1 was PHP-only by owner decision; the pilot corpora are PHP portals. The
 **The docs reference files I can't find (`AGENTS.md`, `tests/test_mcp.py`, …).**
 Known release defect (A-01…A-03 in the defect register): the public tree shipped with references to the author's private tooling. EN docs mark every such reference *(not shipped)*; publishing or excising them is roadmap R-REL-1. → [Defect Register](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md)
 
-**Docs said 17 operations, README says 22, MCP has 23. Which is right?**
-All — at different times/surfaces: the spec (release-1 scope) froze 17; the shipped facade has 22 `op_*`; MCP exposes 23 tools (adds `ensure`, omits `calibrate`); CLI `query` accepts 23 (adds `usage`). The EN docs carry sync notes. Defect B-01; single-source generation is roadmap R-DOC-2.
+**Docs said 17 operations, the README said 22, MCP had 23. Which is right?**
+All — different scopes and moments. The spec froze **17** for release 1 and keeps that number as history; the shipped facade implements **38** `op_*`; MCP exposes **40** tools (five without a facade operation of their own — `context`, `ensure`, `task`, `usage`, `use_project`; three facade operations are not tools — `calibrate`, `gate`, `task_set`); the CLI `query` accepts **39** names (`OPS`). Re-measured 2026-10-16; generating the reference from code is roadmap R-DOC-2.
 
 **How do I report a bug so it gets taken seriously?**
 The project's currency is a fact with a reference: reproducible command + output + revision + checksum. There's an issue template for exactly that. → [Contributing](13-Contributing)

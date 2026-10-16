@@ -86,3 +86,24 @@ The `Shell.php` «defect» (`curl_multi_remove_handle() expects 2 arguments, 4 g
 ---
 
 *Next: [FAQ →](12-FAQ)*
+
+## Shipped artifacts vs the author's run
+
+Two kinds of evidence live in this project, and they are labelled separately on purpose.
+
+* **Shipped and reproducible from this repository**: `bench/results/M2_rev-0012.json` (20 commits) and `M2_rev-0025.json` (8 commits) measure **M2 — impact-analysis completeness**: does the graph reach the files that were actually co-changed? Mean recall **0.771 → 0.917** at depth 3, median recall **1.0**, precision 0.072 → 0.020 (low by design — connectivity, not prediction), naive baseline **0.0**.
+* **Measured in the author's run, artifacts not shipped**: the navigation table above (28 → 14 calls, 92% first-query hit, 0 full-file reads). Roadmap `R-REL-1` tracks publishing those artifacts or annotating them where they are cited.
+
+## Dogfooding: RAGRAF indexes itself
+
+Measured 2026-10-16 on the author's working tree — 648 files, 140 741 lines, larger than the published subset:
+
+| Metric | Value |
+|---|---|
+| Revision / capability | `rev-0156` · `full` (Joern used) |
+| Symbols / edges | 3 620 / 46 296 (10 817 `stated`, 34 544 `derived`) |
+| Chunks / corpus | 3 417 chunks · 7.5 MB · 140 741 lines |
+| Files | 648 found, 513 fully parsed, 4 partial, **0 failed** |
+| Calls added by the CPG stage | 1 963 confirmed |
+| Full build | **74 s** — scan 1.0 s · AST 2.9 s · CPG **63 s** · lexvec 6.4 s |
+| Vector store | 3 956 vectors, 384 dims, norms not normalized (p50 3.52) |

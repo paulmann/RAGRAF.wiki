@@ -6,8 +6,8 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-23%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-22%20operations-success)](04-Operations-Reference)
+[![MCP tools](https://img.shields.io/badge/MCP-40%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-38%20operations-success)](04-Operations-Reference)
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 22 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 38 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Troubleshooting](10-Troubleshooting)** — recovery recipes
@@ -63,7 +63,7 @@
 
 ## What RAGRAF is, in one paragraph
 
-An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **22 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
+An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **38 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
 
 ## The headline numbers
 
@@ -105,7 +105,7 @@ Details and the TLS-inspection caveat: [Getting Started](02-Getting-Started#requ
 
 ```
 RAGRAF/
-├─ src/ragraf/          the core: facade (22 ops), MCP server (23 tools), CLI,
+├─ src/ragraf/          the core: facade (38 ops), MCP server (40 tools), CLI,
 │                       indexer, guard, drift ledger, three SQLite stores
 ├─ tools/               entry points: ragraf.py, ragraf-mcp.py, ragraf-admin.py
 ├─ scripts/             install.ps1 · install-joern.ps1 · ragraf.ps1

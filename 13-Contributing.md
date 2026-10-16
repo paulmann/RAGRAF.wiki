@@ -34,7 +34,7 @@ pip install -e .
 python tests/test_lang_routing.py                # 56 checks — portable suites run standalone
 ```
 
-Conventions (enforced by `tools/Invoke-ProjectDoctrine.ps1`, 14 checks):
+Conventions (enforced by `tools/Invoke-ProjectDoctrine.ps1`, 14 checks — 11 pass in the published subset, 3 report files absent from it, roadmap `R-REL-1`):
 
 | Rule | Detail |
 |---|---|
