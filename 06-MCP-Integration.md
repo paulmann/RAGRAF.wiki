@@ -35,9 +35,11 @@ Use the venv interpreter explicitly for reliability: `~/.ragraf/venv/Scripts/pyt
 
 > The config directory `config/` is machine-local and git-ignored by design — see [Configuration](07-Configuration).
 
-## 2. The 40 tools
+## 2. The 61 tools
 
-All tools are the facade operations (same names, same envelope), prefixed `ragraf_`:
+Most tools are the facade operations (same names, same envelope), prefixed `ragraf_`;
+**Measured mapping (2026-10-26):** 61 tools, 54 facade operations. 48 tools are their operation one-for-one; 13 tools stand on their own (`context`, `ensure`, `secret_delete`, `secret_grant`, `secret_list`, `secret_policy`, `secret_reveal`, `secret_revoke`, `secret_set`, `secret_show`, `task`, `usage`, `use_project`); 6 operations have no tool of their own (`ragraf_calibrate`, `ragraf_gate`, `ragraf_shared_index_publish`, `ragraf_shared_index_query`, `ragraf_shared_index_status`, `ragraf_task_set`). Paid-level tools appear only at the licence level that opens them (see the EULA in the repository).
+
 
 | Group | Tools |
 |---|---|
@@ -141,7 +143,7 @@ Forbidden:
   python tools/ragraf-mcp.py --project config/mycorpus.yaml --agent probe
 ```
 
-Expect: `serverInfo` in response 1; 40 tools in response 2. Then in your client, first call of the session: `ragraf_index_status`.
+Expect: `serverInfo` in response 1; 61 tools in response 2. Then in your client, first call of the session: `ragraf_index_status`.
 
 ---
 

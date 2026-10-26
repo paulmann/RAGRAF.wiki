@@ -1,6 +1,6 @@
 # Operations Reference
 
-*All 38 facade operations, the answer envelope, and how to read it. Surface mapping, re-measured 2026-10-16: **38** facade `op_*` · **40** MCP tools (`ragraf_*`) · **39** CLI `query` ops (`OPS` in `cli.py`). Five tools have no facade operation of their own (`context`, `ensure`, `task`, `usage`, `use_project`); three facade operations are not exposed as tools (`calibrate`, `gate`, `task_set`).*
+*The answer envelope and how to read it, plus the operations described below in detail (20 of 54). Surface mapping, re-measured 2026-10-26: **54** facade `op_*` · **61** MCP tools (`ragraf_*`) · **50** CLI `query` ops (`OPS` in `cli.py`). 13 tools have no facade operation of their own (`context`, `ensure`, `secret_delete`, `secret_grant`, `secret_list`, `secret_policy`, `secret_reveal`, `secret_revoke`, `secret_set`, `secret_show`, `task`, `usage`, `use_project`); 6 operations are not exposed as tools (`calibrate`, `gate`, `shared_index_publish`, `shared_index_query`, `shared_index_status`, `task_set`). The operations not described section by section are listed in the table at the end — the page does not claim coverage it does not have.*
 
 ---
 
@@ -144,3 +144,46 @@ Find-or-create-or-refresh a corpus by project directory; statuses `actual|reinde
 ---
 
 *Next: [CLI Reference →](05-CLI-Reference) · Agent-side usage: [MCP Integration →](06-MCP-Integration)*
+
+---
+
+## Operations not described above (34)
+
+One line each, quoted from the operation's own docstring — hence Russian, exactly as in the code. Parameters and reading rules are the same as for the operations above (same envelope, same `found`/`limits` discipline).
+
+| operation | what it answers |
+|---|---|
+| `attest_bundle` | Аттестация поставки: собрать подписанный набор или проверить готовый |
+| `broker_issue` | Выдача секрета по запросу: аренда со сроком, распорядителем и причиной |
+| `broker_rotate` | Плановая смена значения: `status` \| `plan` \| `run` |
+| `callees` | Кого вызывает |
+| `db_cross` | Сверка «код ↔ база»: что не сходится и кто что делает |
+| `db_drift` | Что изменилось: между ревизиями И между миграциями и базой (P1-4) |
+| `db_relations` | Связи таблицы: объявленные и выведенные по именам — раздельно |
+| `db_sample` | Пример строк таблицы: снимок с пометкой устаревания |
+| `db_schema` | Структура живых баз: таблицы, колонки, типы, индексы |
+| `db_table` | Одна таблица подробно: колонки, индексы, связи, скрытые поля |
+| `dead_code` | Файлы и подпрограммы без ссылок и вне достижимости (P1-2) |
+| `diff` | Что изменилось между ревизиями: файлы, символы, рёбра, регрессии |
+| `drift_ack` | Признание дельт: дописывание ack, БЕЗ удаления записи (ФТ-36) |
+| `duplicates` | Копии файлов: группы «одно имя с номерами» и байт-идентичные (P1-2) |
+| `entrypoints` | Точки входа и достижимость файлов (P1-2) |
+| `gate` | (§3.2). Решение гейта по вызову инструмента: allow / ask / deny |
+| `license_offline` | Офлайн-лицензия закрытого контура: заявка, выпуск, приёмка, перенос |
+| `neighbors` | Соседние контуры: готовая реализация того же стека |
+| `note` | Записать заметку о решении: короткое знание между сессиями |
+| `notes` | Прочитать заметки: по задаче и/или по подстроке текста |
+| `quality_diff` | Разбор расхождений между двумя прогонами качества |
+| `quality_prune` | Прореживание журнала прогонов качества: копия, подтверждение, номера |
+| `quality_suite` | Набор проверок индекса: размер чанков, сигнатуры, вектор, режим, разбор |
+| `route` | Маршрут: где лежат материалы и какой локальный индекс отвечает |
+| `search_multi` | Поиск «одним ответом»: несколько запросов, копии, кодировки (P1-1) |
+| `shared_index_publish` | Открыть/закрыть публикацию корпуса или изменить допуск клиента |
+| `shared_index_query` | Задать вопрос опубликованному индексу по адресу |
+| `shared_index_status` | Состояние публикации корпуса: открыт ли он для чтения и кто допущен |
+| `siem_export` | Выгрузка журналов во внешнюю SIEM после курсора |
+| `siem_test` | Пробная доставка в приёмник SIEM |
+| `sso_login` | Вход по OIDC: обмен кода авторизации и проверка id_token |
+| `sso_map_roles` | Отображение групп внешнего каталога на роли панели |
+| `task_set` | Назвать текущую задачу (`RAGRAF_TASK` без клиента) |
+| `task_stats` | (§3.4). Строка отчёта по задаче: чем подтверждена работа |

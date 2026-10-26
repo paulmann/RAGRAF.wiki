@@ -28,7 +28,7 @@
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 38 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 54 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Troubleshooting](10-Troubleshooting)** — recovery recipes
@@ -105,7 +105,7 @@ Details and the TLS-inspection caveat: [Getting Started](02-Getting-Started#requ
 
 ```
 RAGRAF/
-├─ src/ragraf/          the core: facade (38 ops), MCP server (40 tools), CLI,
+├─ src/ragraf/          the core: facade (54 ops), MCP server (61 tools), CLI,
 │                       indexer, guard, drift ledger, three SQLite stores
 ├─ tools/               entry points: ragraf.py, ragraf-mcp.py, ragraf-admin.py
 ├─ scripts/             install.ps1 · install-joern.ps1 · ragraf.ps1

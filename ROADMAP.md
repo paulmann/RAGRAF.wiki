@@ -14,7 +14,7 @@
 | **R-REL-1** | 🔴 P0 | M | **Close all 50 dead references**: publish the safe subset of referenced tools/tests (`check_admin.py`, `measure_safe_excludes.py`, `test_dedupe.py`, `test_mcp.py`, `bench_corpus.py`, …) as portable synthetic-fixture versions; excise or annotate the rest; remove the `AGENTS.md` row from the README doc table or ship a public `AGENTS.md`/`CONTRIBUTING.md` | A-01…A-04, B-07 |
 | **R-REL-2** | 🔴 P0 | S | **Tag `v0.1.0`** + GitHub Release with notes generated from this roadmap's P0 list; add `CHANGELOG.md` (Keep-a-Changelog); single-source the version (`importlib.metadata` fallback pattern) | G-02 |
 | **R-REL-3** | 🔴 P0 | S | **Publish the EN documentation tree** (this translation pass): README.md (EN primary) + README.ru.md (original), renumbered `docs/` without holes, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates | B-08, G-04 |
-| **R-DOC-1** | 🟠 P1 | S | Sync all doc counts to code: **38 facade ops / 40 MCP tools / 39 CLI query ops** everywhere. Re-measured 2026-10-16: README (EN + RU), ARCHITECTURE §7, SPECIFICATION, ACCEPTANCE, TZ, the article, the skill pages (EN + RU), this wiki and the `facade.py` / `mcp_server.py` docstrings were synced. Still to do: `vec_chunk` DDL framing, JDK 21 wording in historical documents | B-01, B-04, B-05, I-01 |
+| **R-DOC-1** | 🟠 P1 | S | Sync all doc counts to code: **38 facade ops / 40 MCP tools / 39 CLI query ops** everywhere. Re-measured 2026-10-16: `README.md` and `README.ru.md` (new «By the numbers» / «Проект в числах» section), `docs/implementation/INTEGRATION.md`, `docs/architecture/ARCHITECTURE.md` §7, `SPECIFICATION.md`, `ACCEPTANCE.md`, `TZ.md`, the article, the `ragraf-core` skill pages (EN + RU), the wiki, and the `facade.py` / `mcp_server.py` docstrings were synced. Still to do: `vec_chunk` DDL framing, JDK 21 wording in historical documents | B-01, B-04, B-05, I-01 |
 | **R-DOC-2** | 🟡 P2 | M | **Generate the operation reference from code**: docstring/schema harvest → `docs/operations.json` → rendered tables in README/wiki; CI fails on doc↔code drift (the project's own principle: facts, not memory) | B-01 permanently |
 | **R-DOC-3** | 🟡 P2 | S | `docs/README.md` index page + per-document «status» header (normative / historical / study), so a snapshot document like CPG_INTEGRATION §7 can't be mistaken for current state | B-06 |
 
@@ -73,7 +73,7 @@
 | ID | P | Effort | Item | Closes |
 |---|---|---|---|---|
 | **R-CI-1** | 🔴 P0 | M | **GitHub Actions**: `windows-latest` + `ubuntu-latest`, Python 3.13/3.14 matrix — syntax + BOM/CRLF lint, doctrine checker, 6 portable suites, `pip install -e .` smoke, `ragraf --version`, installer dry-run with `-SummaryJson`, PSScriptAnalyzer with the shipped settings. A product whose pitch is verifiability must verify itself on every commit | G-01 |
-| **R-T1** | 🟠 P1 | M | **MCP protocol suite** (shipped replacement for the referenced `test_mcp.py`): handshake, tools/list shape (40), envelope fields, notification silence (after R-CORE-4), error codes | H-01 |
+| **R-T1** | 🟠 P1 | M | **MCP protocol suite** (shipped replacement for the referenced `test_mcp.py`): handshake, tools/list shape (**40** tools at the measured revision, 3 resources + 2 prompts), envelope fields, notification silence (after R-CORE-4), error codes | H-01 |
 | **R-T2** | 🟠 P1 | M | **Admin server suite**: endpoints, token gate, validation rejections, backup creation on project-settings write, Host-check (after R-SEC-1) | H-01 |
 | **R-T3** | 🟡 P2 | M | **Pester suite for installers** with mocked process invocation: argument construction, timeout path, exit-code matrix, summary JSON schema | D-17 |
 | **R-T4** | 🟠 P1 | S | **Glob-case tests** on both platforms (fixtures with `Cache/` vs `cache/`) — gate for R-CORE-1 | E-01 |
@@ -107,6 +107,8 @@
 | **R-VIS-3** | **LSP bridge**: expose `symbol`/`references` as an LSP server so humans get the same verified facts in-IDE that agents get over MCP |
 | **R-VIS-4** | **Write-path**: `write_check` plans → generated migration skeletons with schema-diff evidence (still «RAGRAF answers, agent edits» — the answer just gets richer) |
 | **R-VIS-5** | **Confidence calibration as a service**: `calibrate` currently needs manual samples; semi-automate from git history (co-change vs edge presence), publishing calibration artifacts per corpus |
+| **R-VIS-6** | **Connectors to external systems** — removed from the licence subject on **2026-10-26** (it was a promise, not code: no launch contract, no external system to prove behaviour on). Returns only together with a launch contract (endpoint, permissions, retries) **and** a live external system on which the behaviour is demonstrated. Reserved operations: `connector_list`, `connector_run` (`src/ragraf/edition_baseline.json` → `roadmap`) |
+| **R-VIS-7** | **Fleet management** — removed from the licence subject on **2026-10-26** (there is no settings-delivery channel and no fleet of registered installs to manage). Returns only together with a signed settings-delivery channel **and** a fleet of registered installs. Reserved operations: `fleet_status`, `fleet_apply` (`src/ragraf/edition_baseline.json` → `roadmap`) |
 
 ---
 
