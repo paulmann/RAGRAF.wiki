@@ -41,7 +41,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 54 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 67 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Claude Code plugin](14-Claude-Code-Plugin)** — one-command install: MCP, hooks, skill, commands
