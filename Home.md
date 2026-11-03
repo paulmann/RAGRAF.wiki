@@ -5,11 +5,24 @@
 
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-40%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-38%20operations-success)](04-Operations-Reference)
+[![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
+[![MCP tools](https://img.shields.io/badge/MCP-74%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-67%20operations-success)](04-Operations-Reference)
+[![Version](https://img.shields.io/badge/version-0.5.6-informational)](https://github.com/paulmann/RAGRAF/releases)
 
 ---
+
+## 🔌 Use it from Claude Code
+
+```text
+/plugin marketplace add paulmann/RAGRAF
+/plugin install ragraf@ragraf
+```
+
+One command brings the MCP server, four hooks (session facts, task label, gate before file
+search, per-task usage line), the `ragraf-core` skill and two slash commands. The plugin is
+the **Community** edition: nothing to license, nothing leaves the machine. Details —
+**[14 · Claude Code Plugin](14-Claude-Code-Plugin)**.
 
 ## Start here
 
@@ -31,7 +44,8 @@
 1. **[Operations Reference](04-Operations-Reference)** — all 54 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
-4. **[Troubleshooting](10-Troubleshooting)** — recovery recipes
+4. **[Claude Code plugin](14-Claude-Code-Plugin)** — one-command install: MCP, hooks, skill, commands
+5. **[Troubleshooting](10-Troubleshooting)** — recovery recipes
 
 </td>
 </tr>

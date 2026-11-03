@@ -1,6 +1,10 @@
 # Operations Reference
 
+<<<<<<< HEAD
 *The answer envelope and how to read it, plus the operations described below in detail (20 of 54). Surface mapping, re-measured 2026-10-26: **54** facade `op_*` · **61** MCP tools (`ragraf_*`) · **50** CLI `query` ops (`OPS` in `cli.py`). 13 tools have no facade operation of their own (`context`, `ensure`, `secret_delete`, `secret_grant`, `secret_list`, `secret_policy`, `secret_reveal`, `secret_revoke`, `secret_set`, `secret_show`, `task`, `usage`, `use_project`); 6 operations are not exposed as tools (`calibrate`, `gate`, `shared_index_publish`, `shared_index_query`, `shared_index_status`, `task_set`). The operations not described section by section are listed in the table at the end — the page does not claim coverage it does not have.*
+=======
+*All 67 facade operations, the answer envelope, and how to read it. Surface mapping, re-measured 2026-11-03: **67** facade `op_*` · **40** MCP tools (`ragraf_*`) · **39** CLI `query` ops (`OPS` in `cli.py`). Five tools have no facade operation of their own (`context`, `ensure`, `task`, `usage`, `use_project`); three facade operations are not exposed as tools (`calibrate`, `gate`, `task_set`).*
+>>>>>>> 915f2c9 (Вики: страница плагина Claude Code, издание Community, числа поверхности 0.5.6)
 
 ---
 

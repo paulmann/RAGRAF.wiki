@@ -148,3 +148,21 @@ Expect: `serverInfo` in response 1; 61 tools in response 2. Then in your client,
 ---
 
 *Next: [Configuration →](07-Configuration)*
+
+## Claude Code: install as a plugin
+
+Claude Code 2.1.316 installs the whole integration — MCP server, four hooks, the skill and
+two slash commands — from a marketplace that lives in this repository:
+
+```text
+/plugin marketplace add paulmann/RAGRAF
+/plugin install ragraf@ragraf
+```
+
+No `.mcp.json` editing and no manual hook wiring. Note the tool names: a plugin server is
+mounted as `mcp__plugin_ragraf_ragraf__ragraf_<tool>`, while a server registered directly in
+`~/.claude.json` is `mcp__ragraf__ragraf_<tool>`; the gate and the skill understand both.
+What the hooks do, the token cost and the boundaries are on
+[14 · Claude Code Plugin](14-Claude-Code-Plugin); the manual route is
+`docs/03_implementation/CLAUDE_CODE_INTEGRATION.md`.
+

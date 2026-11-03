@@ -15,6 +15,7 @@
 - [07 · Configuration](07-Configuration)
 - [08 · CPG & Joern Layer](08-CPG-Joern-Layer)
 - [09 · Admin Panel](09-Admin-Panel)
+- [14 · Claude Code Plugin](14-Claude-Code-Plugin)
 
 ### 🔧 Maintain
 - [10 · Troubleshooting](10-Troubleshooting)
@@ -27,6 +28,6 @@
 - [Source docs (repo)](https://github.com/paulmann/RAGRAF/tree/main/docs)
 
 ### 🔗 Links
-- [🌐 Website — ragraf.ru](https://ragraf.ru)
+- [🌐 Website — ragraf.ru](https://raggraf.com)
 - [📚 Documentation site (GitHub Pages)](https://paulmann.github.io/RAGRAF/)
 - [⭐ Repository](https://github.com/paulmann/RAGRAF)
