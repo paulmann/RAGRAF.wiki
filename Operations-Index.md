@@ -96,3 +96,16 @@ Every one of the 76 pages has the same seven parts, in the same order, so that a
 Two rules hold on every page. A fact that cannot be read from the code is not written: if the result keys are built at runtime, the page says so instead of guessing. And every page names its source, because a claim without a reference is a guess.
 
 Codes in brackets inside the one-line answers — `FT-11`, `P1-1`, `U1`, `NFR-6`, `R-PERF-1` — are requirement, plan and roadmap identifiers of this project. They are kept verbatim, exactly as they stand in the reference table, so that a sentence on a page can be traced back to the document that asked for it; they are not shortcuts a reader is expected to decode from memory.
+
+## Keeping these pages current
+
+The 76 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `python tools/build-op-data.py --out op-data.json` | reads the signatures, the MCP annotations, the edition baseline and the reference table into one file |
+| 2 | `python tools/build-wiki-ops.py` | regenerates the 76 pages, the A–Z index, the hub links and the sidebar entry |
+| 3 | `python tools/check-wiki-ops.py` | 76/76 pages, seven parts in order, previous/next chains whole, names matching the surface |
+| 4 | `python tools/check-wiki-links.py` | every internal link resolves, every external one answers |
+
+The generator lives outside the repository, next to the other documentation tools, because the wiki is a separate git repository: the clone is `RAGRAF.wiki`, the generator runs over it from the project workspace.

@@ -31,6 +31,10 @@ Every answer carries a `limits` field, and it is never empty when a boundary exi
 
 The boundary of the whole **Navigation and reading** group is stated once, on the [reference page](04-Operations-Reference#navigation-and-reading). It is a sentence about the group, so it is not repeated here as if it were a sentence about `symbol`.
 
+**But one sentence of it is about this operation**, and it applies to every call of `symbol`:
+
+> A symbol is found by name, so a rename without reindexing yields the old picture.
+
 ## Around this group
 
 ← previous in the group: [`search_multi`](op-search_multi)

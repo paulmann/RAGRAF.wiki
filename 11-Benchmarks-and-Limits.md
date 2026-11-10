@@ -70,7 +70,7 @@ One feature (`/agreements/` document flow), 46 logged operation calls, 0 runtime
 | Limitation | Detail | Roadmap |
 |---|---|---|
 | CFG/DFG extracted, not merged | 444 464 control-flow + 930 567 data-flow edges sit in the export; only **calls** (540–603 confirmed) merge into the graph | R-CPG-2 |
-| `slice` ≠ true PDG slice | traversal over confirmed call links | R-CPG-2 |
+| [`slice`](op-slice) ≠ true PDG slice | traversal over confirmed call links | R-CPG-2 |
 | Vectors unnormalized at rest | exact cosine computed at query time (works, costs) | R-PERF-4 |
 | Hybrid search up to 1 s | query embedding computed per call; no cache | R-PERF-3 |
 | Verifiability 24.4% overall | 100% on code operations; `schema` has no lines by nature | accepted property, not a bug |

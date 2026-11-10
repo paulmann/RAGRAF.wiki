@@ -75,7 +75,7 @@ totals:     193 442 meaningful vertices · 3 348 516 edges (444 464 CFG, 930 567
 
 ## Degradation matrix
 
-| Condition | capability | `slice` | Everything else |
+| Condition | capability | [`slice`](op-slice) | Everything else |
 |---|---|---|---|
 | Joern+JDK+php present, export parsed | `full` | works | works |
 | Joern missing / JVM broken / timeout / OOM | `degraded` | refuses, exit 3, reason in `index_status` stage `cpg` | works |

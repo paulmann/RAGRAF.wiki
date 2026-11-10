@@ -150,20 +150,22 @@ ragraf -p <cfg> [--json] query <op> [text] [flags]
 
 Grouping below is ours; the names are exactly the ones the parser accepts.
 
+Each name below links to its own page, where the parameters and the boundaries of that operation are written out; the alphabetical list is on [Operations A–Z](Operations-Index).
+
 | Group | Names |
 |---|---|
-| Navigation | `search` · `search_multi` · `symbol` · `references` · `callers` · `callees` · `impact` · `slice` · `edge_evidence` · `neighbors` · `route` |
-| Code and structure | `code` · `live_read` · `repo_map` · `schema` · `table_usage` · `routes` · `duplicates` · `entrypoints` · `dead_code` · `class_usage` · `policy_trace` · `write_check` · `excludes` |
-| Index state | `index_status` · `freshness` · `catalog` · `usage` · `calibrate` · `preflight` · `gate` · `task_stats` · `task_set` |
-| Drift and memory | `drift_report` · `drift_ack` · `diff` · `note` · `notes` |
-| Live databases | `db_schema` · `db_table` · `db_relations` · `db_sample` · `db_drift` · `db_cross` · `contract_drift` |
-| Documents | `doc_search` · `doc_search_levels` · `doc_get` · `doc_status` · `doc_validate` · `doc_ocr` · `doc_asof` |
-| Provenance | `dependents` · `stale_cascade` |
-| Document graph | `entity_neighbors` · `doc_relations` · `themes` · `global_overview` |
-| Quality loop | `quality_suite` · `quality_diff` · `quality_pair` · `quality_trace` · `quality_prune` |
-| Contract pins | `contract_pin_status` · `contract_pin_approve` |
-| External access | `sso_login` · `sso_map_roles` · `siem_export` · `siem_test` |
-| Closed loop | `license_offline` · `attest_bundle` |
+| Navigation | [`search`](op-search) · [`search_multi`](op-search_multi) · [`symbol`](op-symbol) · [`references`](op-references) · [`callers`](op-callers) · [`callees`](op-callees) · [`impact`](op-impact) · [`slice`](op-slice) · [`edge_evidence`](op-edge_evidence) · [`neighbors`](op-neighbors) · [`route`](op-route) |
+| Code and structure | [`code`](op-code) · [`live_read`](op-live_read) · [`repo_map`](op-repo_map) · [`schema`](op-schema) · [`table_usage`](op-table_usage) · [`routes`](op-routes) · [`duplicates`](op-duplicates) · [`entrypoints`](op-entrypoints) · [`dead_code`](op-dead_code) · [`class_usage`](op-class_usage) · [`policy_trace`](op-policy_trace) · [`write_check`](op-write_check) · [`excludes`](op-excludes) |
+| Index state | [`index_status`](op-index_status) · [`freshness`](op-freshness) · [`catalog`](op-catalog) · `usage` · [`calibrate`](op-calibrate) · [`preflight`](op-preflight) · [`gate`](op-gate) · [`task_stats`](op-task_stats) · [`task_set`](op-task_set) |
+| Drift and memory | [`drift_report`](op-drift_report) · [`drift_ack`](op-drift_ack) · [`diff`](op-diff) · [`note`](op-note) · [`notes`](op-notes) |
+| Live databases | [`db_schema`](op-db_schema) · [`db_table`](op-db_table) · [`db_relations`](op-db_relations) · [`db_sample`](op-db_sample) · [`db_drift`](op-db_drift) · [`db_cross`](op-db_cross) · [`contract_drift`](op-contract_drift) |
+| Documents | [`doc_search`](op-doc_search) · [`doc_search_levels`](op-doc_search_levels) · [`doc_get`](op-doc_get) · [`doc_status`](op-doc_status) · [`doc_validate`](op-doc_validate) · [`doc_ocr`](op-doc_ocr) · [`doc_asof`](op-doc_asof) |
+| Provenance | [`dependents`](op-dependents) · [`stale_cascade`](op-stale_cascade) |
+| Document graph | [`entity_neighbors`](op-entity_neighbors) · [`doc_relations`](op-doc_relations) · [`themes`](op-themes) · [`global_overview`](op-global_overview) |
+| Quality loop | [`quality_suite`](op-quality_suite) · [`quality_diff`](op-quality_diff) · [`quality_pair`](op-quality_pair) · [`quality_trace`](op-quality_trace) · [`quality_prune`](op-quality_prune) |
+| Contract pins | [`contract_pin_status`](op-contract_pin_status) · [`contract_pin_approve`](op-contract_pin_approve) |
+| External access | [`sso_login`](op-sso_login) · [`sso_map_roles`](op-sso_map_roles) · [`siem_export`](op-siem_export) · [`siem_test`](op-siem_test) |
+| Closed loop | [`license_offline`](op-license_offline) · [`attest_bundle`](op-attest_bundle) |
 
 The flags below are the `query` parser's full set, split by what they do. In the **Ops** column, `—` means the help does not tie the flag to a particular operation: the parser accepts the flag for `query` as a whole, and each operation then validates its own subset — a wrong `--mode` for the operation is a usage error, not a silent substitution.
 

@@ -129,71 +129,73 @@ Without an agent RAGRAF works as an ordinary command — `ragraf ensure`, `ragra
 
 ## 4. Tool → operation
 
+The operation column links to the page of that operation; the tool column is the name the agent passes. The 76 operation pages are indexed on [Operations A–Z](Operations-Index).
+
 **Measured surface: 83 tools, 76 facade operations.** 70 tools are their operation one-for-one, the remaining 13 stand on their own (§5), and 6 operations have no tool of their own (§6). Paid-level tools appear only at the licence level that opens them.
 
 | Tool | Facade operation | Hint | Required parameters |
 |---|---|---|---|
-| `ragraf_attest_bundle` | `attest_bundle` | changes state | — |
-| `ragraf_broker_issue` | `broker_issue` | changes state | `secret` |
-| `ragraf_broker_rotate` | `broker_rotate` | changes state (destructive) | — |
-| `ragraf_callees` | `callees` | read-only | `fqn` |
-| `ragraf_callers` | `callers` | read-only | `fqn` |
-| `ragraf_catalog` | `catalog` | read-only | — |
-| `ragraf_class_usage` | `class_usage` | read-only | — |
-| `ragraf_code` | `code` | read-only | — |
-| `ragraf_compact` | `compact` | changes state (destructive) | — |
+| `ragraf_attest_bundle` | [`attest_bundle`](op-attest_bundle) | changes state | — |
+| `ragraf_broker_issue` | [`broker_issue`](op-broker_issue) | changes state | `secret` |
+| `ragraf_broker_rotate` | [`broker_rotate`](op-broker_rotate) | changes state (destructive) | — |
+| `ragraf_callees` | [`callees`](op-callees) | read-only | `fqn` |
+| `ragraf_callers` | [`callers`](op-callers) | read-only | `fqn` |
+| `ragraf_catalog` | [`catalog`](op-catalog) | read-only | — |
+| `ragraf_class_usage` | [`class_usage`](op-class_usage) | read-only | — |
+| `ragraf_code` | [`code`](op-code) | read-only | — |
+| `ragraf_compact` | [`compact`](op-compact) | changes state (destructive) | — |
 | `ragraf_context` | — (own tool) | read-only | — |
-| `ragraf_contract_drift` | `contract_drift` | read-only | — |
-| `ragraf_contract_pin_approve` | `contract_pin_approve` | changes state | — |
-| `ragraf_contract_pin_status` | `contract_pin_status` | read-only | — |
-| `ragraf_db_cross` | `db_cross` | read-only | — |
-| `ragraf_db_drift` | `db_drift` | read-only | — |
-| `ragraf_db_relations` | `db_relations` | read-only | `table` |
-| `ragraf_db_sample` | `db_sample` | read-only | `table` |
-| `ragraf_db_schema` | `db_schema` | read-only | — |
-| `ragraf_db_table` | `db_table` | read-only | `table` |
-| `ragraf_dead_code` | `dead_code` | read-only | — |
-| `ragraf_dependents` | `dependents` | read-only | — |
-| `ragraf_diff` | `diff` | read-only | — |
-| `ragraf_doc_asof` | `doc_asof` | read-only | `query`, `date` |
-| `ragraf_doc_get` | `doc_get` | read-only | `locator` |
-| `ragraf_doc_ocr` | `doc_ocr` | read-only | — |
-| `ragraf_doc_relations` | `doc_relations` | read-only | — |
-| `ragraf_doc_search` | `doc_search` | read-only | `query` |
-| `ragraf_doc_search_levels` | `doc_search_levels` | read-only | `query` |
-| `ragraf_doc_status` | `doc_status` | read-only | — |
-| `ragraf_doc_validate` | `doc_validate` | read-only | — |
-| `ragraf_drift_ack` | `drift_ack` | changes state | `entry_ids` |
-| `ragraf_drift_report` | `drift_report` | read-only | — |
-| `ragraf_duplicates` | `duplicates` | read-only | — |
-| `ragraf_edge_evidence` | `edge_evidence` | read-only | `fqn` |
+| `ragraf_contract_drift` | [`contract_drift`](op-contract_drift) | read-only | — |
+| `ragraf_contract_pin_approve` | [`contract_pin_approve`](op-contract_pin_approve) | changes state | — |
+| `ragraf_contract_pin_status` | [`contract_pin_status`](op-contract_pin_status) | read-only | — |
+| `ragraf_db_cross` | [`db_cross`](op-db_cross) | read-only | — |
+| `ragraf_db_drift` | [`db_drift`](op-db_drift) | read-only | — |
+| `ragraf_db_relations` | [`db_relations`](op-db_relations) | read-only | `table` |
+| `ragraf_db_sample` | [`db_sample`](op-db_sample) | read-only | `table` |
+| `ragraf_db_schema` | [`db_schema`](op-db_schema) | read-only | — |
+| `ragraf_db_table` | [`db_table`](op-db_table) | read-only | `table` |
+| `ragraf_dead_code` | [`dead_code`](op-dead_code) | read-only | — |
+| `ragraf_dependents` | [`dependents`](op-dependents) | read-only | — |
+| `ragraf_diff` | [`diff`](op-diff) | read-only | — |
+| `ragraf_doc_asof` | [`doc_asof`](op-doc_asof) | read-only | `query`, `date` |
+| `ragraf_doc_get` | [`doc_get`](op-doc_get) | read-only | `locator` |
+| `ragraf_doc_ocr` | [`doc_ocr`](op-doc_ocr) | read-only | — |
+| `ragraf_doc_relations` | [`doc_relations`](op-doc_relations) | read-only | — |
+| `ragraf_doc_search` | [`doc_search`](op-doc_search) | read-only | `query` |
+| `ragraf_doc_search_levels` | [`doc_search_levels`](op-doc_search_levels) | read-only | `query` |
+| `ragraf_doc_status` | [`doc_status`](op-doc_status) | read-only | — |
+| `ragraf_doc_validate` | [`doc_validate`](op-doc_validate) | read-only | — |
+| `ragraf_drift_ack` | [`drift_ack`](op-drift_ack) | changes state | `entry_ids` |
+| `ragraf_drift_report` | [`drift_report`](op-drift_report) | read-only | — |
+| `ragraf_duplicates` | [`duplicates`](op-duplicates) | read-only | — |
+| `ragraf_edge_evidence` | [`edge_evidence`](op-edge_evidence) | read-only | `fqn` |
 | `ragraf_ensure` | — (own tool) | changes state | — |
-| `ragraf_entity_neighbors` | `entity_neighbors` | read-only | `entity` |
-| `ragraf_entrypoints` | `entrypoints` | read-only | — |
-| `ragraf_excludes` | `excludes` | changes state | — |
-| `ragraf_freshness` | `freshness` | changes state | — |
-| `ragraf_global_overview` | `global_overview` | read-only | — |
-| `ragraf_impact` | `impact` | read-only | `target` |
-| `ragraf_index_status` | `index_status` | read-only | — |
-| `ragraf_license_offline` | `license_offline` | changes state | — |
-| `ragraf_live_read` | `live_read` | read-only | `path` |
-| `ragraf_neighbors` | `neighbors` | read-only | — |
-| `ragraf_note` | `note` | changes state | `text` |
-| `ragraf_notes` | `notes` | read-only | — |
-| `ragraf_policy_trace` | `policy_trace` | read-only | `symbol` |
-| `ragraf_preflight` | `preflight` | read-only | — |
-| `ragraf_quality_diff` | `quality_diff` | read-only | — |
-| `ragraf_quality_pair` | `quality_pair` | read-only | — |
-| `ragraf_quality_prune` | `quality_prune` | changes state (destructive) | — |
-| `ragraf_quality_suite` | `quality_suite` | changes state | — |
-| `ragraf_quality_trace` | `quality_trace` | changes state | — |
-| `ragraf_references` | `references` | read-only | `fqn` |
-| `ragraf_repo_map` | `repo_map` | read-only | — |
-| `ragraf_route` | `route` | read-only | `query` |
-| `ragraf_routes` | `routes` | read-only | — |
-| `ragraf_schema` | `schema` | read-only | — |
-| `ragraf_search` | `search` | read-only | `query` |
-| `ragraf_search_multi` | `search_multi` | read-only | `queries` |
+| `ragraf_entity_neighbors` | [`entity_neighbors`](op-entity_neighbors) | read-only | `entity` |
+| `ragraf_entrypoints` | [`entrypoints`](op-entrypoints) | read-only | — |
+| `ragraf_excludes` | [`excludes`](op-excludes) | changes state | — |
+| `ragraf_freshness` | [`freshness`](op-freshness) | changes state | — |
+| `ragraf_global_overview` | [`global_overview`](op-global_overview) | read-only | — |
+| `ragraf_impact` | [`impact`](op-impact) | read-only | `target` |
+| `ragraf_index_status` | [`index_status`](op-index_status) | read-only | — |
+| `ragraf_license_offline` | [`license_offline`](op-license_offline) | changes state | — |
+| `ragraf_live_read` | [`live_read`](op-live_read) | read-only | `path` |
+| `ragraf_neighbors` | [`neighbors`](op-neighbors) | read-only | — |
+| `ragraf_note` | [`note`](op-note) | changes state | `text` |
+| `ragraf_notes` | [`notes`](op-notes) | read-only | — |
+| `ragraf_policy_trace` | [`policy_trace`](op-policy_trace) | read-only | `symbol` |
+| `ragraf_preflight` | [`preflight`](op-preflight) | read-only | — |
+| `ragraf_quality_diff` | [`quality_diff`](op-quality_diff) | read-only | — |
+| `ragraf_quality_pair` | [`quality_pair`](op-quality_pair) | read-only | — |
+| `ragraf_quality_prune` | [`quality_prune`](op-quality_prune) | changes state (destructive) | — |
+| `ragraf_quality_suite` | [`quality_suite`](op-quality_suite) | changes state | — |
+| `ragraf_quality_trace` | [`quality_trace`](op-quality_trace) | changes state | — |
+| `ragraf_references` | [`references`](op-references) | read-only | `fqn` |
+| `ragraf_repo_map` | [`repo_map`](op-repo_map) | read-only | — |
+| `ragraf_route` | [`route`](op-route) | read-only | `query` |
+| `ragraf_routes` | [`routes`](op-routes) | read-only | — |
+| `ragraf_schema` | [`schema`](op-schema) | read-only | — |
+| `ragraf_search` | [`search`](op-search) | read-only | `query` |
+| `ragraf_search_multi` | [`search_multi`](op-search_multi) | read-only | `queries` |
 | `ragraf_secret_delete` | — (own tool) | changes state (destructive) | `name` |
 | `ragraf_secret_grant` | — (own tool) | changes state | `name` |
 | `ragraf_secret_list` | — (own tool) | read-only | — |
@@ -202,20 +204,20 @@ Without an agent RAGRAF works as an ordinary command — `ragraf ensure`, `ragra
 | `ragraf_secret_revoke` | — (own tool) | changes state | `name`, `agents` |
 | `ragraf_secret_set` | — (own tool) | changes state | `name`, `value` |
 | `ragraf_secret_show` | — (own tool) | read-only | `name` |
-| `ragraf_siem_export` | `siem_export` | changes state | — |
-| `ragraf_siem_test` | `siem_test` | changes state | — |
-| `ragraf_slice` | `slice` | read-only | `fqn` |
-| `ragraf_sso_login` | `sso_login` | changes state | — |
-| `ragraf_sso_map_roles` | `sso_map_roles` | read-only | — |
-| `ragraf_stale_cascade` | `stale_cascade` | changes state | — |
-| `ragraf_symbol` | `symbol` | read-only | `name` |
-| `ragraf_table_usage` | `table_usage` | read-only | `table` |
+| `ragraf_siem_export` | [`siem_export`](op-siem_export) | changes state | — |
+| `ragraf_siem_test` | [`siem_test`](op-siem_test) | changes state | — |
+| `ragraf_slice` | [`slice`](op-slice) | read-only | `fqn` |
+| `ragraf_sso_login` | [`sso_login`](op-sso_login) | changes state | — |
+| `ragraf_sso_map_roles` | [`sso_map_roles`](op-sso_map_roles) | read-only | — |
+| `ragraf_stale_cascade` | [`stale_cascade`](op-stale_cascade) | changes state | — |
+| `ragraf_symbol` | [`symbol`](op-symbol) | read-only | `name` |
+| `ragraf_table_usage` | [`table_usage`](op-table_usage) | read-only | `table` |
 | `ragraf_task` | — (own tool) | changes state | — |
-| `ragraf_task_stats` | `task_stats` | read-only | — |
-| `ragraf_themes` | `themes` | read-only | — |
+| `ragraf_task_stats` | [`task_stats`](op-task_stats) | read-only | — |
+| `ragraf_themes` | [`themes`](op-themes) | read-only | — |
 | `ragraf_usage` | — (own tool) | read-only | — |
 | `ragraf_use_project` | — (own tool) | changes state | `project` |
-| `ragraf_write_check` | `write_check` | read-only | `table` |
+| `ragraf_write_check` | [`write_check`](op-write_check) | read-only | `table` |
 
 **There is no graph-query tool and there will be none** (FT-15). An attempt to pass `MATCH ... RETURN` is rejected with JSON-RPC `-32602`.
 

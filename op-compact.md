@@ -30,6 +30,10 @@ Every answer carries a `limits` field, and it is never empty when a boundary exi
 
 The boundary of the whole **Corpus administration** group is stated once, on the [reference page](04-Operations-Reference#corpus-administration). It is a sentence about the group, so it is not repeated here as if it were a sentence about `compact`.
 
+**But one sentence of it is about this operation**, and it applies to every call of `compact`:
+
+> Service operations change the state of the store, not the knowledge about the code: `compact` does not make the index fresher.
+
 ## Around this group
 
 ← previous in the group: [`index_status`](op-index_status)
