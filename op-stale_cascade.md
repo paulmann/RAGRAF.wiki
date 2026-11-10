@@ -38,8 +38,8 @@ The boundary of the whole **Provenance and staleness** group is stated once, on 
 
 → this is the last operation of the group
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Provenance and staleness](04-Operations-Reference#provenance-and-staleness)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Provenance and staleness](04-Operations-Reference#provenance-and-staleness)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_stale_cascade` in `src/ragraf/facade.py:6027` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_stale_cascade` in `src/ragraf/facade.py:6260` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

@@ -32,8 +32,8 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 → next in the group: [`shared_index_publish`](op-shared_index_publish)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_shared_index_status` in `src/ragraf/facade.py:8854` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_shared_index_status` in `src/ragraf/facade.py:9087` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

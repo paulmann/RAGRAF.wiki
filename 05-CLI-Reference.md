@@ -1,6 +1,6 @@
 # CLI Reference
 
-*Exact surface of `ragraf` (console command after `pip install -e .`, or `python tools/ragraf.py`, or `scripts/ragraf.ps1`). Re-measured 2026-11-10 against `src/ragraf/cli.py`: **26 subcommands**, **72 `query` operation names**, version **0.10.0** plus unreleased changes.*
+*Exact surface of `ragraf` (console command after `pip install -e .`, or `python tools/ragraf.py`, or `scripts/ragraf.ps1`). Re-measured 2026-11-10 against `src/ragraf/cli.py`: **26 subcommands**, **74 `query` operation names**, version **0.10.0** plus unreleased changes.*
 
 ---
 
@@ -48,7 +48,7 @@ Short descriptions are the root parser's own (`ragraf --help`), translated; the 
 | `drop` | delete the current revision's data (history preserved) |
 | `selftest` | environment self-check |
 | `catalog` | the registry of developments: what is indexed, with which checksums |
-| `query` | facade operations (fixed set of 72 names) |
+| `query` | facade operations (fixed set of 74 names) |
 | `edges` | a symbol's edges: directions and evidence kind |
 | `locks` | indexing and registry locks: who holds them, what was abandoned |
 | `server` | live MCP servers: status and restart after a code change |
@@ -137,16 +137,16 @@ Call telemetry and effect estimate.
 
 ## Answering questions
 
-### `query <op>` — 72 operation names
+### `query <op>` — 74 operation names
 
 ```
 ragraf -p <cfg> [--json] query <op> [text] [flags]
 ```
 
-**The 77 and the 72.** The facade holds 77 operations (`op_*` methods in `src/ragraf/facade.py`); the `query` subcommand accepts 72 names — the list `OPS` in `src/ragraf/cli.py`, which the parser binds through `choices=OPS`. The two counts are not one nested in the other, and the help output does not show the difference; only the source does:
+**The 79 and the 74.** The facade holds 79 operations (`op_*` methods in `src/ragraf/facade.py`); the `query` subcommand accepts 74 names — the list `OPS` in `src/ragraf/cli.py`, which the parser binds through `choices=OPS`. The two counts are not one nested in the other, and the help output does not show the difference; only the source does:
 
-- six facade methods have no `query` name: `compact` (it is a subcommand of its own) and five operations of closed layers — `shared_index_status`, `shared_index_publish`, `shared_index_query`, `broker_issue`, `broker_rotate` (`src/ragraf/facade.py:8854`, `:8879`, `:8919`, `:9036`, `:9094`). The broker pair is reachable as MCP tools (`ragraf_broker_issue`, `ragraf_broker_rotate`, `src/ragraf/mcp_server.py:551`); the shared-index three have neither a `query` name nor an MCP tool in this build and answer with a refusal that names the missing module;
-- one `query` name has no `op_*` method: `usage` is dispatched by the CLI directly (`src/ragraf/cli.py:947`) to `usage_summary` (`src/ragraf/facade.py:2187`).
+- six facade methods have no `query` name: `compact` (it is a subcommand of its own) and five operations of closed layers — `shared_index_status`, `shared_index_publish`, `shared_index_query`, `broker_issue`, `broker_rotate` (`src/ragraf/facade.py:9087`, `:9112`, `:9152`, `:9269`, `:9327`). The broker pair is reachable as MCP tools (`ragraf_broker_issue`, `ragraf_broker_rotate`, `src/ragraf/mcp_server.py:551`); the shared-index three have neither a `query` name nor an MCP tool in this build and answer with a refusal that names the missing module;
+- one `query` name has no `op_*` method: `usage` is dispatched by the CLI directly (`src/ragraf/cli.py:950`) to `usage_summary` (`src/ragraf/facade.py:2420`).
 
 Grouping below is ours; the names are exactly the ones the parser accepts.
 

@@ -11,14 +11,14 @@ The shipped version is **0.10.0**, released 2026-11-10, on Python **>= 3.13**. T
 | Measurement | Value |
 |---|---|
 | Version | 0.10.0 |
-| Facade operations | **77** |
-| MCP tools | **84** |
+| Facade operations | **79** |
+| MCP tools | **86** |
 | CLI subcommands | **26** |
-| `query` operation names | **72** |
+| `query` operation names | **74** |
 | Capabilities | **20** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 14) |
 | Python | >= 3.13 |
 
-The counts describe the current work tree: **0.10.0 plus the unreleased `contract_diff` operation and its `ragraf_contract_diff` tool**. The released 0.10.0 has 76 operations and 83 tools; the wiki states the work-tree figures because that is what the code in the tree contains. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures.
+The counts describe the current work tree: **0.10.0 plus three unreleased operations and their tools** — `contract_diff`, `contract_pin_history` and `contract_pin_sample`. The released 0.10.0 has 76 operations and 83 tools; the wiki states the work-tree figures because that is what the code in the tree contains. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures.
 
 **An honest note on the plan below.** The detailed list was written before the 0.4–0.10 line existed, against the code as it stood in 2026-10. Since then eighteen releases closed most of what it lists — including every item it marked as a release blocker. Read as a status report, it therefore overstates what is still open: an item being described there does not mean the work is undone, and a `P0` mark there does not mean a release is blocked. The list is kept for identifier stability only.
 
@@ -80,11 +80,11 @@ Two things were true in October and are not any more, and saying so is the point
 
 The repository's own `ROADMAP.md` used to list "Tag `v0.1.0`" and "add `CHANGELOG.md`" as P0 release blockers, eighteen releases after both were done. It now opens with a status block for 0.10.0 and a table of six items marked closed, each with the artefact in the tree that proves it and the command that re-checks it. One item of that plan is still open and is marked as such: `R-REL-1`, references to tooling that the public tree does not ship.
 
-The wiki's [CLI Reference](05-CLI-Reference) used to carry "14 subcommands, 39 `query` operation names" from 2026-10-16. It now carries the measured surface: 26 subcommands and 72 `query` names, with the difference between 77 operations and 72 names explained in the page itself.
+The wiki's [CLI Reference](05-CLI-Reference) used to carry "14 subcommands, 39 `query` operation names" from 2026-10-16. It now carries the measured surface: 26 subcommands and 72 `query` names, with the difference between 79 operations and 74 names explained in the page itself.
 
 What remains is deliberate: the archived plan below keeps the October counts (**38 / 40 / 39**) because the plan is quoted as it stood, and rewriting it would destroy the record of what was asked for.
 
-**What it means for you:** the counts to quote are the ones on this page and on the Operations Reference — 77 operations, 84 tools, 26 subcommands, 72 `query` names, 20 capabilities — and they describe the current work tree (0.10.0 plus unreleased changes). The released 0.10.0 has 76 and 83.
+**What it means for you:** the counts to quote are the ones on this page and on the Operations Reference — 79 operations, 86 tools, 26 subcommands, 74 `query` names, 20 capabilities — and they describe the current work tree (0.10.0 plus unreleased changes). The released 0.10.0 has 76 and 83.
 **Where to check:** `python tools/surface_counts.py` in the repository prints all of them from the code; the identifiers behind the October figures are in `R-DOC-1` of the archived plan below.
 
 **Out of scope for this page:** this is a restructure, not a re-audit. Other items in the 2026-10 plan may well be open as well — nothing here claims they are closed. Re-scoring the plan against 0.10.0 is a separate piece of work.

@@ -35,7 +35,7 @@ The boundary of the whole **Corpus structure** group is stated once, on the [ref
 
 → next in the group: [`drift_report`](op-drift_report)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus structure](04-Operations-Reference#corpus-structure)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus structure](04-Operations-Reference#corpus-structure)
 
 ---
 

@@ -6,11 +6,11 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-84%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-77%20operations-success)](04-Operations-Reference)
+[![MCP tools](https://img.shields.io/badge/MCP-86%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-79%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.10.0%2Bunreleased-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki are the work tree: **0.10.0 plus unreleased changes**. The difference from the released 0.10.0 is one operation and its tool — `contract_diff` and `ragraf_contract_diff`, which compare the contract of two releases and say what is breaking in it. The released 0.10.0 has 76 operations and 83 tools; this tree has 77 and 84. Both counts are read from the code by `tools/surface_counts.py`, not typed.
+> **What the counts describe.** The figures on this wiki are the work tree: **0.10.0 plus unreleased changes**. The difference from the released 0.10.0 is three operations and their three tools, all on the contract contour: `contract_diff` (what changed between two releases and what is breaking in it), `contract_pin_history` (who changed the pinned set, when, from which hash to which) and `contract_pin_sample` (what an operation actually returns, not what its description looks like). The released 0.10.0 has 76 operations and 83 tools; this tree has **79 and 86**. The counts are read from the code by `tools/surface_counts.py`, and the surface fingerprint `78789dc47078` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
 
 ---
 
@@ -43,7 +43,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 77 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 79 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Claude Code plugin](14-Claude-Code-Plugin)** — one-command install: MCP, hooks, skill, commands
@@ -80,7 +80,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ## What RAGRAF is, in one paragraph
 
-An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **77 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
+An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **79 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
 
 ## The headline numbers
 
@@ -122,7 +122,7 @@ Details and the TLS-inspection caveat: [Getting Started](02-Getting-Started#requ
 
 ```
 RAGRAF/
-├─ src/ragraf/          the core: facade (77 ops), MCP server (84 tools), CLI,
+├─ src/ragraf/          the core: facade (79 ops), MCP server (86 tools), CLI,
 │                       indexer, guard, drift ledger, three SQLite stores
 ├─ tools/               entry points: ragraf.py, ragraf-mcp.py, ragraf-admin.py
 ├─ scripts/             install.ps1 · install-joern.ps1 · ragraf.ps1

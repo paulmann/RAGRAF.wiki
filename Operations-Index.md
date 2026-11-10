@@ -1,6 +1,6 @@
 # Operations A–Z
 
-All **77** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
+All **79** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
 
 | Operation | Group | Edition | MCP | CLI | What it answers |
 |---|---|---|---|---|---|
@@ -17,6 +17,8 @@ All **77** operations of the facade, alphabetically. Each name links to its own 
 | [`contract_diff`](op-contract_diff) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Changes to the contract between two releases: what appeared, what disappeared and what changed, with breaking and compatible kept apart |
 | [`contract_drift`](op-contract_drift) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Reconciling intent and code by FQN: modules, dependencies, contracts |
 | [`contract_pin_approve`](op-contract_pin_approve) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Confirm the current description of an operation (or of all of them) by a human |
+| [`contract_pin_history`](op-contract_pin_history) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | History of the pinned set: who changed it, when, and from which hash to which, with a summary by author and by object |
+| [`contract_pin_sample`](op-contract_pin_sample) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Behaviour probe: what an operation actually returns, hashed without the volatile fields — the part a signature pin cannot see |
 | [`contract_pin_status`](op-contract_pin_status) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Pinning of operation signatures: what is confirmed, what has diverged |
 | [`db_cross`](op-db_cross) | [Databases](04-Operations-Reference#databases) | community | yes | yes | "Code ↔ database" reconciliation: what does not match and who does what |
 | [`db_drift`](op-db_drift) | [Databases](04-Operations-Reference#databases) | community | yes | yes | What changed: between revisions AND between migrations and the database (P1-4) |
@@ -84,7 +86,7 @@ All **77** operations of the facade, alphabetically. Each name links to its own 
 
 ## How the operation pages are written
 
-Every one of the 77 pages has the same seven parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
+Every one of the 79 pages has the same seven parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
 
 1. **The name as the title**, and one sentence saying what the operation answers.
 2. **At a glance** — group, edition, capability, MCP tool with its annotations, CLI form.
@@ -100,7 +102,7 @@ Codes in brackets inside the one-line answers — `FT-11`, `P1-1`, `U1`, `NFR-6`
 
 ## Keeping these pages current
 
-The 77 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
+The 79 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
 
 | Step | Command | What it does |
 |---|---|---|

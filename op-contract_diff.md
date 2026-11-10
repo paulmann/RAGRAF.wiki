@@ -35,10 +35,10 @@ It confirms nothing: the decision stays with a human, and `contract_pin_approve`
 
 ← previous in the group: [`contract_drift`](op-contract_drift)
 
-→ this is the last operation of the group
+→ next in the group: [`contract_pin_history`](op-contract_pin_history)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_contract_diff` in `src/ragraf/facade.py:1890` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. The one-line purpose and the note above are a translation of that signature's docstring, because the reference page does not carry this operation yet; everything else is read from the code.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_contract_diff` in `src/ragraf/facade.py:2123` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. The one-line purpose and the note above are a translation of that signature's docstring, because the reference page does not carry this operation yet; everything else is read from the code.*

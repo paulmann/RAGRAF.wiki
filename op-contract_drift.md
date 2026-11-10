@@ -35,7 +35,7 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 → next in the group: [`contract_diff`](op-contract_diff)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
 ---
 

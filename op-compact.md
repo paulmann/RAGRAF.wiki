@@ -40,8 +40,8 @@ The boundary of the whole **Corpus administration** group is stated once, on the
 
 → next in the group: [`note`](op-note)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_compact` in `src/ragraf/facade.py:3078` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_compact` in `src/ragraf/facade.py:3311` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

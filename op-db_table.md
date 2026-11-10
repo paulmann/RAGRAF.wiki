@@ -35,7 +35,7 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 → next in the group: [`db_relations`](op-db_relations)
 
-[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
+[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
 
 ---
 
