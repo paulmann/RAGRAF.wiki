@@ -1,0 +1,43 @@
+# class_usage
+
+Presentation classes: where each is defined, where used, what diverges.
+
+| | |
+|---|---|
+| **Group** | [Databases](04-Operations-Reference#databases) |
+| **Edition** | community — works without a licence |
+| **Capability** | `schema` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
+| **MCP tool** | `ragraf_class_usage` · read-only · idempotent |
+| **CLI** | `ragraf -p <config> query class_usage …` |
+
+## Parameters
+
+| Name | Type | Default |
+|---|---|---|
+| `name` | `str \| None` | `None` |
+| `limit` | `int` | `200` |
+| `mode` | `str` | `'all'` |
+
+## What it returns
+
+Result keys visible in the code: `class`, `classes`, `count`, `defined`, `defined_count`, `mode`, `note`, `status`, `used`, `used_count`.
+
+The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## Where it stops
+
+Every answer carries a `limits` field, and it is never empty when a boundary exists: that is where the limits of this particular call are named — which part of the corpus was not covered, which fact could not be confirmed, what the operation refused to guess.
+
+The boundary of the whole **Databases** group is stated once, on the [reference page](04-Operations-Reference#databases). It is a sentence about the group, so it is not repeated here as if it were a sentence about `class_usage`.
+
+## Around this group
+
+← previous in the group: [`policy_trace`](op-policy_trace)
+
+→ next in the group: [`routes`](op-routes)
+
+[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
+
+---
+
+*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_class_usage` (line 6772 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

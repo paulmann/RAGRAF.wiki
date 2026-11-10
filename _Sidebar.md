@@ -18,6 +18,9 @@
 - [14 · Claude Code Plugin](14-Claude-Code-Plugin)
 - [15 · Editions & Licensing](15-Editions-and-Licensing)
 
+### 🔩 Operations
+- [A–Z index — every operation page](Operations-Index)
+
 ### 🔧 Maintain
 - [10 · Troubleshooting](10-Troubleshooting)
 - [12 · FAQ](12-FAQ)

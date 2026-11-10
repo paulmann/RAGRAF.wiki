@@ -1,0 +1,44 @@
+# sso_login
+
+OIDC sign-in: exchanging the authorisation code and verifying the id_token.
+
+| | |
+|---|---|
+| **Group** | [External contours](04-Operations-Reference#external-contours) |
+| **Edition** | enterprise — opens with an Enterprise licence |
+| **Capability** | `sso` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
+| **MCP tool** | `ragraf_sso_login` · may change state · can reach outside the machine |
+| **CLI** | `ragraf -p <config> query sso_login …` |
+
+## Parameters
+
+| Name | Type | Default |
+|---|---|---|
+| `code` | `str` | `''` |
+| `state` | `str` | `''` |
+| `provider` | `str` | `''` |
+| `redirect_uri` | `str` | `''` |
+
+## What it returns
+
+`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the boundaries below say where it stops.
+
+The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## Where it stops
+
+Every answer carries a `limits` field, and it is never empty when a boundary exists: that is where the limits of this particular call are named — which part of the corpus was not covered, which fact could not be confirmed, what the operation refused to guess.
+
+The boundary of the whole **External contours** group is stated once, on the [reference page](04-Operations-Reference#external-contours). It is a sentence about the group, so it is not repeated here as if it were a sentence about `sso_login`.
+
+## Around this group
+
+← previous in the group: [`broker_rotate`](op-broker_rotate)
+
+→ next in the group: [`sso_map_roles`](op-sso_map_roles)
+
+[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+
+---
+
+*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_sso_login` (line 8144 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

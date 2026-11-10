@@ -1,0 +1,42 @@
+# calibrate
+
+Threshold calibration (FT-11 of the specification).
+
+| | |
+|---|---|
+| **Group** | [Index quality](04-Operations-Reference#index-quality) |
+| **Edition** | community — works without a licence |
+| **Capability** | `audit` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
+| **MCP tool** | none — this operation is not exposed as a tool |
+| **CLI** | `ragraf -p <config> query calibrate …` |
+
+## Parameters
+
+| Name | Type | Default |
+|---|---|---|
+| `kind` | `str` | `'confidence'` |
+| `samples` | `dict \| None` | `None` |
+
+## What it returns
+
+Result keys visible in the code: `kind`, `note`, `params`, `sample_size`.
+
+The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## Where it stops
+
+Every answer carries a `limits` field, and it is never empty when a boundary exists: that is where the limits of this particular call are named — which part of the corpus was not covered, which fact could not be confirmed, what the operation refused to guess.
+
+The boundary of the whole **Index quality** group is stated once, on the [reference page](04-Operations-Reference#index-quality). It is a sentence about the group, so it is not repeated here as if it were a sentence about `calibrate`.
+
+## Around this group
+
+← previous in the group: [`gate`](op-gate)
+
+→ this is the last operation of the group
+
+[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Index quality](04-Operations-Reference#index-quality)
+
+---
+
+*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_calibrate` (line 7474 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
