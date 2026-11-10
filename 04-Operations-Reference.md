@@ -1,193 +1,230 @@
-# Operations Reference
+# Operations reference
 
-<<<<<<< HEAD
-*The answer envelope and how to read it, plus the operations described below in detail (20 of 54). Surface mapping, re-measured 2026-10-26: **54** facade `op_*` · **61** MCP tools (`ragraf_*`) · **50** CLI `query` ops (`OPS` in `cli.py`). 13 tools have no facade operation of their own (`context`, `ensure`, `secret_delete`, `secret_grant`, `secret_list`, `secret_policy`, `secret_reveal`, `secret_revoke`, `secret_set`, `secret_show`, `task`, `usage`, `use_project`); 6 operations are not exposed as tools (`calibrate`, `gate`, `shared_index_publish`, `shared_index_query`, `shared_index_status`, `task_set`). The operations not described section by section are listed in the table at the end — the page does not claim coverage it does not have.*
-=======
-*All 67 facade operations, the answer envelope, and how to read it. Surface mapping, re-measured 2026-11-03: **67** facade `op_*` · **40** MCP tools (`ragraf_*`) · **39** CLI `query` ops (`OPS` in `cli.py`). Five tools have no facade operation of their own (`context`, `ensure`, `task`, `usage`, `use_project`); three facade operations are not exposed as tools (`calibrate`, `gate`, `task_set`).*
->>>>>>> 915f2c9 (Вики: страница плагина Claude Code, издание Community, числа поверхности 0.5.6)
+*The complete list of RAGRAF facade operations: edition, what each one answers, the parameters it takes and where its answer stops.*
+
+There are exactly **76 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine.
+
+An operation name is what you pass to the CLI (`ragraf query <operation>`) and what follows `ragraf_` in the MCP tool name. The edition next to a name is the licence level that opens the operation: `community` works without a licence, `pro` and `enterprise` require a signed file.
+
+Channels around this list: [05 · CLI Reference](05-CLI-Reference) for invocation and exit codes, [06 · MCP Integration](06-MCP-Integration) for the tool names and their hints.
 
 ---
 
-## The envelope (every answer, every channel)
+## How to read an answer
 
-```json
-{
-  "op": "impact",
-  "index_rev": "rev-0007",
-  "capability": "full",              // full | degraded
-  "drift": { "files": 3, "symbols": 7, "entries": 4 },
-  "provenance": "index",             // index | live | mixed
-  "freshness": { "changed_since_index": false, "...": "..." },
-  "limits": ["static analysis; runtime dynamics not covered"],
-  "found": true,
-  "result": [ /* ... */ ],
-  "stale_warnings": [
-    { "path": "src/x.php", "reason": "modify after rev-0007",
-      "since": "2026-10-04T14:32:00+03:00", "suggest": "live_read" }
-  ]
-}
+Every answer is the same envelope, whatever the operation:
+
+| Field | What it means |
+|---|---|
+| op | which operation answered |
+| index_rev | which index revision supplied the facts |
+| capability | `full`, `text-only` or `degraded` — what was built in this revision |
+| edition, features | which edition is in force and which capabilities are open |
+| drift | divergence between the index and the code at the moment of the answer |
+| provenance | where the fact came from: index, graph or database |
+| limits | what the operation does not show — never empty when a boundary exists |
+| stale_warnings | which facts went stale, and why |
+| found | whether an answer was found at all |
+| result | the data itself |
+
+Project rule: if a fact cannot be confirmed, it is not served as confirmed — it is either labelled `derived`, or named in `limits`, or the operation refuses (the kinds of refusal are on the [10 · Troubleshooting](10-Troubleshooting) page).
+
+---
+
+## Navigation and reading
+
+Answering a question about the code without reading whole files. Also the state of the corpus: freshness, the map, the registry.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `search` | community | Hybrid search: lexis + vectors (RRF), every hit with its provenance | `query`, `limit`, `kinds`, `with_text` |
+| `search_multi` | community | 1a. Search "in one answer": several queries, copies, encodings (P1-1) | `queries`, `limit`, `scope`, `regex` |
+| `symbol` | community | A symbol: kind, file, lines, signature | `name`, `path`, `limit`, `answer` |
+| `references` | community | Every place a symbol is used | `fqn`, `limit`, `min_confidence` |
+| `code` | community | Symbol bodies — only on an explicit request | `fqn`, `path`, `style`, `limit` |
+| `live_read` | community | Reading the current file, highlighting what differs from the index (FT-31) | `path`, `start`, `end` |
+| `neighbors` | community | Neighbouring contours: a ready implementation of the same stack | `query`, `name`, `limit`, `per_corpus` |
+| `route` | community | The route: where the material lives and which local index answers | `query`, `limit`, `verify` |
+| `freshness` | community | Index freshness: whether the corpus checksum matches the code | `force`, `auto_reindex` |
+| `repo_map` | community | Repository map: modules → files → key symbols, within a token budget | `scope`, `budget_tokens`, `detail` |
+| `catalog` | community | Registry of projects: what is indexed, when, with which checksums | — |
+
+**What it does not show.** Search answers "where the text looks like the question", not "where the answer is": lexis and vectors decide, not meaning. A symbol is found by name, so a rename without reindexing yields the old picture.
+
+## Code graph
+
+Links between symbols and the price of an edit. Every edge carries its kind of evidence: confirmed by the analyser, or inferred from the name.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `callers` | community | Who calls it | `fqn`, `depth`, `hard_only`, `limit` |
+| `callees` | community | What it calls (the confidence threshold is a parameter, stage 10) | `fqn`, `depth`, `hard_only`, `limit` |
+| `impact` | community | What a change will touch. Proven and heuristic links kept apart (FT-18) | `target`, `mode`, `depth`, `limit` |
+| `slice` | community | Structural slice: nodes + edges + lines, WITHOUT function bodies (FT-19) | `fqn`, `direction`, `limit`, `min_confidence` |
+| `edge_evidence` | community | A function's edges with their evidence: kind, how it was bound, coordinate | `fqn`, `kind`, `limit` |
+| `diff` | community | P2-1. What changed between revisions: files, symbols, edges, regressions | `since`, `limit` |
+
+**What it does not show.** Static analysis does not see dynamic calls: `call_user_func`, reflections, method-name strings. An inferred link is labelled `derived` and does not count as evidence — the answer gives its number in `limits`.
+
+## Documents
+
+The document layer: fragment address, structure, markup validation, scan recognition, the document graph.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `doc_search` | community | Search across document chunks: the fact, its address, its provenance | `query`, `limit`, `kind`, `doc` |
+| `doc_get` | community | Text by document address, with provenance: from the index or from disk | `locator`, `with_provenance`, `asof` |
+| `doc_status` | community | State of the document layer: statuses, reasons, budgets | `doc_id` |
+| `doc_validate` | community | Checking the integrity of the chunking: a verdict, not an impression | `doc_id` |
+| `doc_search_levels` | community | Dual-level search: local facts and the global level in one answer | `query`, `limit`, `mode` |
+| `doc_ocr` | pro | State of the OCR capability and the decision for one particular file | `path` |
+| `entity_neighbors` | pro | An entity's neighbours in the document graph: each with the address of its citation | `entity`, `depth`, `kind`, `limit` |
+| `doc_relations` | pro | Document links through shared entities: addresses on both sides | `doc`, `entity`, `limit`, `asof` |
+| `themes` | pro | Themes of the document graph: participants, addresses and a summary, where one exists | `scope`, `limit` |
+| `global_overview` | pro | Map of the document graph: how much of what, and which themes dominate | `limit` |
+
+**What it does not show.** A fragment address is not meaning: a document answers "where it is written", and the parsing provenance explains how the fragment was obtained. Scan recognition does not repair the quality of the original.
+
+## Provenance and staleness
+
+From which document, and up to which date, a fact holds; what to recompute if the inputs changed.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `doc_asof` | pro | Search across documents valid on a date (the validity interval) | `query`, `date`, `limit`, `kind` |
+| `dependents` | pro | What relied on a fact: direct and transitive dependencies along the edges | `fact`, `locator`, `depth`, `include_stated` |
+| `stale_cascade` | pro | What to recompute after the inputs change: a cascade along fact → fact edges | `changed`, `depth`, `apply`, `clear` |
+
+**What it does not show.** The validity interval comes from the document, not from reality: if an edition is undated, the boundary is stated honestly but does not become exact.
+
+## Index quality
+
+Checks on the index itself: check suites, comparison of runs, traces of confirmed failures, threshold calibration.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `quality_trace` | pro | Trace of a confirmed failure: record it, show it, replay it | `action`, `case_id`, `trace_id`, `session` |
+| `quality_suite` | pro | Index check suite: chunk size, signatures, vector, mode, breakdown | `label`, `record`, `session` |
+| `quality_diff` | pro | Breakdown of the divergences between two quality runs | `from_run`, `to_run` |
+| `quality_pair` | pro | Paired run: the same fixed cases, two runs, a verdict per case | `from_run`, `to_run` |
+| `quality_prune` | pro | Thinning the quality-run journal: a copy, a confirmation, entry numbers | `keep`, `dry_run`, `confirm` |
+| `gate` | community | P3-1 (§3.2). Gate decision on a tool call: allow / ask / deny | `payload`, `mode` |
+| `calibrate` | community | Threshold calibration (FT-11 of the specification) | `kind`, `samples` |
+
+**What it does not show.** Index checks judge the index, not the product: a green suite means "the index is consistent with itself", not "the answers are correct".
+
+## Corpus structure
+
+What is indexed, what is not, and why: exclusions, copies, entry points, dead code, divergences and their journal.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `duplicates` | community | 12b. File copies: "one name with numbers" groups and byte-identical ones (P1-2) | `scope`, `limit` |
+| `entrypoints` | community | 12a. Entry points and file reachability (P1-2) | `path`, `scope`, `limit` |
+| `dead_code` | community | 12c. Files and routines with no references and outside reachability (P1-2) | `scope`, `limit` |
+| `excludes` | pro | P2-4. Profile of "noisy" directories: what is excluded and what that costs | `action`, `dirs`, `force` |
+| `preflight` | pro | Price and boundaries BEFORE indexing: what it will cost and what will not be covered | `root`, `sample` |
+| `drift_report` | community | Journal of divergences | `since`, `limit` |
+| `drift_ack` | community | Acknowledging deltas: appending an ack, WITHOUT deleting the entry (FT-36) | `entry_ids`, `note`, `by_whom` |
+
+**What it does not show.** Exclusions and dead code are a static verdict: code called from outside the corpus looks dead, and generated code looks like a duplicate.
+
+## Databases
+
+Schema, relations, sample rows, reads and writes, permissions and routes — before a query reaches the database.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `schema` | community | Database schema from the project's migrations (M2, P1-4) | `table`, `limit` |
+| `db_schema` | community | Structure of the live databases: tables, columns, types, indexes | `table`, `database`, `limit` |
+| `db_table` | community | One table in detail: columns, indexes, relations, hidden fields | `table`, `database` |
+| `db_relations` | community | Table relations: declared and inferred from names, kept separate | `table` |
+| `db_sample` | community | Sample rows of a table: a snapshot marked with its staleness | `table`, `database` |
+| `db_drift` | community | What changed: between revisions AND between migrations and the database (P1-4) | `previous_rev` |
+| `db_cross` | community | "Code ↔ database" reconciliation: what does not match and who does what | — |
+| `table_usage` | community | Who reads a table and who writes it (U4, U5) | `table`, `limit`, `mode` |
+| `write_check` | community | Checking the write plan against the schema BEFORE execution (U1) | `table`, `columns`, `operation`, `values` |
+| `policy_trace` | community | Tracing decisions about permissions (U6) | `symbol`, `action`, `depth`, `limit` |
+| `class_usage` | community | Presentation classes: where each is defined, where used, what diverges | `name`, `limit`, `mode` |
+| `routes` | community | Routes and entry points: registrations and markup links (P1-3) | `path`, `limit` |
+
+**What it does not show.** The schema is read from the database or from the code; a divergence between the two is named but not repaired. Permissions are a condition in the code, not a check on the server.
+
+## Corpus administration
+
+State, compact storage, notes and task labels — a service layer that answers nothing about the code, but without which the work cannot be done.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `index_status` | community | Revision state, coverage, degradation, journal size | — |
+| `compact` | community | Retention policy: how much `.ragraf` takes up and what can be removed | `apply`, `vacuum`, `retain` |
+| `note` | community | P2-3. Recording a note about a decision: short knowledge between sessions | `text`, `task`, `tags`, `path` |
+| `notes` | community | P2-3. Reading notes: by task and/or by a substring of the text | `task`, `query`, `limit` |
+| `task_set` | community | P3-3. Naming the current task (`RAGRAF_TASK` without a client) | `name`, `clear` |
+| `task_stats` | community | P3-2 (§3.4). Report line for a task: what the work was evidenced by | `task`, `fmt`, `limit` |
+
+**What it does not show.** Service operations change the state of the store, not the knowledge about the code: `compact` does not make the index fresher.
+
+## External contours
+
+The team's shared index, the secret broker, single sign-on, export to SIEM, attestation, the offline licence, contract pinning.
+
+| Operation | Edition | What it answers | Parameters |
+|---|---|---|---|
+| `shared_index_status` | pro | State of the corpus publication: whether it is open for reading and who is admitted | — |
+| `shared_index_publish` | pro | Open or close the corpus publication, or change a client's admission | `action`, `label`, `port`, `note` |
+| `shared_index_query` | pro | Put a question to a published index at its address | `operation`, `params`, `url`, `timeout` |
+| `broker_issue` | pro | Issuing a secret on request: a lease with a term, a grantor and a reason | `secret`, `agent`, `ttl_minutes`, `reason` |
+| `broker_rotate` | pro | Scheduled rotation of the value: `status` \| `plan` \| `run` | `secret`, `mode`, `every_days`, `value` |
+| `sso_login` | enterprise | OIDC sign-in: exchanging the authorisation code and verifying the id_token | `code`, `state`, `provider`, `redirect_uri` |
+| `sso_map_roles` | enterprise | Mapping groups of the external directory onto panel roles | `groups` |
+| `siem_export` | enterprise | Exporting journals to an external SIEM after a cursor | `source`, `limit`, `dry_run` |
+| `siem_test` | enterprise | A trial delivery to the SIEM receiver | — |
+| `attest_bundle` | enterprise | Attesting a delivery: assemble a signed bundle or verify a ready one | `verify`, `out`, `bundle`, `tree` |
+| `license_offline` | enterprise | Offline licence for a closed contour: request, issue, acceptance, transfer | `mode`, `request`, `license`, `out` |
+| `contract_pin_status` | enterprise | Pinning of operation signatures: what is confirmed, what has diverged | `limit` |
+| `contract_pin_approve` | enterprise | Confirm the current description of an operation (or of all of them) by a human | `op`, `everything`, `by`, `note` |
+| `contract_drift` | enterprise | Reconciling intent and code by FQN: modules, dependencies, contracts | `manifest_path`, `source` |
+
+**What it does not show.** Contours need their own configuration (keys, certificates, shared directories); without it the operation refuses with an `edition` or `license` kind, rather than "working halfway".
+
+---
+
+## Example call
+
+Both forms reach the same code — the CLI and MCP do not diverge. A `search` against the product corpus
+(revision `rev-1503`); the field set is what the operation returns, one hit is shown, and the values
+inside the hit stand in for whatever the corpus gives back:
+
+```bash
+python tools/ragraf.py -p config/ragraf.yaml query search "answer envelope" --limit 3
 ```
 
-Reading rules:
+```json
+{"op": "search", "index_rev": "rev-1503", "capability": "full", "found": true,
+ "limits": ["static analysis; runtime dynamics not covered"],
+ "result": [{"path": "src/ragraf/facade.py", "start_line": 214, "end_line": 296,
+             "score": 9.7341, "why": "matched on: lexis", "source_kind": "file"}],
+ "freshness": {"rev_id": "rev-1503", "stale": false, "verified_by": "fingerprint"}}
+```
 
-- `found=false` with exit code 0 = **«not found»**, not a failure. Exit **3** = «operation cannot run now» (e.g. `slice` at `capability≠full`).
-- Non-empty `stale_warnings` → the fact may have been touched by post-revision edits. **Never** present it as current without the mark; `live_read` first.
-- `provenance=live` → data came from reading the file, not the index; its evidence is the file itself.
-- `limits` is mandatory reading: ignoring it means concluding on an incomplete picture.
-- Blocks `stated` and `derived` are separated wherever links are served (`impact`, `callers`). A conclusion resting on `derived` requires verification.
+The same call through the MCP tool:
 
----
+```text
+ragraf_search(query="answer envelope", limit=3)
+```
 
-## Navigation & search
-
-### `search` — «where is this written about»
-Hybrid: FTS5/BM25 lexicon + 384-dim vector, RRF merge (vector list is excluded from the merge when it doesn't discriminate — all-equal scores). Each hit: `chunk_id`, `path`, line range, `score`, `why`.
-Params: `query` (required), `limit` (20), `with_text` (adds `snippet` from the index — saves the second call), `text_width` (160). `text_from_index: true` confirms the source; hits without text are counted in `limits`, never silent.
-**Does not show:** link evidence — this is search, not the graph.
-
-### `symbol` — «where is it defined»
-Node(s) by `name`/`fqn` (+ optional `path` filter): kind, file, `start_line`/`end_line`, signature, parsed parameters. Includes the **parameter contract**: `signature_params` (types, optionality, defaults, by-ref, variadic), `array_shape` from docblock `array{k:type, k?:type}` notation, `signature_truncated` marker, `params_hint` when the composition is unknown.
-**Does not show:** the body (use `code`).
-
-### `references` — «where else is it used»
-All usage sites with `path:line` and line context. **Does not show:** execution order.
-
-### `repo_map` — «the overall structure»
-Modules → files → key symbols within a budget (`--budget`, default 2000; ranked by connectivity/centrality). The budget counts **actual serialized characters** (`chars_used`), not synthetic estimates. **Does not show:** links between entries.
-
-### `code` — «show the text» (explicit request only)
-Symbol bodies by `name`/`path` or by `--entry-ids` (`node_id`/`chunk_id` from search hits; unrecognized ids come back as `unresolved`, never dropped). Source per span: `text_source: index|disk`; default reads **from the index** (`--source disk` for the working tree, `auto` falls back). `--include-containers` adds enclosing-class headers. `changed_since_index` fires when the file moved past the revision — trust decision stays with the caller.
-**Does not show:** the meaning of calling sites.
-
-## Graph operations
-
-### `callers` / `callees` — «who calls / what it calls»
-By `fqn`, `depth 1..3`. Proven (`calls`, from CPG-confirmed links) and heuristic (`calls_heuristic`: variable-functions, `call_user_func`, include wrappers) are **separate blocks**. `--hard` / `hard_only=true` → proven only.
-**Does not show:** calls through strings or data references.
-
-### `impact` — «what will my edit break»
-From a node, path or table name; `--mode hard|full` (default `full`). Affected files/symbols/tables/routes/tests split by provability; recursive CTEs over `edge` at depth ≤ 3.
-**Does not show:** branch conflicts, runtime behavior. **Always run before editing a public method or a table.**
-
-### `slice` — structural slice *(requires `capability=full`)*
-Nodes + edges + line ranges around a symbol, `--direction back|forward` — **without function bodies** (bodies only via `code`). Refuses with exit code 3 and the reason when the CPG is absent — that is the contract, not a bug.
-**Note:** the shipped slice traverses confirmed call links; merging the extracted CFG/DFG (444 K + 930 K edges on the pilot) into a true dependency slice is roadmap R-CPG-2.
-
-## Database & contracts
-
-### `schema` — «what is in the table»
-Tables, columns, types, keys, FKs — parsed from **migrations** (works with no DBMS access) and/or `information_schema` when configured; every table carries its `source`. Divergences between sources are reported, not merged silently.
-**Does not show:** the live database's actual state. Facts here have **no line numbers by nature** (why overall verifiability is 24.4% while code operations are at 100%).
-
-### `table_usage` — «who reads/writes it»
-Read and write sites with `path:line`, split by `--mode all|read|write`; access kind (`select/insert/update/delete/ddl`) from edge properties.
-**Does not show:** DB-level grants.
-
-### `write_check` — «is this write valid» *(before running it)*
-Table + `--columns "A,B,C"` + `--operation insert|update|delete` → missing columns **with the nearest existing names** (`UpdatedBy → UpdatedAt, DeletedBy`), required-for-insert columns, primary key, `similar_tables` on a table-name typo. The operation that turned «SQLSTATE at runtime» into «never written wrong».
-**Does not show:** value types and constraints.
-
-### `routes` — «entry points»
-HTTP routes and handlers with evidence. **Does not show:** behavior behind the handler.
-
-## Policy & presentation
-
-### `policy_trace` — «who gets this permission, and why»
-Decision branches of a permission function: allow/deny points with `file:line`, the `case` value, default behavior, **fail-closed control**, application points (callers). `--operation <action>` filters to one action. Found the most expensive class of defect statically: an early `return true` before the `switch` granting every journal holder `approve/mark_paid/sign/archive`.
-**Does not show:** a concrete user's actual role.
-
-### `class_usage` — «styling classes»
-Is the class described in the stylesheets, where is it applied, what diverges (`--mode all|missing|unused`). A missing rule is not an error — the page renders with browser defaults; this operation makes the gap visible (the login-page case: 25 classes used, 9 absent from CSS).
-**Does not show:** the final rendered look, the cascade.
-
-## Freshness, state & meta
-
-### `freshness` — «is the index current»
-Checksum comparison (15-s cache; `--force` bypasses), auto-reindex per the accumulated-edits thresholds (1–19 fast, 20+ or >15 min full). Result rides in every envelope too.
-**Does not show:** the quality of the facts themselves.
-
-### `index_status` — **call first in any session**
-Revision, parse completeness, coverage, stages with timings, capability + reason, ledger size, compute state (GPU/CPU + `reason`).
-
-### `drift_report` / `drift_ack`
-The ledger: what changed after the revision (files, symbols, affected edges), `--since <id>`. `drift_ack` **appends** an acknowledgment — it never deletes an entry (append-only invariant I2).
-
-### `live_read` — «the file as it is now»
-Current content with **mandatory highlighting** of fragments differing from the index; `provenance: mixed`. Use when a path is in `stale_warnings` or definitely changed.
-
-### `usage` — «what did this give us»
-Call telemetry: per-op counts, facts, facts-with-span share, saved reads/tokens estimates; filters `--agent`, `--agent-kind`, `--task` (the `RAGRAF_TASK` label), `--reset` for a clean before/after. Reading usage never writes telemetry.
-
-### `catalog` — «what is registered»
-The machine's development registry: per corpus — revision, checksum, `hash_matches` state, file/node/edge counts, run history with triggers (`register`, `ensure:index`, `guard:fast`, …).
-
-### `calibrate` — thresholds *(facade/CLI only, not an MCP tool)*
-Recomputes thresholds/confidence levels from samples; writes a `calibration` row.
-
-### `ensure` — *(MCP tool + CLI subcommand, not a facade op)*
-Find-or-create-or-refresh a corpus by project directory; statuses `actual|reindexed|created|not_a_project|error`. The agent's one-call «make RAGRAF ready for this repo».
+`found: true` is a hit, `found: false` with exit code 0 is "not found" — not a failure. Exit codes and the rest of the call surface are in [05 · CLI Reference](05-CLI-Reference); tool names and their read-only hints are in [06 · MCP Integration](06-MCP-Integration).
 
 ---
 
-## Choice rules (from the field skill)
+## What this page does not do
 
-1. **Navigation is an operation; content is reading.** «Where» → operation; «how exactly» → read the fragment it pointed to.
-2. **A write plan is always `write_check`** — the only check that catches a nonexistent column before the code runs.
-3. **Permission decisions are always `policy_trace`** — an unknown action left allowed-by-default is visible only statically.
-4. **Before markup edits — `class_usage`** — a missing style rule throws no error.
-5. **`slice` only at `capability=full`** — exit 3 otherwise is expected behavior.
-6. **`live_read` only when the file definitely changed** — otherwise the index is cheaper.
-7. **Whole-file reads are the last resort** — after «not found» or a `stale` mark.
-
-## What does not exist (by design)
-
-- **No graph query language.** Text resembling Cypher/CPGQL in arguments is rejected with `-32602`. (Known issue: the substring check false-positives on legitimate text containing e.g. «return » — R-SEC-2.)
-- **No writes through the facade.** The index changes only via `index`/`reindex`/the guard.
-- **No unified test runner yet** and **no dependency version-check command** (despite `requirements.txt` promising one) — both in the roadmap (R-T5, R-PKG-2).
+- **It does not promise operations that are not in the code.** The table is generated from `src/ragraf/facade.py`, and an operation that is not in that file is not in this page — none of them says "coming soon". If a capability is announced but its code is missing from your build, the operation refuses with a `feature` kind instead of returning an empty result.
+- **It does not replace the answer's own boundaries.** Per-operation limits come back in the `limits` field of the answer, computed for the actual call; the paragraph under each table is the standing boundary, not the complete one for your corpus. Read `limits` before concluding anything.
+- **It does not describe parameters field by field.** Column four lists the parameter names an operation accepts; their types, defaults and the shape of the result are visible in the answer itself, and in the operation's signature in `src/ragraf/facade.py`.
+- **It does not cover the panel.** The admin panel is [09 · Admin Panel](09-Admin-Panel); the operations behind it are the ones in this list.
 
 ---
 
-*Next: [CLI Reference →](05-CLI-Reference) · Agent-side usage: [MCP Integration →](06-MCP-Integration)*
-
----
-
-## Operations not described above (34)
-
-One line each, quoted from the operation's own docstring — hence Russian, exactly as in the code. Parameters and reading rules are the same as for the operations above (same envelope, same `found`/`limits` discipline).
-
-| operation | what it answers |
-|---|---|
-| `attest_bundle` | Аттестация поставки: собрать подписанный набор или проверить готовый |
-| `broker_issue` | Выдача секрета по запросу: аренда со сроком, распорядителем и причиной |
-| `broker_rotate` | Плановая смена значения: `status` \| `plan` \| `run` |
-| `callees` | Кого вызывает |
-| `db_cross` | Сверка «код ↔ база»: что не сходится и кто что делает |
-| `db_drift` | Что изменилось: между ревизиями И между миграциями и базой (P1-4) |
-| `db_relations` | Связи таблицы: объявленные и выведенные по именам — раздельно |
-| `db_sample` | Пример строк таблицы: снимок с пометкой устаревания |
-| `db_schema` | Структура живых баз: таблицы, колонки, типы, индексы |
-| `db_table` | Одна таблица подробно: колонки, индексы, связи, скрытые поля |
-| `dead_code` | Файлы и подпрограммы без ссылок и вне достижимости (P1-2) |
-| `diff` | Что изменилось между ревизиями: файлы, символы, рёбра, регрессии |
-| `drift_ack` | Признание дельт: дописывание ack, БЕЗ удаления записи (ФТ-36) |
-| `duplicates` | Копии файлов: группы «одно имя с номерами» и байт-идентичные (P1-2) |
-| `entrypoints` | Точки входа и достижимость файлов (P1-2) |
-| `gate` | (§3.2). Решение гейта по вызову инструмента: allow / ask / deny |
-| `license_offline` | Офлайн-лицензия закрытого контура: заявка, выпуск, приёмка, перенос |
-| `neighbors` | Соседние контуры: готовая реализация того же стека |
-| `note` | Записать заметку о решении: короткое знание между сессиями |
-| `notes` | Прочитать заметки: по задаче и/или по подстроке текста |
-| `quality_diff` | Разбор расхождений между двумя прогонами качества |
-| `quality_prune` | Прореживание журнала прогонов качества: копия, подтверждение, номера |
-| `quality_suite` | Набор проверок индекса: размер чанков, сигнатуры, вектор, режим, разбор |
-| `route` | Маршрут: где лежат материалы и какой локальный индекс отвечает |
-| `search_multi` | Поиск «одним ответом»: несколько запросов, копии, кодировки (P1-1) |
-| `shared_index_publish` | Открыть/закрыть публикацию корпуса или изменить допуск клиента |
-| `shared_index_query` | Задать вопрос опубликованному индексу по адресу |
-| `shared_index_status` | Состояние публикации корпуса: открыт ли он для чтения и кто допущен |
-| `siem_export` | Выгрузка журналов во внешнюю SIEM после курсора |
-| `siem_test` | Пробная доставка в приёмник SIEM |
-| `sso_login` | Вход по OIDC: обмен кода авторизации и проверка id_token |
-| `sso_map_roles` | Отображение групп внешнего каталога на роли панели |
-| `task_set` | Назвать текущую задачу (`RAGRAF_TASK` без клиента) |
-| `task_stats` | (§3.4). Строка отчёта по задаче: чем подтверждена работа |
+*Next: [05 · CLI Reference →](05-CLI-Reference) · Agent-side usage: [06 · MCP Integration →](06-MCP-Integration)*

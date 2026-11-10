@@ -6,9 +6,9 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-74%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-67%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.5.6-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![MCP tools](https://img.shields.io/badge/MCP-83%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-76%20operations-success)](04-Operations-Reference)
+[![Version](https://img.shields.io/badge/version-0.10.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
 ---
 
@@ -41,7 +41,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 67 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 76 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Claude Code plugin](14-Claude-Code-Plugin)** — one-command install: MCP, hooks, skill, commands
@@ -57,6 +57,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 - **[Configuration](07-Configuration)** — corpus config, exclusions, secrets
 - **[CPG & Joern Layer](08-CPG-Joern-Layer)** — optional interprocedural graph
 - **[Admin Panel](09-Admin-Panel)** — local web dashboard
+- **[Editions & Licensing](15-Editions-and-Licensing)** — Community, Pro, Enterprise: what a licence opens
 - **[Benchmarks & Limits](11-Benchmarks-and-Limits)** — what was measured, what was not
 
 </td>
@@ -67,7 +68,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 - **[FAQ](12-FAQ)** — short answers to common questions
 - **[Contributing](13-Contributing)** — defect reports, conventions, doctrine checker
 - **[ROADMAP](ROADMAP)** — where the product is going
-- **[Defect Register](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md)** — findings of the 2026-10 revision
+- **[Report a defect](https://github.com/paulmann/RAGRAF/issues/new?template=defect-report.yml)** — the project's defect register itself is not published in the repository; the issue form is the public channel
 
 </td>
 </tr>
@@ -77,7 +78,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ## What RAGRAF is, in one paragraph
 
-An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **38 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
+An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **76 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
 
 ## The headline numbers
 
@@ -119,7 +120,7 @@ Details and the TLS-inspection caveat: [Getting Started](02-Getting-Started#requ
 
 ```
 RAGRAF/
-├─ src/ragraf/          the core: facade (54 ops), MCP server (61 tools), CLI,
+├─ src/ragraf/          the core: facade (76 ops), MCP server (83 tools), CLI,
 │                       indexer, guard, drift ledger, three SQLite stores
 ├─ tools/               entry points: ragraf.py, ragraf-mcp.py, ragraf-admin.py
 ├─ scripts/             install.ps1 · install-joern.ps1 · ragraf.ps1

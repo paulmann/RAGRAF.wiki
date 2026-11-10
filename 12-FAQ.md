@@ -7,7 +7,7 @@
 ### General
 
 **What IS RAGRAF, in one sentence?**
-A local, file-based (SQLite) knowledge index of a codebase that answers an agent's navigation/structure/schema questions through 38 fixed operations — every fact with `file:line`, provenance and freshness marks. → [Home](Home)
+A local, file-based (SQLite) knowledge index of a codebase that answers an agent's navigation/structure/schema questions through 76 fixed operations — every fact with `file:line`, provenance and freshness marks. → [Home](Home)
 
 **Is it a RAG framework? A vector DB? An agent?**
 No, no, no. Vectors are one supplementary layer (FTS5 lexicon + graph are primary, P5). It answers; the agent edits. → [Problem Statement §6](01-Problem-Statement#6-scope--what-ragraf-is-not)
@@ -67,10 +67,10 @@ Yes: `install.ps1 -SummaryJson`, exit codes 0/1/2/3 with documented semantics, `
 Release 1 was PHP-only by owner decision; the pilot corpora are PHP portals. The shipped product already parses 16 languages; PHP remains the deepest-verified path (it's where all 12 Joern surprises were found). → [CPG Layer](08-CPG-Joern-Layer)
 
 **The docs reference files I can't find (`AGENTS.md`, `tests/test_mcp.py`, …).**
-Known release defect (A-01…A-03 in the defect register): the public tree shipped with references to the author's private tooling. EN docs mark every such reference *(not shipped)*; publishing or excising them is roadmap R-REL-1. → [Defect Register](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md)
+Known release defect (A-01…A-03 in the defect register): the public tree shipped with references to the author's private tooling. EN docs mark every such reference *(not shipped)*; publishing or excising them is roadmap R-REL-1. → [Report a defect](https://github.com/paulmann/RAGRAF/issues/new?template=defect-report.yml) (the register itself is not published)
 
-**Docs said 17 operations, the README said 22, MCP had 23. Which is right?**
-All — different scopes and moments. The spec froze **17** for release 1 and keeps that number as history; the shipped facade implements **38** `op_*`; MCP exposes **40** tools (five without a facade operation of their own — `context`, `ensure`, `task`, `usage`, `use_project`; three facade operations are not tools — `calibrate`, `gate`, `task_set`); the CLI `query` accepts **39** names (`OPS`). Re-measured 2026-10-16; generating the reference from code is roadmap R-DOC-2.
+**Three documents once quoted three different counts of operations. Which is right?**
+The shipped code is right; the earlier figures were scopes and moments, not rivals. The specification froze **17** for release 1 and keeps that number as history; the shipped facade implements **76** `op_*`; MCP exposes **83** tools (thirteen tools stand on their own — `context`, `ensure`, `secret_delete`, `secret_grant`, `secret_list`, `secret_policy`, `secret_reveal`, `secret_revoke`, `secret_set`, `secret_show`, `task`, `usage`, `use_project`; six facade operations are not exposed as tools — `calibrate`, `gate`, `shared_index_publish`, `shared_index_query`, `shared_index_status`, `task_set`); the CLI `query` accepts **71** names (`OPS`). Re-measured 2026-11-10 against `src/ragraf/cli.py`; the reference at `/docs/operations/` on the documentation site is generated from the code.
 
 **How do I report a bug so it gets taken seriously?**
 The project's currency is a fact with a reference: reproducible command + output + revision + checksum. There's an issue template for exactly that. → [Contributing](13-Contributing)

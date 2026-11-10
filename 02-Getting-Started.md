@@ -181,7 +181,7 @@ Measured: without it — refusal; with it — 240 MB in 9.2 s. Not needed on hom
 
 ## Smoke-test checklist (what «installed» means)
 
-- [ ] `ragraf --version` prints `ragraf 0.1.0`
+- [ ] `ragraf --version` prints `ragraf 0.10.0`
 - [ ] `ragraf ensure <some project dir>` returns `created` or `actual`
 - [ ] `ragraf -p <cfg> selftest` — all 9 required components OK
 - [ ] `ragraf -p <cfg> query search "<something>"` returns hits with `path:line`

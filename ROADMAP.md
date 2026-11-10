@@ -1,5 +1,109 @@
 # RAGRAF Roadmap
 
+This page holds two things: the release history of the product and the work that is still open. It is not a product plan in the forward sense — the item list at the bottom of the page is the 2026-10 plan, kept as-is so that its identifiers (`R-SEC-1`, `R-PERF-1`, …) keep pointing at something. That list has not been re-scored since it was written.
+
+---
+
+## Where the product stands
+
+The shipped version is **0.10.0**, released 2026-11-10, on Python **>= 3.13**. The surface was re-measured for that release; these are the only counts this page states:
+
+| Measurement | Value |
+|---|---|
+| Version | 0.10.0 |
+| Facade operations | **76** |
+| MCP tools | **83** |
+| CLI subcommands | **26** |
+| `query` operation names | **71** |
+| Capabilities | **20** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 14) |
+| Python | >= 3.13 |
+
+The [Operations Reference](04-Operations-Reference) and [MCP Integration](06-MCP-Integration) pages already carry 76 and 83. The [CLI Reference](05-CLI-Reference) still carries an older measurement of the same surface — that is one of the open items below, not a different product.
+
+**An honest note on the plan below.** The detailed list was written before the 0.4–0.10 line existed, against the code as it stood in 2026-10. Since then eighteen releases closed most of what it lists — including every item it marked as a release blocker. Read as a status report, it therefore overstates what is still open: an item being described there does not mean the work is undone, and a `P0` mark there does not mean a release is blocked. The list is kept for identifier stability only.
+
+---
+
+## Release history
+
+One row per release. "What it delivered" is the release note condensed to one line, not a summary of the whole tree at that moment.
+
+| Version | Date | What it delivered | Surface | GitHub release |
+|---|---|---|---|---|
+| **0.10.0** | 2026-11-10 | Stages X7 and X8: the last three remainders of the nine plan blocks closed, the plan closed — eight blocks complete, one partial (the pin on a live corpus still needs a human confirmation). Added the `provenance` capability (Pro). | 76 ops · 83 MCP tools · 20 capabilities (Pro 14) | published |
+| **0.9.0** | 2026-11-09 | Six stages: provenance of facts, one shared surface counter, intent anchors, behaviour cases, corpus inspection before indexing, and pinning of operation signatures. Added `provenance` (Pro). | 74 ops · 81 MCP tools · 20 capabilities (Pro 14) | tag + changelog |
+| **0.8.0** | 2026-11-07 | `contract-drift` capability (Enterprise): the `contract_drift` operation compares an external declarative manifest — modules, dependencies, contracts, FQN bindings — with the computed graph and returns divergences addressed `file:line` (`unbound_fqn`, `stale_crosslink`, …). | — | tag + changelog |
+| **0.7.0** | 2026-11-06 | Locks become an observable resource: the `locks` command reports the state of every lock file (corpus indexing and registry writes), with a verdict per lock — `alive`, `silent`, `dead`, `unknown`. | — | tag + changelog |
+| **0.6.0** | 2026-11-05 | Document graph, themes, two-level search: a layer of document facts (entities, mentions, relations, addressed `path:line`), deterministic entity clusters, two-level retrieval. | — | tag + changelog |
+| **0.5.6** | 2026-10-31 | Honesty of the evidence kind, and of the checks themselves (stages 10 and 11): dead-end edges 249 → 0, measured 2026-10-30 on rev-0925. | — | tag + changelog |
+| **0.5.5** | 2026-10-30 | Provability of the call graph (stage 8): `evidence.py` records *how* an edge was established — `stated` alone had covered three different ways of finding one. | — | tag + changelog |
+| **0.5.4** | 2026-10-30 | `.ragraf` storage policy as a module (stage 9): cleanup planning, sizes of the three stores and the `cpg` directory, CPG artifacts per revision, `VACUUM` by free-page threshold, protection of the active revision. The motivating measurement was 26 829 MB. | — | tag + changelog |
+| **0.5.3** | 2026-10-30 | Running the checks no longer mutates live state: `src/ragraf/paths.py` became the single source of the state path, which seven modules had each built independently — pointing at the installation. | — | tag + changelog |
+| **0.5.2** | 2026-10-30 | `Activate-RAGRAF.bat` with no arguments executed nothing and still printed `[OK] activation finished` — an `else` bound to the inner `if`. Fixed. | — | tag + changelog |
+| **0.5.1** | 2026-10-30 | Activation kit and trusted key: `enterprise/activation/` ships `activate_ragraf.py`, `Activate-RAGRAF.bat`, `Activate-RAGRAF.ps1`, `ACTIVATION.md`; the product reads an Ed25519-signed licence file and checks the signer against a trusted public key. | — | tag + changelog |
+| **0.5.0** | 2026-10-29 | Document layer: a document as a node of the index rather than text beside it. The content decides the reader, not the extension — `OLE`, `zip`, `RTF`, `HTML` families, with every substitution named in the provenance. | — | tag + changelog |
+| **0.4.1** | 2026-10-28 | `tools/registry_line.py`: the registry line and index sizes are written by a generator, with three outcomes — matched (silence), behind (warning with the date), wrong (error); `--write` rewrites exactly three pieces across six files. | — | tag + changelog |
+| **0.4.0** | 2026-10-26 | Secret broker written rather than promised: `src/ragraf/broker.py` plus two operations — `broker_issue` (a lease on a value, with term, handler and reason) and `broker_rotate` (scheduled rotation); 44 check properties. | — | tag + changelog |
+| **0.3.1** | 2026-10-26 | One closed distribution instead of two: moving from Pro to Enterprise needs no install, Pro stays a licence level inside Enterprise, and there is one manifest (`tools/release/manifest-enterprise.toml`). | — | tag + changelog |
+| **0.3.0** | 2026-10-25 | The edition boundary became a code boundary: `sso.py`, `siem.py`, `attest.py`, `license_offline.py`, `shared_index.py` and their checks are excluded from the Community build by manifest, so the boundary holds by absent files rather than by a rights check; the quality loop moved to `src/ragraf/quality_loop.py`. | — | published |
+| **0.2.1** | 2026-10-24 | The documentation site navigation now names the pages that are actually shipped: the previous `nav` had 20 entries, 17 of them pointing at files the release does not contain. | — | tag + changelog |
+| **0.2.0** | 2026-10-24 | The version is declared once, in `src/ragraf/__init__.py` (`__version__`); `pyproject.toml` reads it through `dynamic = ["version"]`, so the package metadata can no longer drift from the code. | — | tag + changelog |
+| **0.1.0** | 2026-10-12 | First public release — installer, README, anonymised tree (`df7c1be`): 22 facade operations, 23 MCP tools, three SQLite stores (graph / lexvec / control), immutable revisions with an append-only drift ledger, checksum guard with auto-reindex; tree-sitter AST over 16 languages; optional Joern CPG layer with a `degraded` mode. | 22 ops · 23 MCP tools · 16 languages | tag + changelog |
+
+**Only v0.3.0 and v0.10.0 have a published GitHub release.** Everything else in this table — v0.1.0–v0.4.1, the v0.5.x line, v0.6 through v0.9.0 — exists as a git tag plus a `CHANGELOG.md` entry, and is installed the same way. A missing release page is not a missing version.
+
+The changelog digest also carries a block headed "Unreleased" describing the operation-signature pin (stage X6, 2026-11-09). It is not counted as a separate release here: it bears the same date as 0.9.0, whose entry already lists signature pinning among its six stages.
+
+---
+
+## What is open now
+
+Three things, and only these three are supported by the sources behind this page.
+
+### 1. The operation-signature pin needs a human on a live corpus
+
+The 2026-10 plan is described in the 0.10.0 entry as eight blocks closed and **one partial** — the pin on a live corpus remains a human confirmation. The mechanism itself shipped: `contract-pin` (Enterprise) takes a canonical hash of an operation's description — name, parameters with defaults, response keys — from `surface`, and records an `observed_hash` on every call. What is deliberately absent is automatic approval: a person places the pin with `contract_pin_approve`, and nothing confirms itself.
+
+**What it means for you:** you can pin a signature and see drift against it, but on a live corpus the pin is not in place until someone approves it. The capability is not a background guard.
+**Where to check:** the 0.10.0 entry in `CHANGELOG.md`, and `contract-pin` in [Editions and Licensing](15-Editions-and-Licensing).
+
+### 2. Parsing is sequential in the shipped code
+
+Tree-sitter parsing runs one file at a time. The documented "parallel parse (8 cores/16 threads)" is a target, not behaviour — [Architecture](03-Architecture) says so in the performance table, and [Benchmarks and Limits](11-Benchmarks-and-Limits) records it again as a known ceiling. The plan item behind it is `R-PERF-1`, a parallel AST stage over a process pool, with determinism kept by sorted batch order and content-hash IDs.
+
+**What it means for you:** full indexing time scales with core count only in the documentation. The measured end-to-end figures — 71 s on a 323-file corpus including CPG — are wall-clock on the current sequential stage, so a larger corpus costs more than the per-file numbers suggest.
+**Where to check:** [Architecture § Performance contract](03-Architecture#performance-contract-nfr-4-and-reality), the ceilings row in [Benchmarks and Limits](11-Benchmarks-and-Limits), and `R-PERF-1` in the archived plan below.
+
+### 3. Some shipped documents still quote pre-0.4 counts
+
+The repository's own `ROADMAP.md` still carries that revision: it still lists "Tag `v0.1.0`" and "add `CHANGELOG.md`" as P0 release blockers, eighteen releases after both were done. The `R-DOC-1` item inside it therefore still asks for "38 facade ops / 40 MCP tools / 39 CLI query ops" to be synced everywhere — the counts of October, not of 0.10.0.
+
+The same older measurement is still in the wiki's [CLI Reference](05-CLI-Reference): its header records "14 subcommands, 39 `query` operation names" as of 2026-10-16, and a section heading still calls the facade "the 38 facade operations (39 CLI names)". The shipped figures are 26 subcommands, 71 `query` names and 76 operations. Other pages were already brought to 0.10.0 — the [Operations Reference](04-Operations-Reference) states 76, [MCP Integration](06-MCP-Integration) states 83 tools, and the [FAQ](12-FAQ) carries the current split.
+
+**What it means for you:** if you quote a count from the repository plan or from the CLI page header, you are quoting October. Take the numbers from the tables on this page, the Operations Reference or the MCP page instead, or measure them: `src/ragraf/facade.py`, `src/ragraf/cli.py` and `src/ragraf/mcp_server.py` are the authority, and the counts there are the answer.
+**Where to check:** `ROADMAP.md` in the repository root, `R-DOC-1` in the archived plan below, and the header of [CLI Reference](05-CLI-Reference).
+
+**Out of scope for this page:** this is a restructure, not a re-audit. Other items in the 2026-10 plan may well be open as well — nothing here claims they are closed. Re-scoring the plan against 0.10.0 is a separate piece of work.
+
+---
+
+## How planning works
+
+Identifiers are stable and are referenced from outside this page — the wiki links to them, the issue tracker cites them, and the repository plan carries the same list. That is why the 2026-10 text is preserved rather than rewritten with new numbering: an identifier that changes its meaning when it moves is not an identifier.
+
+The live item list is not on this page. It is `ROADMAP.md` and `docs/plans/` in the repository, and it moves with the code. When the two disagree, the repository wins; this page is expected to lag by one revision and says so above rather than pretending otherwise.
+
+Architecture-level conversations belong in issues before they become patches — see [Contributing](13-Contributing).
+
+---
+
+## Archived plan — 2026-10 revision
+
+The priorities and effort marks in this list are historical: they describe the code as it stood in 2026-10, before the 0.4–0.10 line, and have not been re-scored since.
+
+<details>
+<summary>53 items, prioritised before the 0.4–0.10 line</summary>
+
 > Every item was derived from the 2026-10 production revision of the codebase (defect register: `docs/DEFECTS.md`). IDs are stable — the wiki, defect register and issue tracker reference them (`R-SEC-1`, `R-PERF-1`, …).
 >
 > **Priority:** 🔴 P0 — release blocker · 🟠 P1 — next release · 🟡 P2 — planned · ⚪ P3 — backlog/vision.
@@ -126,3 +230,5 @@ v0.4.0+ (vision):              R-PERF-2/5 · R-CPG-3 · R-VIS-*
 ---
 
 *The roadmap is a living document: proposals are discussed in issues (see [Contributing](13-Contributing) — architecture conversations before large patches).*
+
+</details>

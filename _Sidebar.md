@@ -16,6 +16,7 @@
 - [08 · CPG & Joern Layer](08-CPG-Joern-Layer)
 - [09 · Admin Panel](09-Admin-Panel)
 - [14 · Claude Code Plugin](14-Claude-Code-Plugin)
+- [15 · Editions & Licensing](15-Editions-and-Licensing)
 
 ### 🔧 Maintain
 - [10 · Troubleshooting](10-Troubleshooting)
@@ -24,10 +25,10 @@
 ### 🤝 Project
 - [13 · Contributing](13-Contributing)
 - [🗺️ ROADMAP](ROADMAP)
-- [Defect Register (repo)](https://github.com/paulmann/RAGRAF/blob/main/docs/DEFECTS.md)
+- [Report a defect (issue form)](https://github.com/paulmann/RAGRAF/issues/new?template=defect-report.yml)
 - [Source docs (repo)](https://github.com/paulmann/RAGRAF/tree/main/docs)
 
 ### 🔗 Links
-- [🌐 Website — ragraf.ru](https://raggraf.com)
+- [🌐 Website — ragraf.ru](https://ragraf.ru)
 - [📚 Documentation site (GitHub Pages)](https://paulmann.github.io/RAGRAF/)
 - [⭐ Repository](https://github.com/paulmann/RAGRAF)
