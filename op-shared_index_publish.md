@@ -22,7 +22,7 @@ Opening an index outwards and granting a client access are different decisions o
 
 ## How to use it
 
-The operation has no name in `ragraf query`; it is reached through the subcommand listed in [05 · CLI Reference](05-CLI-Reference).
+The operation has neither a `query` name nor an MCP tool in this build. [05 · CLI Reference](05-CLI-Reference) lists it among the methods of closed layers, together with the refusal it answers with.
 
 **No executed example.** This operation needs the pro edition, and the demo run is a community one.
 

@@ -23,7 +23,7 @@ A secret handed out has to be tied to a reason and a term, otherwise the vault t
 
 ## How to use it
 
-The operation has no name in `ragraf query`; it is reached through the subcommand listed in [05 · CLI Reference](05-CLI-Reference).
+The operation has no `query` name in this build. [05 · CLI Reference](05-CLI-Reference) names the channels that do reach it: its MCP tool, and the subcommand of its layer.
 
 The same call through MCP: `ragraf_broker_issue(secret=…)`.
 
