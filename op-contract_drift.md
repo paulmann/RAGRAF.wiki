@@ -94,7 +94,7 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 ## Around this group
 
-← previous in the group: [`contract_pin_approve`](op-contract_pin_approve)
+← previous in the group: [`contract_pin_sample`](op-contract_pin_sample)
 
 → next in the group: [`contract_diff`](op-contract_diff)
 

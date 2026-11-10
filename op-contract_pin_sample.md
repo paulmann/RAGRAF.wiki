@@ -96,7 +96,7 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 ← previous in the group: [`contract_pin_history`](op-contract_pin_history)
 
-→ this is the last operation of the group
+→ next in the group: [`contract_drift`](op-contract_drift)
 
 [The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
