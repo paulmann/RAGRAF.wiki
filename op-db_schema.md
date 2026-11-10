@@ -10,6 +10,31 @@ Structure of the live databases: tables, columns, types, indexes.
 | **MCP tool** | `ragraf_db_schema` · read-only · idempotent · can reach outside the machine |
 | **CLI** | `ragraf -p <config> query db_schema …` |
 
+## Why it exists
+
+The source here is the live database, not the migrations. A disagreement with `schema` — which reads migrations — is itself a finding: it shows that the migrations and the database have parted.
+
+## What it solves
+
+- Read the structure of a live database: tables, columns, types, indexes.
+- Compare the live structure with what the migrations claim.
+- Find the tables that exist in one and not in the other.
+
+## How to use it
+
+The call that produced the answer below, as a command line:
+
+```
+$ ragraf -p demo-corpus.yaml query db_schema
+```
+
+The same call through MCP: `ragraf_db_schema()`.
+
+The call was made on the demo corpus and was refused: **refused: the live database layer was not collected for this revision, so there is no schema to show**
+
+A refusal is part of the contract: the operation names why it cannot answer instead of returning an empty result that would read like "nothing exists".
+
+
 ## Parameters
 
 | Name | Type | Default |
@@ -23,6 +48,31 @@ Structure of the live databases: tables, columns, types, indexes.
 Result keys visible in the code: `info`, `tables`.
 
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | `db_ops.schema`, `db_ops.summary` |
+| Guarded by | the index revision is read (`current_rev`), so every fact belongs to a named revision; a missing index is refused by name (`_no_index`) instead of raising |
+| Writes | nothing outside its own answer |
+| Empty answer | no separate branch: the body returns what it computed |
+
+```mermaid
+flowchart TD
+  Start[query db_schema]
+  Rev{index revision}
+  NoIndex[refused: no index]
+  Call0[db_ops.schema]
+  Call1[db_ops.summary]
+  Out[envelope with result]
+  Start --> Rev
+  Rev -- none --> NoIndex
+  Rev -- rev-N --> Call0
+  Call0 --> Call1
+  Call1 --> Out
+```
 
 ## Where it stops
 
@@ -40,4 +90,6 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_schema` in `src/ragraf/facade.py:1442` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_schema` in `src/ragraf/facade.py:1442` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_db_schema`, `src/ragraf/facade.py:1442`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

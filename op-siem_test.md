@@ -10,15 +10,63 @@ A trial delivery to the SIEM receiver.
 | **MCP tool** | `ragraf_siem_test` · may change state · can reach outside the machine |
 | **CLI** | `ragraf -p <config> query siem_test …` |
 
+## Why it exists
+
+"The export ran" and "the receiver accepts us" are different statements, so the trial delivery is a separate operation. The probe does not move the cursor and does not read the journals, so it can be run as often as needed and before the export is switched on.
+
+## What it solves
+
+- Check that the SIEM receiver accepts the delivery.
+- Prepare the receiver before enabling the export.
+- Repeat the probe without touching the cursor.
+
+## How to use it
+
+Command line: `ragraf -p <config> query siem_test`. The flags follow the parameter names; the CLI maps a few of them to its own switches, listed in [05 · CLI Reference](05-CLI-Reference).
+
+```
+$ ragraf -p <config> query siem_test
+```
+
+The same call through MCP: `ragraf_siem_test()`.
+
+**No executed example.** This operation needs the enterprise edition, and the demo run is a community one.
+
+The call form above is generated from the signature; running it needs a corpus that supports the operation, and the page does not pretend an answer it has not seen.
+
+
 ## Parameters
 
 This operation takes no parameters.
 
 ## What it returns
 
-`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the boundaries below say where it stops.
+`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the diagram below shows the steps that build it.
 
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | `siem_mod.test_delivery` |
+| Guarded by | the capability gate (`_feature_module`) first, so an edition without the capability is refused before any work |
+| Writes | nothing outside its own answer |
+| Empty answer | no separate branch: the body returns what it computed |
+
+```mermaid
+flowchart TD
+  Start[query siem_test]
+  Gate{capability gate}
+  Refused[refused: the edition names the requirement]
+  Call0[siem_mod.test_delivery]
+  Out[envelope with result]
+  Start --> Gate
+  Gate -- closed --> Refused
+  Gate --> Call0
+  Call0 --> Out
+```
 
 ## Where it stops
 
@@ -36,4 +84,6 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_siem_test` in `src/ragraf/facade.py:8549` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_siem_test` in `src/ragraf/facade.py:8549` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_siem_test`, `src/ragraf/facade.py:8549`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

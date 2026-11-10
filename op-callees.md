@@ -10,6 +10,63 @@ What it calls (the confidence threshold is a parameter, stage 10).
 | **MCP tool** | `ragraf_callees` · read-only · idempotent · requires `fqn` |
 | **CLI** | `ragraf -p <config> query callees …` |
 
+## Why it exists
+
+The mirror of `callers`: what a function calls, so a change can be followed downwards before it is made. The confidence threshold is an argument of the call (stage 10), which keeps this answer and `callers` judged by the same rule.
+
+## What it solves
+
+- See what a symbol calls, one direction of the graph.
+- Follow a change downwards through the calls it makes.
+- Apply the same confidence threshold as in `callers`.
+
+## How to use it
+
+The call that produced the answer below, as a command line:
+
+```
+$ ragraf -p demo-corpus.yaml query callees --fqn src/app/service.py:make_order
+```
+
+The same call through MCP: `ragraf_callees(fqn=…)`.
+
+The answer below was captured on the demo corpus, not written for the page:
+
+```json
+{
+ "op": "callees",
+ "index_rev": "rev-0002",
+ "capability": "degraded",
+ "provenance": "none",
+ "found": false,
+ "result": {
+  "target": "src/app/service.py:make_order",
+  "depth": 1,
+  "items": [],
+  "count": 0,
+  "stated": 0,
+  "derived": 0,
+  "confidence_floor": 0.5,
+  "confidence_floor_source": "default",
+  "below_confidence_floor": 2,
+  "name_links": [],
+  "name_links_count": 0,
+  "evidence": {
+   "total": 0,
+   "counts": [],
+   "confirmed": 0,
+   "derived": 0,
+   "derived_share": 0.0,
+   "confirmed_share": 0.0
+  }
+ },
+ "limits_count": 3
+}
+```
+
+The call succeeded. The answer is trimmed to two items per list and to the fields that carry no Russian prose: `limits` and the explanatory strings are counted in the footer below instead of being quoted.
+
+
 ## Parameters
 
 | Name | Type | Default |
@@ -22,9 +79,28 @@ What it calls (the confidence threshold is a parameter, stage 10).
 
 ## What it returns
 
-`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the boundaries below say where it stops.
+`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the diagram below shows the steps that build it.
 
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | no module function: the body computes the answer itself |
+| Guarded by | nothing: no licence gate and no revision check, the body answers directly |
+| Writes | nothing outside its own answer |
+| Empty answer | no separate branch: the body returns what it computed |
+
+```mermaid
+flowchart TD
+  Start[query callees]
+  Body[operation body]
+  Out[envelope with result]
+  Start --> Body
+  Body --> Out
+```
 
 ## Where it stops
 
@@ -42,4 +118,6 @@ The boundary of the whole **Code graph** group is stated once, on the [reference
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_callees` in `src/ragraf/facade.py:3855` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_callees` in `src/ragraf/facade.py:3855` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_callees`, `docs/02_architecture/ARCHITECTURE.md:459`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

@@ -10,6 +10,31 @@ What changed: between revisions AND between migrations and the database (P1-4).
 | **MCP tool** | `ragraf_db_drift` · read-only · idempotent · can reach outside the machine |
 | **CLI** | `ragraf -p <config> query db_drift …` |
 
+## Why it exists
+
+Two different questions are answered together, and neither replaces the other: `drift` is what changed in the LIVE database between two index revisions, and `migrations_vs_live` is which tables and columns the migrations describe but the live database does not have, and the other way round. The second question was asked by nobody before this change: `db_drift` compared two revisions, `db_cross` compared the live database with table names from the code, and "migrations against the database" was checked by nothing.
+
+## What it solves
+
+- See what changed in the live database between two revisions.
+- Find a migration that was never applied, and a table that exists without one.
+- Keep the two questions apart instead of reading one as the other.
+
+## How to use it
+
+The call that produced the answer below, as a command line:
+
+```
+$ ragraf -p demo-corpus.yaml query db_drift
+```
+
+The same call through MCP: `ragraf_db_drift()`.
+
+The call was made on the demo corpus and was refused: **refused: the live database layer was not collected for this revision, so there is nothing to compare**
+
+A refusal is part of the contract: the operation names why it cannot answer instead of returning an empty result that would read like "nothing exists".
+
+
 ## Parameters
 
 | Name | Type | Default |
@@ -20,7 +45,34 @@ What changed: between revisions AND between migrations and the database (P1-4).
 
 Result keys visible in the code: `drift`, `from`, `migrations_vs_live`, `to`.
 
+The body also writes these fields into the answer envelope itself (`extra`): `live_only`, `migrations_only`, `note`.
+
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | `db_ops.drift`, `db_ops.migrations_vs_live` |
+| Guarded by | the index revision is read (`current_rev`), so every fact belongs to a named revision; a missing index is refused by name (`_no_index`) instead of raising |
+| Writes | `live_only`, `migrations_only`, `note` into the answer envelope |
+| Empty answer | no separate branch: the body returns what it computed |
+
+```mermaid
+flowchart TD
+  Start[query db_drift]
+  Rev{index revision}
+  NoIndex[refused: no index]
+  Call0[db_ops.drift]
+  Call1[db_ops.migrations_vs_live]
+  Out[envelope with result]
+  Start --> Rev
+  Rev -- none --> NoIndex
+  Rev -- rev-N --> Call0
+  Call0 --> Call1
+  Call1 --> Out
+```
 
 ## Where it stops
 
@@ -38,4 +90,6 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_drift` in `src/ragraf/facade.py:1568` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_drift` in `src/ragraf/facade.py:1568` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_db_drift`, `src/ragraf/facade.py:1568`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

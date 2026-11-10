@@ -10,15 +10,100 @@ Registry of projects: what is indexed, when, with which checksums.
 | **MCP tool** | `ragraf_catalog` · read-only · idempotent |
 | **CLI** | `ragraf -p <config> query catalog …` |
 
+## Why it exists
+
+The answer to "are the projects separate" is not a matter of belief: each entry has its own root, its own revision and its own checksum. Projects are physically separated by `.ragraf` directories, and the registry only gives the summary view over them.
+
+## What it solves
+
+- See what is indexed on this machine, when, and with which sums.
+- Check that two projects do not share one index.
+- Pick a corpus by its revision and checksum rather than by its name.
+
+## How to use it
+
+The call that produced the answer below, as a command line:
+
+```
+$ ragraf -p demo-corpus.yaml query catalog
+```
+
+The same call through MCP: `ragraf_catalog()`.
+
+The answer below was captured on the demo corpus, not written for the page:
+
+```json
+{
+ "op": "catalog",
+ "index_rev": "rev-0002",
+ "capability": "degraded",
+ "provenance": "index",
+ "found": true,
+ "result": {
+  "version": 1,
+  "count": 1,
+  "entries": [
+   {
+    "category": "demo-corpus",
+    "project": "demo-corpus",
+    "root": "C:/AutoClaw/RAGRAF.git/.work/demo-corpus",
+    "config": "C:/AutoClaw/RAGRAF.git/.work/demo-corpus.config.yaml",
+    "rev_id": "rev-0002",
+    "indexed_at": "2026-11-10T20:08:39+03:00",
+    "capability": "degraded",
+    "corpus_hash": "ab36fd1c181eacb4eadcbe406fd34eaa7a4de470c0cc9b421ba22f015e307892",
+    "config_hash": "f07d136f61e4f808",
+    "files": 11,
+    "nodes": 69,
+    "edges": 91,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "runs": 2,
+    "state": "indexed",
+    "index_enabled": true,
+    "hash_matches": true,
+    "files_now": 11,
+    "verified_by": "fingerprint",
+    "config_matches": true
+   }
+  ]
+ },
+ "limits_count": 1
+}
+```
+
+The call succeeded. The answer is trimmed to two items per list and to the fields that carry no Russian prose: `limits` and the explanatory strings are counted in the footer below instead of being quoted.
+
+
 ## Parameters
 
 This operation takes no parameters.
 
 ## What it returns
 
-`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the boundaries below say where it stops.
+`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the diagram below shows the steps that build it.
+
+The body also writes these fields into the answer envelope itself (`extra`): `note`, `suggest`.
 
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | no module function: the body computes the answer itself |
+| Guarded by | nothing: no licence gate and no revision check, the body answers directly |
+| Writes | `note`, `suggest` into the answer envelope |
+| Empty answer | no separate branch: the body returns what it computed |
+
+```mermaid
+flowchart TD
+  Start[query catalog]
+  Body[operation body]
+  Out[envelope with result]
+  Start --> Body
+  Body --> Out
+```
 
 ## Where it stops
 
@@ -36,4 +121,6 @@ The boundary of the whole **Navigation and reading** group is stated once, on th
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_catalog` in `src/ragraf/facade.py:2595` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_catalog` in `src/ragraf/facade.py:2595` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_catalog`, `src/ragraf/facade.py:2595`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

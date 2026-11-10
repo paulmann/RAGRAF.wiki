@@ -8,9 +8,9 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-86%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-79%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.10.0%2Bunreleased-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.11.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki are the work tree: **0.10.0 plus unreleased changes**. The difference from the released 0.10.0 is three operations and their three tools, all on the contract contour: `contract_diff` (what changed between two releases and what is breaking in it), `contract_pin_history` (who changed the pinned set, when, from which hash to which) and `contract_pin_sample` (what an operation actually returns, not what its description looks like). The released 0.10.0 has 76 operations and 83 tools; this tree has **79 and 86**. The counts are read from the code by `tools/surface_counts.py`, and the surface fingerprint `78789dc47078` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
+> **What the counts describe.** The figures on this wiki describe the release **0.11.0**: **79 operations**, **86 tools**, **26 subcommands**, **74 names** accepted by `ragraf query`, and **20 capabilities** (6 community, 8 pro, 6 enterprise; a Pro licence opens 14). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `78789dc47078` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
 
 ---
 

@@ -86,17 +86,20 @@ All **79** operations of the facade, alphabetically. Each name links to its own 
 
 ## How the operation pages are written
 
-Every one of the 79 pages has the same seven parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
+Every one of the 79 pages has the same ten parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
 
 1. **The name as the title**, and one sentence saying what the operation answers.
 2. **At a glance** — group, edition, capability, MCP tool with its annotations, CLI form.
-3. **Parameters** — name, type and default, read from the signature.
-4. **What it returns** — the result keys when the code shows them, and an honest sentence when it does not.
-5. **Where it stops** — the `limits` field of the answer, and a pointer to the group boundary instead of a copy of it.
-6. **Around this group** — previous and next inside the group, then the hub.
-7. **Where the fields come from** — the file each field is read from.
+3. **Why it exists** — the problem it was created for, with the place the reason is stated.
+4. **What it solves** — the questions it closes and the decisions it supports.
+5. **How to use it** — the call form from the signature, and an answer captured on a real corpus, or the reason why no example was run.
+6. **Parameters** — name, type and default, read from the signature.
+7. **What it returns** — the result keys, and the fields the body adds to the envelope.
+8. **How it works** — what it reads, calls, is guarded by and writes, with a diagram built from those same facts.
+9. **Where it stops** — the `limits` field of the answer, and a pointer to the group boundary instead of a copy of it.
+10. **Around this group** — previous and next inside the group, then the hub.
 
-Two rules hold on every page. A fact that cannot be read from the code is not written: if the result keys are built at runtime, the page says so instead of guessing. And every page names its source, because a claim without a reference is a guess.
+Two rules hold on every page. A fact that cannot be read from the code is not written: if the result keys are built at runtime, the page says so instead of guessing, and if the code has no fork, the diagram has none either. And every page names its source, because a claim without a reference is a guess.
 
 Codes in brackets inside the one-line answers — `FT-11`, `P1-1`, `U1`, `NFR-6`, `R-PERF-1` — are requirement, plan and roadmap identifiers of this project. They are kept verbatim, exactly as they stand in the reference table, so that a sentence on a page can be traced back to the document that asked for it; they are not shortcuts a reader is expected to decode from memory.
 
@@ -106,9 +109,12 @@ The 79 pages are generated, not typed. Editing one by hand is lost at the next r
 
 | Step | Command | What it does |
 |---|---|---|
-| 1 | `python tools/build-op-data.py --out op-data.json` | reads the signatures, the MCP annotations, the edition baseline and the reference table into one file |
-| 2 | `python tools/build-wiki-ops.py` | regenerates the 76 pages, the A–Z index, the hub links and the sidebar entry |
-| 3 | `python tools/check-wiki-ops.py` | 76/76 pages, seven parts in order, previous/next chains whole, names matching the surface |
-| 4 | `python tools/check-wiki-links.py` | every internal link resolves, every external one answers |
+| 1 | `python tools/build-op-data.py --out op-data.json` | reads the signatures, the MCP annotations, the edition baseline, the reference table and the body of each method into one file |
+| 2 | `python tools/build-op-examples.py` | indexes a small demo corpus and runs every read-only community operation, keeping the real answer |
+| 3 | `python tools/build-wiki-ops.py` | regenerates the pages, the A–Z index, the hub links and the sidebar entry |
+| 4 | `python tools/check-wiki-ops.py` | page count, the ten parts in order, previous/next chains whole, names matching the surface |
+| 5 | `python tools/check-op-text.py` | every hand-written reason has a source that exists, and the English fields carry no Cyrillic |
+| 6 | `python tools/check-wiki-diagrams.py` | one diagram per page, its nodes matching the facts of that operation, an entry and an exit |
+| 7 | `python tools/check-wiki-links.py` | every internal link resolves, every external one answers |
 
 The generator lives outside the repository, next to the other documentation tools, because the wiki is a separate git repository: the clone is `RAGRAF.wiki`, the generator runs over it from the project workspace.

@@ -6,11 +6,11 @@ This page holds two things: the release history of the product and the work that
 
 ## Where the product stands
 
-The shipped version is **0.10.0**, released 2026-11-10, on Python **>= 3.13**. The surface was re-measured for that release; these are the only counts this page states:
+The shipped version is **0.11.0**, released 2026-11-10, on Python **>= 3.13**. The surface was re-measured for that release, and the first row of the table is the version the other five rows belong to:
 
 | Measurement | Value |
 |---|---|
-| Version | 0.10.0 |
+| Version | 0.11.0 |
 | Facade operations | **79** |
 | MCP tools | **86** |
 | CLI subcommands | **26** |
@@ -18,7 +18,7 @@ The shipped version is **0.10.0**, released 2026-11-10, on Python **>= 3.13**. T
 | Capabilities | **20** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 14) |
 | Python | >= 3.13 |
 
-The counts describe the current work tree: **0.10.0 plus three unreleased operations and their tools** — `contract_diff`, `contract_pin_history` and `contract_pin_sample`. The released 0.10.0 has 76 operations and 83 tools; the wiki states the work-tree figures because that is what the code in the tree contains. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures.
+The counts are those of the release: the code in the tree and the release carry the same surface, so there is no work-tree figure beside a released one. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures, and `python tools/surface_counts.py` prints them from the code.
 
 **An honest note on the plan below.** The detailed list was written before the 0.4–0.10 line existed, against the code as it stood in 2026-10. Since then eighteen releases closed most of what it lists — including every item it marked as a release blocker. Read as a status report, it therefore overstates what is still open: an item being described there does not mean the work is undone, and a `P0` mark there does not mean a release is blocked. The list is kept for identifier stability only.
 
@@ -30,6 +30,7 @@ One row per release. "What it delivered" is the release note condensed to one li
 
 | Version | Date | What it delivered | Surface | GitHub release |
 |---|---|---|---|---|
+| **0.11.0** | 2026-11-10 | Stages X6–X21: the contract contour finished — behaviour probes (`contract_pin_sample`), the change journal (`contract_pin_history`) and the release-to-release summary (`contract_diff`); release report and gate in the supply. Every operation page of this wiki was rebuilt from the code in the same release. | 79 ops · 86 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.10.0** | 2026-11-10 | Stages X7 and X8: the last three remainders of the nine plan blocks closed, the plan closed — eight blocks complete, one partial (the pin on a live corpus still needs a human confirmation). Added the `provenance` capability (Pro). | 76 ops · 83 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.9.0** | 2026-11-09 | Six stages: provenance of facts, one shared surface counter, intent anchors, behaviour cases, corpus inspection before indexing, and pinning of operation signatures. Added `provenance` (Pro). | 74 ops · 81 MCP tools · 20 capabilities (Pro 14) | tag + changelog |
 | **0.8.0** | 2026-11-07 | `contract-drift` capability (Enterprise): the `contract_drift` operation compares an external declarative manifest — modules, dependencies, contracts, FQN bindings — with the computed graph and returns divergences addressed `file:line` (`unbound_fqn`, `stale_crosslink`, …). | — | tag + changelog |
@@ -50,7 +51,7 @@ One row per release. "What it delivered" is the release note condensed to one li
 | **0.2.0** | 2026-10-24 | The version is declared once, in `src/ragraf/__init__.py` (`__version__`); `pyproject.toml` reads it through `dynamic = ["version"]`, so the package metadata can no longer drift from the code. | — | tag + changelog |
 | **0.1.0** | 2026-10-12 | First public release — installer, README, anonymised tree (`df7c1be`): 22 facade operations, 23 MCP tools, three SQLite stores (graph / lexvec / control), immutable revisions with an append-only drift ledger, checksum guard with auto-reindex; tree-sitter AST over 16 languages; optional Joern CPG layer with a `degraded` mode. | 22 ops · 23 MCP tools · 16 languages | tag + changelog |
 
-**Only v0.3.0 and v0.10.0 have a published GitHub release.** Everything else in this table — v0.1.0–v0.4.1, the v0.5.x line, v0.6 through v0.9.0 — exists as a git tag plus a `CHANGELOG.md` entry, and is installed the same way. A missing release page is not a missing version.
+**Only v0.3.0, v0.10.0 and v0.11.0 have a published GitHub release.** Everything else in this table — v0.1.0–v0.4.1, the v0.5.x line, v0.6 through v0.9.0 — exists as a git tag plus a `CHANGELOG.md` entry, and is installed the same way. A missing release page is not a missing version.
 
 The changelog digest also carries a block headed "Unreleased" describing the operation-signature pin (stage X6, 2026-11-09). It is not counted as a separate release here: it bears the same date as 0.9.0, whose entry already lists signature pinning among its six stages.
 

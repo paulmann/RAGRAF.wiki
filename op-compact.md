@@ -10,6 +10,27 @@ Retention policy: how much `.ragraf` takes up and what can be removed.
 | **MCP tool** | `ragraf_compact` · changes state · idempotent |
 | **CLI** | not a `query` name — see [05 · CLI Reference](05-CLI-Reference) for the subcommand that reaches it |
 
+## Why it exists
+
+The operation that changes the disk must first name the numbers, so the default is a plan only and the decision stays with the caller. `apply=True` removes the tail of the rotation, CPG artefacts outside the storage and temporary files, then runs `VACUUM` where that is justified. The measurement that produced the operation (30.10.2026): `.ragraf` occupied 26 829 MB against 8 808 MB of index data, `cpg/` held artefacts of 473 revisions no longer in any store, and the lexical store held 7 729 196 rows of document layer from 265 revisions outside the history.
+
+## What it solves
+
+- See how much `.ragraf` occupies and what can be removed, before anything is removed.
+- Reclaim space with a copy-first, count-first procedure instead of deleting blindly.
+- Rely on the guards: the revision history in `control.sqlite` never changes, the active revision is protected by a check, artefacts with unrecognised names are left alone, and a deletion that touches the live revision rolls back with `StoragePolicyError`.
+
+## How to use it
+
+The operation has no name in `ragraf query`; it is reached through the subcommand listed in [05 · CLI Reference](05-CLI-Reference).
+
+The same call through MCP: `ragraf_compact()`.
+
+**No executed example.** This operation changes state, and an example is not worth a write.
+
+The call form above is generated from the signature; running it needs a corpus that supports the operation, and the page does not pretend an answer it has not seen.
+
+
 ## Parameters
 
 | Name | Type | Default |
@@ -20,9 +41,36 @@ Retention policy: how much `.ragraf` takes up and what can be removed.
 
 ## What it returns
 
-`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the boundaries below say where it stops.
+`result` is assembled at runtime, so the code carries no static list of its keys: the shape is whatever the sentence above describes, and the diagram below shows the steps that build it.
+
+The body also writes these fields into the answer envelope itself (`extra`): `next`, `suggest`.
 
 The envelope around the result is the same for every operation; how to read it: [04 · Operations reference](04-Operations-Reference#how-to-read-an-answer).
+
+## How it works
+
+| Step | What happens |
+|---|---|
+| Reads | none of the three stores directly — the answer comes through the engine the body calls, or from what the call is given |
+| Calls | `storage_mod.apply`, `storage_mod.plan` |
+| Guarded by | nothing: no licence gate and no revision check, the body answers directly |
+| Writes | `next`, `suggest` into the answer envelope |
+| Empty answer | yes, and names where to go instead: `index_status`, `compact` |
+
+```mermaid
+flowchart TD
+  Start[query compact]
+  Call0[storage_mod.apply]
+  Call1[storage_mod.plan]
+  Found{found}
+  Empty[empty result + suggest: index_status compact]
+  Out[envelope with result]
+  Start --> Call0
+  Call0 --> Call1
+  Call1 --> Found
+  Found -- no --> Empty
+  Found -- yes --> Out
+```
 
 ## Where it stops
 
@@ -44,4 +92,6 @@ The boundary of the whole **Corpus administration** group is stated once, on the
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_compact` in `src/ragraf/facade.py:3311` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_compact` in `src/ragraf/facade.py:3311` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+
+*The reason and the tasks above are a translation of the docstring of `op_compact`, `src/ragraf/facade.py:3311`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
