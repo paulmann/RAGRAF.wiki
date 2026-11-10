@@ -7,7 +7,7 @@ Issuing a secret on request: a lease with a term, a grantor and a reason.
 | **Group** | [External contours](04-Operations-Reference#external-contours) |
 | **Edition** | pro — opens with a Pro licence |
 | **Capability** | `secret-broker` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_broker_issue` · may change state |
+| **MCP tool** | `ragraf_broker_issue` · may change state · requires `secret` |
 | **CLI** | not a `query` name — see [05 · CLI Reference](05-CLI-Reference) for the subcommand that reaches it |
 
 ## Parameters
@@ -38,8 +38,8 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 → next in the group: [`broker_rotate`](op-broker_rotate)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_broker_issue` (line 8975 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_broker_issue` in `src/ragraf/facade.py:9036` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

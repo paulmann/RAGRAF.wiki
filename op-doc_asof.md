@@ -7,7 +7,7 @@ Search across documents valid on a date (the validity interval).
 | **Group** | [Provenance and staleness](04-Operations-Reference#provenance-and-staleness) |
 | **Edition** | pro — opens with a Pro licence |
 | **Capability** | `provenance` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_doc_asof` · read-only · idempotent |
+| **MCP tool** | `ragraf_doc_asof` · read-only · idempotent · requires `query`, `date` |
 | **CLI** | `ragraf -p <config> query doc_asof …` |
 
 ## Parameters
@@ -39,8 +39,8 @@ The boundary of the whole **Provenance and staleness** group is stated once, on 
 
 → next in the group: [`dependents`](op-dependents)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Provenance and staleness](04-Operations-Reference#provenance-and-staleness)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Provenance and staleness](04-Operations-Reference#provenance-and-staleness)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_doc_asof` (line 5875 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_doc_asof` in `src/ragraf/facade.py:5936` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

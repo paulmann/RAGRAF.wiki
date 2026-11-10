@@ -34,8 +34,8 @@ The boundary of the whole **Documents** group is stated once, on the [reference 
 
 → this is the last operation of the group
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_global_overview` (line 5700 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_global_overview` in `src/ragraf/facade.py:5761` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

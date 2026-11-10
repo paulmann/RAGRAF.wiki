@@ -7,7 +7,7 @@ Search across document chunks: the fact, its address, its provenance.
 | **Group** | [Documents](04-Operations-Reference#documents) |
 | **Edition** | community — works without a licence |
 | **Capability** | `documents` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_doc_search` · read-only · idempotent |
+| **MCP tool** | `ragraf_doc_search` · read-only · idempotent · requires `query` |
 | **CLI** | `ragraf -p <config> query doc_search …` |
 
 ## Parameters
@@ -41,8 +41,8 @@ The boundary of the whole **Documents** group is stated once, on the [reference 
 
 → next in the group: [`doc_get`](op-doc_get)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_doc_search` (line 5761 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_doc_search` in `src/ragraf/facade.py:5822` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

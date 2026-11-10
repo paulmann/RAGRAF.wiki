@@ -7,7 +7,7 @@ Tracing decisions about permissions (U6).
 | **Group** | [Databases](04-Operations-Reference#databases) |
 | **Edition** | community — works without a licence |
 | **Capability** | `schema` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_policy_trace` · read-only · idempotent |
+| **MCP tool** | `ragraf_policy_trace` · read-only · idempotent · requires `symbol` |
 | **CLI** | `ragraf -p <config> query policy_trace …` |
 
 ## Parameters
@@ -38,8 +38,8 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 → next in the group: [`class_usage`](op-class_usage)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_policy_trace` (line 6574 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_policy_trace` in `src/ragraf/facade.py:6635` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

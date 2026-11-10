@@ -48,7 +48,7 @@ Twenty capabilities, each with the operations it opens. Operation names are the 
 | `shared-index` | Pro | `shared_index_status`, `shared_index_publish`, `shared_index_query` | the team's shared index: publishing a corpus for reading over the network, admitting clients and queries against the published index |
 | `attestation` | Enterprise | `attest_bundle` | attestation of the distribution: a signed set of evidence for an external audit |
 | `contract-drift` | Enterprise | `contract_drift` | checking intent against code by FQN: modules, contracts, the drift detector |
-| `contract-pin` | Enterprise | `contract_pin_status`, `contract_pin_approve` | pinning the operation signature: the hash of the description (parameters with defaults and response keys) is confirmed by a human, and any divergence or client breakage shows up in the journal |
+| `contract-pin` | Enterprise | `contract_pin_status`, `contract_pin_approve`, `contract_diff` | pinning the operation signature: the hash of the description (parameters with defaults and response keys) is confirmed by a human, and any divergence or client breakage shows up in the journal |
 | `offline-license` | Enterprise | `license_offline` | an offline licence for a closed contour |
 | `siem-export` | Enterprise | `siem_export`, `siem_test` | export of access logs and of the secret-vault audit events to an external SIEM (syslog or HTTP), with a delivery check |
 | `sso` | Enterprise | `sso_login`, `sso_map_roles` | single sign-on: OIDC authorization code + PKCE and mapping of external directory groups onto panel roles (SAML is not implemented — a refusal with a reason) |

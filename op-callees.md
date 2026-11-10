@@ -7,7 +7,7 @@ What it calls (the confidence threshold is a parameter, stage 10).
 | **Group** | [Code graph](04-Operations-Reference#code-graph) |
 | **Edition** | community — works without a licence |
 | **Capability** | `graph` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_callees` · read-only · idempotent |
+| **MCP tool** | `ragraf_callees` · read-only · idempotent · requires `fqn` |
 | **CLI** | `ragraf -p <config> query callees …` |
 
 ## Parameters
@@ -38,8 +38,8 @@ The boundary of the whole **Code graph** group is stated once, on the [reference
 
 → next in the group: [`impact`](op-impact)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Code graph](04-Operations-Reference#code-graph)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Code graph](04-Operations-Reference#code-graph)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_callees` (line 3561 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_callees` in `src/ragraf/facade.py:3622` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

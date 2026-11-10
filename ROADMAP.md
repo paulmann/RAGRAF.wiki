@@ -11,14 +11,14 @@ The shipped version is **0.10.0**, released 2026-11-10, on Python **>= 3.13**. T
 | Measurement | Value |
 |---|---|
 | Version | 0.10.0 |
-| Facade operations | **76** |
-| MCP tools | **83** |
+| Facade operations | **77** |
+| MCP tools | **84** |
 | CLI subcommands | **26** |
-| `query` operation names | **71** |
+| `query` operation names | **72** |
 | Capabilities | **20** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 14) |
 | Python | >= 3.13 |
 
-The [Operations Reference](04-Operations-Reference) and [MCP Integration](06-MCP-Integration) pages already carry 76 and 83. The [CLI Reference](05-CLI-Reference) still carries an older measurement of the same surface — that is one of the open items below, not a different product.
+The counts describe the current work tree: **0.10.0 plus the unreleased `contract_diff` operation and its `ragraf_contract_diff` tool**. The released 0.10.0 has 76 operations and 83 tools; the wiki states the work-tree figures because that is what the code in the tree contains. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures.
 
 **An honest note on the plan below.** The detailed list was written before the 0.4–0.10 line existed, against the code as it stood in 2026-10. Since then eighteen releases closed most of what it lists — including every item it marked as a release blocker. Read as a status report, it therefore overstates what is still open: an item being described there does not mean the work is undone, and a `P0` mark there does not mean a release is blocked. The list is kept for identifier stability only.
 
@@ -74,14 +74,18 @@ Tree-sitter parsing runs one file at a time. The documented "parallel parse (8 c
 **What it means for you:** full indexing time scales with core count only in the documentation. The measured end-to-end figures — 71 s on a 323-file corpus including CPG — are wall-clock on the current sequential stage, so a larger corpus costs more than the per-file numbers suggest.
 **Where to check:** [Architecture § Performance contract](03-Architecture#performance-contract-nfr-4-and-reality), the ceilings row in [Benchmarks and Limits](11-Benchmarks-and-Limits), and `R-PERF-1` in the archived plan below.
 
-### 3. Some shipped documents still quote pre-0.4 counts
+### 3. Documentation that quotes older counts
 
-The repository's own `ROADMAP.md` still carries that revision: it still lists "Tag `v0.1.0`" and "add `CHANGELOG.md`" as P0 release blockers, eighteen releases after both were done. The `R-DOC-1` item inside it therefore still asks for "38 facade ops / 40 MCP tools / 39 CLI query ops" to be synced everywhere — the counts of October, not of 0.10.0.
+Two things were true in October and are not any more, and saying so is the point of this section.
 
-The same older measurement is still in the wiki's [CLI Reference](05-CLI-Reference): its header records "14 subcommands, 39 `query` operation names" as of 2026-10-16, and a section heading still calls the facade "the 38 facade operations (39 CLI names)". The shipped figures are 26 subcommands, 71 `query` names and 76 operations. Other pages were already brought to 0.10.0 — the [Operations Reference](04-Operations-Reference) states 76, [MCP Integration](06-MCP-Integration) states 83 tools, and the [FAQ](12-FAQ) carries the current split.
+The repository's own `ROADMAP.md` used to list "Tag `v0.1.0`" and "add `CHANGELOG.md`" as P0 release blockers, eighteen releases after both were done. It now opens with a status block for 0.10.0 and a table of six items marked closed, each with the artefact in the tree that proves it and the command that re-checks it. One item of that plan is still open and is marked as such: `R-REL-1`, references to tooling that the public tree does not ship.
 
-**What it means for you:** if you quote a count from the repository plan or from the CLI page header, you are quoting October. Take the numbers from the tables on this page, the Operations Reference or the MCP page instead, or measure them: `src/ragraf/facade.py`, `src/ragraf/cli.py` and `src/ragraf/mcp_server.py` are the authority, and the counts there are the answer.
-**Where to check:** `ROADMAP.md` in the repository root, `R-DOC-1` in the archived plan below, and the header of [CLI Reference](05-CLI-Reference).
+The wiki's [CLI Reference](05-CLI-Reference) used to carry "14 subcommands, 39 `query` operation names" from 2026-10-16. It now carries the measured surface: 26 subcommands and 72 `query` names, with the difference between 77 operations and 72 names explained in the page itself.
+
+What remains is deliberate: the archived plan below keeps the October counts (**38 / 40 / 39**) because the plan is quoted as it stood, and rewriting it would destroy the record of what was asked for.
+
+**What it means for you:** the counts to quote are the ones on this page and on the Operations Reference — 77 operations, 84 tools, 26 subcommands, 72 `query` names, 20 capabilities — and they describe the current work tree (0.10.0 plus unreleased changes). The released 0.10.0 has 76 and 83.
+**Where to check:** `python tools/surface_counts.py` in the repository prints all of them from the code; the identifiers behind the October figures are in `R-DOC-1` of the archived plan below.
 
 **Out of scope for this page:** this is a restructure, not a re-audit. Other items in the 2026-10 plan may well be open as well — nothing here claims they are closed. Re-scoring the plan against 0.10.0 is a separate piece of work.
 

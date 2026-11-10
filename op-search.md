@@ -7,7 +7,7 @@ Hybrid search: lexis + vectors (RRF), every hit with its provenance.
 | **Group** | [Navigation and reading](04-Operations-Reference#navigation-and-reading) |
 | **Edition** | community — works without a licence |
 | **Capability** | `search` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_search` · read-only · idempotent |
+| **MCP tool** | `ragraf_search` · read-only · idempotent · requires `query` |
 | **CLI** | `ragraf -p <config> query search …` |
 
 ## Parameters
@@ -44,8 +44,8 @@ The boundary of the whole **Navigation and reading** group is stated once, on th
 
 → next in the group: [`search_multi`](op-search_multi)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Navigation and reading](04-Operations-Reference#navigation-and-reading)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Navigation and reading](04-Operations-Reference#navigation-and-reading)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_search` (line 4294 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_search` in `src/ragraf/facade.py:4355` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

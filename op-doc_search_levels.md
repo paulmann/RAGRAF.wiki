@@ -7,7 +7,7 @@ Dual-level search: local facts and the global level in one answer.
 | **Group** | [Documents](04-Operations-Reference#documents) |
 | **Edition** | community — works without a licence |
 | **Capability** | `search` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_doc_search_levels` · read-only · idempotent |
+| **MCP tool** | `ragraf_doc_search_levels` · read-only · idempotent · requires `query` |
 | **CLI** | `ragraf -p <config> query doc_search_levels …` |
 
 ## Parameters
@@ -36,8 +36,8 @@ The boundary of the whole **Documents** group is stated once, on the [reference 
 
 → next in the group: [`doc_ocr`](op-doc_ocr)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_doc_search_levels` (line 4589 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_doc_search_levels` in `src/ragraf/facade.py:4650` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

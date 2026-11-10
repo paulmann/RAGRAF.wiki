@@ -6,7 +6,7 @@
 
 ## The one-paragraph model
 
-RAGRAF snapshots a corpus into an **immutable revision** (`rev-NNNN`): a property/AST graph, an FTS5 lexicon, 384-dim vectors, a DB schema parsed from migrations, and optional interprocedural calls from Joern — all in **three SQLite files** inside `<project>/.ragraf/`. Reads go through a **facade of 76 fixed operations** (no query language), each answer wrapped in an **envelope** (`index_rev`, `capability`, `drift`, `provenance`, `limits`, `stale_warnings`, `freshness`). While the agent edits code, the index does **not** change: deltas accumulate in an **append-only drift ledger**, affected facts get marked `stale`, and a **checksum guard** reindexes automatically (or on `reindex`), archiving the ledger into a «what changed in the knowledge» report.
+RAGRAF snapshots a corpus into an **immutable revision** (`rev-NNNN`): a property/AST graph, an FTS5 lexicon, 384-dim vectors, a DB schema parsed from migrations, and optional interprocedural calls from Joern — all in **three SQLite files** inside `<project>/.ragraf/`. Reads go through a **facade of 77 fixed operations** (no query language), each answer wrapped in an **envelope** (`index_rev`, `capability`, `drift`, `provenance`, `limits`, `stale_warnings`, `freshness`). While the agent edits code, the index does **not** change: deltas accumulate in an **append-only drift ledger**, affected facts get marked `stale`, and a **checksum guard** reindexes automatically (or on `reindex`), archiving the ledger into a «what changed in the knowledge» report.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
         K[("control.sqlite")]
     end
     subgraph FAC["Facade"]
-        E["76 operations<br/>+ envelope"]
+        E["77 operations<br/>+ envelope"]
     end
     F --> S
     A & R & SC & C --> G
@@ -113,8 +113,8 @@ Components are separate processes, not libraries inside the agent:
 
 | Layer | Component | Tech |
 |---|---|---|
-| L5 integration | MCP server (stdio, JSON-RPC 2.0, 83 `ragraf_*` tools), project `AGENTS.md` regimen, skill | Python |
-| L4 facade | 76 operations + envelope + drift gate | `src/ragraf/facade.py` |
+| L5 integration | MCP server (stdio, JSON-RPC 2.0, 84 `ragraf_*` tools), project `AGENTS.md` regimen, skill | Python |
+| L4 facade | 77 operations + envelope + drift gate | `src/ragraf/facade.py` |
 | L3 stores | graph / lexvec / control | SQLite 3.50.4 + FTS5 + sqlite-vec |
 | L2 loading | normalize → schema → dedupe → idempotent revision load → invariant checks | `indexer.py`, `revisions.py` |
 | L1 extractors | CPG (Joern+JDK) · symbols (SCIP/PHPStan where available) · syntax (tree-sitter, 29 languages) · SQL/DB (migrations, `information_schema`) · text (md/comments/docblocks) | `extract/`, `cpg.py`, `schema_db.py` |

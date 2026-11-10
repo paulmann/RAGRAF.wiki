@@ -7,7 +7,7 @@ What a change will touch. Proven and heuristic links kept apart (FT-18).
 | **Group** | [Code graph](04-Operations-Reference#code-graph) |
 | **Edition** | community — works without a licence |
 | **Capability** | `graph` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_impact` · read-only · idempotent |
+| **MCP tool** | `ragraf_impact` · read-only · idempotent · requires `target` |
 | **CLI** | `ragraf -p <config> query impact …` |
 
 ## Parameters
@@ -39,8 +39,8 @@ The boundary of the whole **Code graph** group is stated once, on the [reference
 
 → next in the group: [`slice`](op-slice)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Code graph](04-Operations-Reference#code-graph)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Code graph](04-Operations-Reference#code-graph)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_impact` (line 3567 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_impact` in `src/ragraf/facade.py:3628` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

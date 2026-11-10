@@ -7,7 +7,7 @@ Who reads a table and who writes it (U4, U5).
 | **Group** | [Databases](04-Operations-Reference#databases) |
 | **Edition** | community — works without a licence |
 | **Capability** | `schema` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_table_usage` · read-only · idempotent |
+| **MCP tool** | `ragraf_table_usage` · read-only · idempotent · requires `table` |
 | **CLI** | `ragraf -p <config> query table_usage …` |
 
 ## Parameters
@@ -36,8 +36,8 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 → next in the group: [`write_check`](op-write_check)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Databases](04-Operations-Reference#databases)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_table_usage` (line 6438 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_table_usage` in `src/ragraf/facade.py:6499` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

@@ -7,7 +7,7 @@ An entity's neighbours in the document graph: each with the address of its citat
 | **Group** | [Documents](04-Operations-Reference#documents) |
 | **Edition** | pro — opens with a Pro licence |
 | **Capability** | `doc-graph` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_entity_neighbors` · read-only · idempotent |
+| **MCP tool** | `ragraf_entity_neighbors` · read-only · idempotent · requires `entity` |
 | **CLI** | `ragraf -p <config> query entity_neighbors …` |
 
 ## Parameters
@@ -38,8 +38,8 @@ The boundary of the whole **Documents** group is stated once, on the [reference 
 
 → next in the group: [`doc_relations`](op-doc_relations)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Documents](04-Operations-Reference#documents)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_entity_neighbors` (line 5567 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_entity_neighbors` in `src/ragraf/facade.py:5628` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

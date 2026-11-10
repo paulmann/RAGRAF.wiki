@@ -33,10 +33,10 @@ The boundary of the whole **External contours** group is stated once, on the [re
 
 ← previous in the group: [`contract_pin_approve`](op-contract_pin_approve)
 
-→ this is the last operation of the group
+→ next in the group: [`contract_diff`](op-contract_diff)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [External contours](04-Operations-Reference#external-contours)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_contract_drift` (line 1612 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_contract_drift` in `src/ragraf/facade.py:1612` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*

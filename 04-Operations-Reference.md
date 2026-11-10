@@ -2,7 +2,7 @@
 
 *The complete list of RAGRAF facade operations: edition, what each one answers, the parameters it takes and where its answer stops.*
 
-There are exactly **76 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine.
+There are exactly **77 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine.
 
 An operation name is what you pass to the CLI (`ragraf query <operation>`) and what follows `ragraf_` in the MCP tool name. The edition next to a name is the licence level that opens the operation: `community` works without a licence, `pro` and `enterprise` require a signed file.
 
@@ -185,7 +185,8 @@ The team's shared index, the secret broker, single sign-on, export to SIEM, atte
 | [`attest_bundle`](op-attest_bundle) | enterprise | Attesting a delivery: assemble a signed bundle or verify a ready one | `verify`, `out`, `bundle`, `tree` |
 | [`license_offline`](op-license_offline) | enterprise | Offline licence for a closed contour: request, issue, acceptance, transfer | `mode`, `request`, `license`, `out` |
 | [`contract_pin_status`](op-contract_pin_status) | enterprise | Pinning of operation signatures: what is confirmed, what has diverged | `limit` |
-| [`contract_pin_approve`](op-contract_pin_approve) | enterprise | Confirm the current description of an operation (or of all of them) by a human | `op`, `everything`, `by`, `note` |
+| [`contract_pin_approve`](op-contract_pin_approve) | enterprise | Confirm the current description of an operation (or of all of them) by a human | `op`, `everything`, `by`, `note`, `kind` |
+| [`contract_diff`](op-contract_diff) | enterprise | Changes to the contract between two releases: what appeared, what disappeared and what changed, with breaking and compatible kept apart | `before`, `after` |
 | [`contract_drift`](op-contract_drift) | enterprise | Reconciling intent and code by FQN: modules, dependencies, contracts | `manifest_path`, `source` |
 
 **What it does not show.** Contours need their own configuration (keys, certificates, shared directories); without it the operation refuses with an `edition` or `license` kind, rather than "working halfway".

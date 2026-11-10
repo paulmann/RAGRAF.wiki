@@ -1,12 +1,12 @@
 # MCP Integration
 
-*The stdio server an agent launches: 83 tools, how each one maps to a facade operation, ready-made client configurations, the handshake check, and the working regimen that keeps conclusions honest.*
+*The stdio server an agent launches: 84 tools, how each one maps to a facade operation, ready-made client configurations, the handshake check, and the working regimen that keeps conclusions honest.*
 
 ---
 
 ## 1. What the MCP server is
 
-There are **83 tools**. The server is a stdio process that the agent launches: no network is used and no port is opened.
+There are **84 tools**. The server is a stdio process that the agent launches: no network is used and no port is opened.
 
 As the client sees it, a tool is named `ragraf_<operation>` — the facade operation with a prefix. The rule has meaningful exceptions, and they are listed rather than hidden: 70 tools are their operation one-for-one, 13 tools have their own job, and 6 facade operations have no tool at all (§4–§6).
 
@@ -129,9 +129,9 @@ Without an agent RAGRAF works as an ordinary command — `ragraf ensure`, `ragra
 
 ## 4. Tool → operation
 
-The operation column links to the page of that operation; the tool column is the name the agent passes. The 76 operation pages are indexed on [Operations A–Z](Operations-Index).
+The operation column links to the page of that operation; the tool column is the name the agent passes. The 77 operation pages are indexed on [Operations A–Z](Operations-Index).
 
-**Measured surface: 83 tools, 76 facade operations.** 70 tools are their operation one-for-one, the remaining 13 stand on their own (§5), and 6 operations have no tool of their own (§6). Paid-level tools appear only at the licence level that opens them.
+**Measured surface: 84 tools, 77 facade operations.** 71 tools are their operation one-for-one, the remaining 13 stand on their own (§5), and 6 operations have no tool of their own (§6). Paid-level tools appear only at the licence level that opens them.
 
 | Tool | Facade operation | Hint | Required parameters |
 |---|---|---|---|
@@ -145,6 +145,7 @@ The operation column links to the page of that operation; the tool column is the
 | `ragraf_code` | [`code`](op-code) | read-only | — |
 | `ragraf_compact` | [`compact`](op-compact) | changes state (destructive) | — |
 | `ragraf_context` | — (own tool) | read-only | — |
+| `ragraf_contract_diff` | [`contract_diff`](op-contract_diff) | read-only | `before`, `after` |
 | `ragraf_contract_drift` | [`contract_drift`](op-contract_drift) | read-only | — |
 | `ragraf_contract_pin_approve` | [`contract_pin_approve`](op-contract_pin_approve) | changes state | — |
 | `ragraf_contract_pin_status` | [`contract_pin_status`](op-contract_pin_status) | read-only | — |
@@ -270,7 +271,7 @@ $list  = '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 $init, $ready, $list | & "<RAGRAF>/.venv/Scripts/python.exe" "<RAGRAF>/tools/ragraf-mcp.py" --project "<corpus config>" --agent probe
 ```
 
-Expect `serverInfo` in response 1 and **83 tools** in response 2.
+Expect `serverInfo` in response 1 and **84 tools** in response 2.
 
 ### In any client
 
@@ -379,7 +380,7 @@ Forbidden:
 | `MATCH ... RETURN` is rejected with `-32602` | graph queries are not part of the surface (FT-15) | use the fixed operation set; a search query containing `return ` can also trip the filter (defect C-02) |
 | Two clients show different tool prefixes | each host names tools its own way: `source_ragraf_*` (AutoClaw), `mcp__ragraf__*` (server registered in `~/.claude.json`), `mcp__plugin_ragraf_ragraf__*` (Claude Code plugin) | none — the permission check and the skill recognise all three forms |
 
-For an AutoClaw connection the **Test** button should report `Connected · N tools`, where N is the number of tools in the build (83 as measured here).
+For an AutoClaw connection the **Test** button should report `Connected · N tools`, where N is the number of tools in the build (84 as measured here).
 
 ---
 

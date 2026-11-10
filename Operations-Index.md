@@ -1,6 +1,6 @@
 # Operations A–Z
 
-All **76** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
+All **77** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
 
 | Operation | Group | Edition | MCP | CLI | What it answers |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@ All **76** operations of the facade, alphabetically. Each name links to its own 
 | [`class_usage`](op-class_usage) | [Databases](04-Operations-Reference#databases) | community | yes | yes | Presentation classes: where each is defined, where used, what diverges |
 | [`code`](op-code) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | community | yes | yes | Symbol bodies — only on an explicit request |
 | [`compact`](op-compact) | [Corpus administration](04-Operations-Reference#corpus-administration) | community | yes | — | Retention policy: how much `.ragraf` takes up and what can be removed |
+| [`contract_diff`](op-contract_diff) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Changes to the contract between two releases: what appeared, what disappeared and what changed, with breaking and compatible kept apart |
 | [`contract_drift`](op-contract_drift) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Reconciling intent and code by FQN: modules, dependencies, contracts |
 | [`contract_pin_approve`](op-contract_pin_approve) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Confirm the current description of an operation (or of all of them) by a human |
 | [`contract_pin_status`](op-contract_pin_status) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Pinning of operation signatures: what is confirmed, what has diverged |
@@ -83,7 +84,7 @@ All **76** operations of the facade, alphabetically. Each name links to its own 
 
 ## How the operation pages are written
 
-Every one of the 76 pages has the same seven parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
+Every one of the 77 pages has the same seven parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
 
 1. **The name as the title**, and one sentence saying what the operation answers.
 2. **At a glance** — group, edition, capability, MCP tool with its annotations, CLI form.
@@ -99,7 +100,7 @@ Codes in brackets inside the one-line answers — `FT-11`, `P1-1`, `U1`, `NFR-6`
 
 ## Keeping these pages current
 
-The 76 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
+The 77 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
 
 | Step | Command | What it does |
 |---|---|---|

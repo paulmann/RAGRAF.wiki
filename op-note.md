@@ -7,7 +7,7 @@ Recording a note about a decision: short knowledge between sessions.
 | **Group** | [Corpus administration](04-Operations-Reference#corpus-administration) |
 | **Edition** | community — works without a licence |
 | **Capability** | `audit` — the feature that carries this operation; the licence matrix is on [15 · Editions and licensing](15-Editions-and-Licensing) |
-| **MCP tool** | `ragraf_note` · may change state |
+| **MCP tool** | `ragraf_note` · may change state · requires `text` |
 | **CLI** | `ragraf -p <config> query note …` |
 
 ## Parameters
@@ -37,8 +37,8 @@ The boundary of the whole **Corpus administration** group is stated once, on the
 
 → next in the group: [`notes`](op-notes)
 
-[The full table with all 76 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
+[The full table with all 77 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature in `src/ragraf/facade.py` — `op_note` (line 4999 as of 0.10.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_note` in `src/ragraf/facade.py:5060` (line numbers as of 0.10.0 + unreleased changes); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`. Nothing on this page is written by hand.*
