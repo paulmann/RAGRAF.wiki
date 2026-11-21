@@ -126,12 +126,12 @@ The boundary of the whole **Corpus administration** group is stated once, on the
 
 ← previous in the group: [`task_set`](op-task_set)
 
-→ this is the last operation of the group
+→ next in the group: [`fact_store`](op-fact_store)
 
-[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
+[The full table with all 87 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Corpus administration](04-Operations-Reference#corpus-administration)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_task_stats` in `src/ragraf/facade.py:5550` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_task_stats` in `src/ragraf/facade.py:5854` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
 
-*The reason and the tasks above are a translation of the docstring of `op_task_stats`, `src/ragraf/facade.py:5550`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
+*The reason and the tasks above are a translation of the docstring of `op_task_stats`, `src/ragraf/facade.py:5854`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

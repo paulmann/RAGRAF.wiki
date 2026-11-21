@@ -22,7 +22,7 @@ flowchart LR
         K[("control.sqlite")]
     end
     subgraph FAC["Facade"]
-        E["79 operations<br/>+ envelope"]
+        E["87 operations<br/>+ envelope"]
     end
     F --> S
     A & R & SC & C --> G
@@ -113,8 +113,8 @@ Components are separate processes, not libraries inside the agent:
 
 | Layer | Component | Tech |
 |---|---|---|
-| L5 integration | MCP server (stdio, JSON-RPC 2.0, 86 `ragraf_*` tools), project `AGENTS.md` regimen, skill | Python |
-| L4 facade | 79 operations + envelope + drift gate | `src/ragraf/facade.py` |
+| L5 integration | MCP server (stdio, JSON-RPC 2.0, 94 `ragraf_*` tools), project `AGENTS.md` regimen, skill | Python |
+| L4 facade | 87 operations + envelope + drift gate | `src/ragraf/facade.py` |
 | L3 stores | graph / lexvec / control | SQLite 3.50.4 + FTS5 + sqlite-vec |
 | L2 loading | normalize → schema → dedupe → idempotent revision load → invariant checks | `indexer.py`, `revisions.py` |
 | L1 extractors | CPG (Joern+JDK) · symbols (SCIP/PHPStan where available) · syntax (tree-sitter, 29 languages) · SQL/DB (migrations, `information_schema`) · text (md/comments/docblocks) | `extract/`, `cpg.py`, `schema_db.py` |

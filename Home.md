@@ -6,11 +6,11 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-86%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-79%20operations-success)](04-Operations-Reference)
+[![MCP tools](https://img.shields.io/badge/MCP-94%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-87%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.11.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.11.0**: **79 operations**, **86 tools**, **26 subcommands**, **74 names** accepted by `ragraf query`, and **20 capabilities** (6 community, 8 pro, 6 enterprise; a Pro licence opens 14). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `78789dc47078` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
+> **What the counts describe.** The figures on this wiki describe the release **0.12.0**: **87 operations**, **94 tools**, **26 subcommands**, **82 names** accepted by `ragraf query`, and **22 capabilities** (6 community, 10 pro, 6 enterprise; a Pro licence opens 16). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `a5651c48848d` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
 
 ---
 
@@ -43,7 +43,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ### 🔧 Using it daily?
 
-1. **[Operations Reference](04-Operations-Reference)** — all 79 operations + the answer envelope
+1. **[Operations Reference](04-Operations-Reference)** — all 87 operations + the answer envelope
 2. **[CLI Reference](05-CLI-Reference)** — every command and flag
 3. **[MCP Integration](06-MCP-Integration)** — attach RAGRAF to your agent
 4. **[Claude Code plugin](14-Claude-Code-Plugin)** — one-command install: MCP, hooks, skill, commands
@@ -80,7 +80,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 
 ## What RAGRAF is, in one paragraph
 
-An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **79 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
+An LLM agent modifying an existing codebase burns most of its context on **navigation**: where is this defined, who calls it, what breaks if I change it. RAGRAF indexes the repository once (tree-sitter graph + FTS5 lexicon + local vectors, all in SQLite) and then answers those questions through **87 fixed operations** — every fact carrying a `path:line` reference, a provenance mark (`stated` vs `derived`), and a freshness state. When the code moves ahead of the index, RAGRAF knows: the drift ledger marks affected facts `stale`, and the guard can reindex automatically. No graph query language is exposed — by design, backed by measurements ([LLMxCPG, USENIX Sec '25](https://www.usenix.org/conference/usenixsecurity25): base models write valid CPGQL in 19–132 cases out of 1278).
 
 ## The headline numbers
 
@@ -122,7 +122,7 @@ Details and the TLS-inspection caveat: [Getting Started](02-Getting-Started#requ
 
 ```
 RAGRAF/
-├─ src/ragraf/          the core: facade (79 ops), MCP server (86 tools), CLI,
+├─ src/ragraf/          the core: facade (87 ops), MCP server (94 tools), CLI,
 │                       indexer, guard, drift ledger, three SQLite stores
 ├─ tools/               entry points: ragraf.py, ragraf-mcp.py, ragraf-admin.py
 ├─ scripts/             install.ps1 · install-joern.ps1 · ragraf.ps1

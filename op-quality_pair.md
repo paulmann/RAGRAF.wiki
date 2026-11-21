@@ -85,10 +85,10 @@ The boundary of the whole **Index quality** group is stated once, on the [refere
 
 → next in the group: [`quality_prune`](op-quality_prune)
 
-[The full table with all 79 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Index quality](04-Operations-Reference#index-quality)
+[The full table with all 87 operations](04-Operations-Reference) · [A–Z index](Operations-Index) · [Index quality](04-Operations-Reference#index-quality)
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_quality_pair` in `src/ragraf/facade.py:8960` (line numbers as of 0.11.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_quality_pair` in `src/ragraf/facade.py:9264` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
 
-*The reason and the tasks above are a translation of the docstring of `op_quality_pair`, `src/ragraf/facade.py:8960`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
+*The reason and the tasks above are a translation of the docstring of `op_quality_pair`, `src/ragraf/facade.py:9264`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

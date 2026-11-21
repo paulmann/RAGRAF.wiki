@@ -6,7 +6,7 @@
 
 ## One delivery, three licence levels
 
-There are **20 capabilities** in the product. Community accounts for **6** of them, Pro for **8**, Enterprise for **6**.
+There are **22 capabilities** in the product. Community accounts for **6** of them, Pro for **10**, Enterprise for **6**.
 There is one distribution: the paid code travels in the same build, and the level is unlocked by a signed licence
 file, `edition.license` — no installation is performed when the level changes.
 
@@ -42,10 +42,12 @@ Twenty capabilities, each with the operations it opens. Operation names are the 
 | `doc-ocr` | Pro | `doc_ocr` | text recognition on images and scans (local engine) |
 | `exclude-management` | Pro | `excludes` | management of the exclusion list: which directories are not counted as part of the corpus |
 | `preflight` | Pro | `preflight` | cost and boundaries before the start: distribution of files, share of generated code, migrations, expected parsing time with a margin of error, blind spots of dynamic behaviour with locators, readiness of the vectors and of Joern |
+| `memory-facts` | Pro | `fact_store`, `fact_recall`, `fact_replace`, `fact_forget`, `fact_history` | fact memory: a fact keyed by namespace, subject and predicate, with versions, a lifetime that hides instead of deleting, and the reason for forgetting kept in the notes journal |
 | `provenance` | Pro | `doc_asof`, `dependents`, `stale_cascade` | provenance of documents and conclusions: revisions with a validity interval, derivation edges and dependent facts |
 | `quality-loop` | Pro | `quality_suite`, `quality_diff`, `quality_prune`, `quality_pair`, `quality_trace` | the quality loop: a suite of index checks and analysis of discrepancies between runs |
 | `secret-broker` | Pro | `broker_issue`, `broker_rotate` | the secret broker: issuing access on request (a lease with a term, a custodian and a reason) and scheduled rotation of the value |
 | `shared-index` | Pro | `shared_index_status`, `shared_index_publish`, `shared_index_query` | the team's shared index: publishing a corpus for reading over the network, admitting clients and queries against the published index |
+| `skills-catalog` | Pro | `skill_catalog`, `skill_load`, `skill_reference` | the corpus skill catalog: which skills exist and what reading each costs, the body page by page with `sha256` and `next_offset`, and a `reference/<name>.md` by name |
 | `attestation` | Enterprise | `attest_bundle` | attestation of the distribution: a signed set of evidence for an external audit |
 | `contract-drift` | Enterprise | `contract_drift` | checking intent against code by FQN: modules, contracts, the drift detector |
 | `contract-pin` | Enterprise | `contract_pin_status`, `contract_pin_approve`, `contract_diff`, `contract_pin_history`, `contract_pin_sample` | pinning the operation signature: the hash of the description (parameters with defaults and response keys) is confirmed by a human, and any divergence or client breakage shows up in the journal |
@@ -58,17 +60,20 @@ Twenty capabilities, each with the operations it opens. Operation names are the 
 ## What differs at file level
 
 The difference is not cosmetic: the closed part consists of separate modules that are absent from the public
-Community build. The closed distribution has eight modules:
+Community build. The closed distribution has eleven modules:
 
 | Module | Capability |
 |---|---|
 | `src/ragraf/quality.py`, `src/ragraf/quality_traces.py` | `quality-loop` |
+| `src/ragraf/facts.py` | `memory-facts` |
 | `src/ragraf/provenance.py`, `src/ragraf/docindex.py` | `provenance` |
 | `src/ragraf/excludes.py` | `exclude-management` |
 | `src/ragraf/docread/ocr.py` | `doc-ocr` |
 | `src/ragraf/docgraph/*` | `doc-graph` |
 | `src/ragraf/shared_index.py` | `shared-index` |
 | `src/ragraf/broker.py` | `secret-broker` |
+| `src/ragraf/skills_catalog.py` | `skills-catalog` |
+| `src/ragraf/contract_diff.py` | `contract-pin` |
 | `src/ragraf/preflight.py` | `preflight` |
 
 Plus the `enterprise/` folder — the activation kit (a signed licence file, a public key, layout scripts). In the

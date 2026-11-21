@@ -1,6 +1,6 @@
 # Operations A–Z
 
-All **79** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
+All **87** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
 
 | Operation | Group | Edition | MCP | CLI | What it answers |
 |---|---|---|---|---|---|
@@ -44,6 +44,11 @@ All **79** operations of the facade, alphabetically. Each name links to its own 
 | [`entity_neighbors`](op-entity_neighbors) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | An entity's neighbours in the document graph: each with the address of its citation |
 | [`entrypoints`](op-entrypoints) | [Corpus structure](04-Operations-Reference#corpus-structure) | community | yes | yes | 12a. Entry points and file reachability (P1-2) |
 | [`excludes`](op-excludes) | [Corpus structure](04-Operations-Reference#corpus-structure) | pro | yes | yes | P2-4. Profile of "noisy" directories: what is excluded and what that costs |
+| [`fact_forget`](op-fact_forget) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Forgetting a fact: a tombstone and a reason in the notes journal, the record itself is not deleted |
+| [`fact_history`](op-fact_history) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | All versions of a fact: replacements and the tombstone, each with its reason |
+| [`fact_recall`](op-fact_recall) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Reading facts by substring, namespace or tags; expired ones only on an explicit request |
+| [`fact_replace`](op-fact_replace) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Replacing a fact's value: a new version, the previous one kept in history with its reason |
+| [`fact_store`](op-fact_store) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Storing a fact with a key, a version and a lifetime; a second live record for the same key is refused with the current version |
 | [`freshness`](op-freshness) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | community | yes | yes | Index freshness: whether the corpus checksum matches the code |
 | [`gate`](op-gate) | [Index quality](04-Operations-Reference#index-quality) | community | — | yes | P3-1 (§3.2). Gate decision on a tool call: allow / ask / deny |
 | [`global_overview`](op-global_overview) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | Map of the document graph: how much of what, and which themes dominate |
@@ -73,6 +78,9 @@ All **79** operations of the facade, alphabetically. Each name links to its own 
 | [`shared_index_status`](op-shared_index_status) | [External contours](04-Operations-Reference#external-contours) | pro | — | — | State of the corpus publication: whether it is open for reading and who is admitted |
 | [`siem_export`](op-siem_export) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Exporting journals to an external SIEM after a cursor |
 | [`siem_test`](op-siem_test) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | A trial delivery to the SIEM receiver |
+| [`skill_catalog`](op-skill_catalog) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | pro | yes | yes | Which skills the corpus carries and what reading each one costs, before any body is read |
+| [`skill_load`](op-skill_load) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | pro | yes | yes | The skill body page by page, with `sha256` and `next_offset`; `next_offset=0` means there is no continuation |
+| [`skill_reference`](op-skill_reference) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | pro | yes | yes | A `reference/<name>.md` file of a skill by name; anything with a directory in it is refused with `path_jail` |
 | [`slice`](op-slice) | [Code graph](04-Operations-Reference#code-graph) | community | yes | yes | Structural slice: nodes + edges + lines, WITHOUT function bodies (FT-19) |
 | [`sso_login`](op-sso_login) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | OIDC sign-in: exchanging the authorisation code and verifying the id_token |
 | [`sso_map_roles`](op-sso_map_roles) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Mapping groups of the external directory onto panel roles |
@@ -86,7 +94,7 @@ All **79** operations of the facade, alphabetically. Each name links to its own 
 
 ## How the operation pages are written
 
-Every one of the 79 pages has the same ten parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
+Every one of the 87 pages has the same ten parts, in the same order, so that a reader who has read one page knows where everything is on the rest:
 
 1. **The name as the title**, and one sentence saying what the operation answers.
 2. **At a glance** — group, edition, capability, MCP tool with its annotations, CLI form.
@@ -105,7 +113,7 @@ Codes in brackets inside the one-line answers — `FT-11`, `P1-1`, `U1`, `NFR-6`
 
 ## Keeping these pages current
 
-The 79 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
+The 87 pages are generated, not typed. Editing one by hand is lost at the next run, so a change belongs in the generator or in the data it reads:
 
 | Step | Command | What it does |
 |---|---|---|

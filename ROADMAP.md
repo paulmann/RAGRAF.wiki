@@ -6,16 +6,16 @@ This page holds two things: the release history of the product and the work that
 
 ## Where the product stands
 
-The shipped version is **0.11.0**, released 2026-11-10, on Python **>= 3.13**. The surface was re-measured for that release, and the first row of the table is the version the other five rows belong to:
+The shipped version is **0.12.0**, released 2026-11-22, on Python **>= 3.13**. The surface was re-measured for that release, and the first row of the table is the version the other five rows belong to:
 
 | Measurement | Value |
 |---|---|
-| Version | 0.11.0 |
-| Facade operations | **79** |
-| MCP tools | **86** |
+| Version | 0.12.0 |
+| Facade operations | **87** |
+| MCP tools | **94** |
 | CLI subcommands | **26** |
-| `query` operation names | **74** |
-| Capabilities | **20** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 14) |
+| `query` operation names | **82** |
+| Capabilities | **22** — 6 Community, 8 Pro, 6 Enterprise (a Pro licence opens 16) |
 | Python | >= 3.13 |
 
 The counts are those of the release: the code in the tree and the release carry the same surface, so there is no work-tree figure beside a released one. The [Operations Reference](04-Operations-Reference), [MCP Integration](06-MCP-Integration) and [CLI Reference](05-CLI-Reference) pages carry the same figures, and `python tools/surface_counts.py` prints them from the code.
@@ -30,6 +30,7 @@ One row per release. "What it delivered" is the release note condensed to one li
 
 | Version | Date | What it delivered | Surface | GitHub release |
 |---|---|---|---|---|
+| **0.12.0** | 2026-11-22 | fact memory and the skills catalog (two Pro capabilities, eight operations); the contract-pin layer closed by file; the checker grew to 49 checks | 87 ops · 94 tools · 22 capabilities | [v0.12.0](https://github.com/paulmann/RAGRAF/releases/tag/v0.12.0) |
 | **0.11.0** | 2026-11-10 | Stages X6–X21: the contract contour finished — behaviour probes (`contract_pin_sample`), the change journal (`contract_pin_history`) and the release-to-release summary (`contract_diff`); release report and gate in the supply. Every operation page of this wiki was rebuilt from the code in the same release. | 79 ops · 86 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.10.0** | 2026-11-10 | Stages X7 and X8: the last three remainders of the nine plan blocks closed, the plan closed — eight blocks complete, one partial (the pin on a live corpus still needs a human confirmation). Added the `provenance` capability (Pro). | 76 ops · 83 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.9.0** | 2026-11-09 | Six stages: provenance of facts, one shared surface counter, intent anchors, behaviour cases, corpus inspection before indexing, and pinning of operation signatures. Added `provenance` (Pro). | 74 ops · 81 MCP tools · 20 capabilities (Pro 14) | tag + changelog |

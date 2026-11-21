@@ -2,7 +2,7 @@
 
 *The complete list of RAGRAF facade operations: edition, what each one answers, the parameters it takes and where its answer stops.*
 
-There are exactly **79 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `78789dc47078` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
+There are exactly **87 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `a5651c48848d` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
 
 An operation name is what you pass to the CLI (`ragraf query <operation>`) and what follows `ragraf_` in the MCP tool name. The edition next to a name is the licence level that opens the operation: `community` works without a licence, `pro` and `enterprise` require a signed file.
 
@@ -50,6 +50,9 @@ Answering a question about the code without reading whole files. Also the state 
 | [`freshness`](op-freshness) | community | Index freshness: whether the corpus checksum matches the code | `force`, `auto_reindex` |
 | [`repo_map`](op-repo_map) | community | Repository map: modules → files → key symbols, within a token budget | `scope`, `budget_tokens`, `detail` |
 | [`catalog`](op-catalog) | community | Registry of projects: what is indexed, when, with which checksums | — |
+| [`skill_catalog`](op-skill_catalog) | pro | Which skills the corpus carries and what reading each one costs, before any body is read | — |
+| [`skill_load`](op-skill_load) | pro | The skill body page by page, with `sha256` and `next_offset`; `next_offset=0` means there is no continuation | `name`, `offset`, `limit` |
+| [`skill_reference`](op-skill_reference) | pro | A `reference/<name>.md` file of a skill by name; anything with a directory in it is refused with `path_jail` | `name`, `file` |
 
 **What it does not show.** Search answers "where the text looks like the question", not "where the answer is": lexis and vectors decide, not meaning. A symbol is found by name, so a rename without reindexing yields the old picture.
 
@@ -164,6 +167,11 @@ State, compact storage, notes and task labels — a service layer that answers n
 | [`notes`](op-notes) | community | P2-3. Reading notes: by task and/or by a substring of the text | `task`, `query`, `limit` |
 | [`task_set`](op-task_set) | community | P3-3. Naming the current task (`RAGRAF_TASK` without a client) | `name`, `clear` |
 | [`task_stats`](op-task_stats) | community | P3-2 (§3.4). Report line for a task: what the work was evidenced by | `task`, `fmt`, `limit` |
+| [`fact_store`](op-fact_store) | pro | Storing a fact with a key, a version and a lifetime; a second live record for the same key is refused with the current version | `subject`, `predicate`, `value`, `namespace`, `confidence`, `ttl_days`, `tags`, `path`, `task` |
+| [`fact_recall`](op-fact_recall) | pro | Reading facts by substring, namespace or tags; expired ones only on an explicit request | `query`, `namespace`, `tags`, `include_expired`, `limit`, `now` |
+| [`fact_replace`](op-fact_replace) | pro | Replacing a fact's value: a new version, the previous one kept in history with its reason | `fact_id`, `value`, `reason`, `confidence`, `ttl_days` |
+| [`fact_forget`](op-fact_forget) | pro | Forgetting a fact: a tombstone and a reason in the notes journal, the record itself is not deleted | `fact_id`, `reason` |
+| [`fact_history`](op-fact_history) | pro | All versions of a fact: replacements and the tombstone, each with its reason | `fact_id` |
 
 **What it does not show.** Service operations change the state of the store, not the knowledge about the code: `compact` does not make the index fresher.
 

@@ -147,7 +147,7 @@ The refactored installer writes a transcript — **attach it to issues**: `~/.ra
 | `ragraf: command not found` after install | venv not activated | activate (`~/.ragraf/venv/Scripts/Activate.ps1` / `bin/activate`) or call the full path |
 | `'ragraf' is not a package` from `tools/ragraf.py` | historical: the file shadowed the installed package | fixed (the wrapper strips `tools/` from `sys.path`); update to the current revision |
 | «global flag rejected» (`-p` after subcommand) | flag order | `--project/-p`, `--json` go **before** the subcommand; `ensure --json` is the exception (after) |
-| `error: argument op: invalid choice` | typo in operation name | the current valid names (`OPS` in `cli.py` holds 74): [Operations Reference](04-Operations-Reference) |
+| `error: argument op: invalid choice` | typo in operation name | the current valid names (`OPS` in `cli.py` holds 82): [Operations Reference](04-Operations-Reference) |
 | PowerShell profile interferes | scripts run with `-NoProfile` in docs for a reason | invoke with `pwsh -NoLogo -NoProfile -File …` |
 
 ## 10. Universal procedure (any weird state)
