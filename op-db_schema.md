@@ -57,7 +57,7 @@ The envelope around the result is the same for every operation; how to read it: 
 | Calls | `db_ops.schema`, `db_ops.summary` |
 | Guarded by | the index revision is read (`current_rev`), so every fact belongs to a named revision; a missing index is refused by name (`_no_index`) instead of raising |
 | Writes | nothing outside its own answer |
-| Empty answer | yes |
+| Empty answer | no separate branch: the body returns what it computed |
 
 ```mermaid
 flowchart TD
@@ -66,16 +66,12 @@ flowchart TD
   NoIndex[refused: no index]
   Call0[db_ops.schema]
   Call1[db_ops.summary]
-  Found{found}
-  Empty[empty result]
   Out[envelope with result]
   Start --> Rev
   Rev -- none --> NoIndex
   Rev -- rev-N --> Call0
   Call0 --> Call1
-  Call1 --> Found
-  Found -- no --> Empty
-  Found -- yes --> Out
+  Call1 --> Out
 ```
 
 ## Where it stops
@@ -94,6 +90,6 @@ The boundary of the whole **Databases** group is stated once, on the [reference 
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_schema` in `src/ragraf/facade.py:1442` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_db_schema` in `src/ragraf/facade.py:1466` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
 
-*The reason and the tasks above are a translation of the docstring of `op_db_schema`, `src/ragraf/facade.py:1442`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
+*The reason and the tasks above are a translation of the docstring of `op_db_schema`, `src/ragraf/facade.py:1466`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
