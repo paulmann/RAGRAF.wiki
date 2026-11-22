@@ -66,4 +66,4 @@ The site is published with `PAYMENTS_MODE=off`: it does not issue invoices autom
 
 When it is switched on, the pages show the price from the settings and the form issues a real invoice; nothing else about the flow changes.
 
-What is promised and what is not, with the settings needed to enable the payment: `docs/03_implementation/LICENSING-AND-BILLING.md` (part of the delivery).
+What is promised and what is not, with the settings needed to enable the payment: [`docs/03_implementation/LICENSING-AND-BILLING.md`](https://github.com/paulmann/RAGRAF/blob/main/docs/03_implementation/LICENSING-AND-BILLING.md).
