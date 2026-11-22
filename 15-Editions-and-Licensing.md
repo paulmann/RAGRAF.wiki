@@ -16,6 +16,8 @@ file, `edition.license` — no installation is performed when the level changes.
 | Pro | a signed licence file of level `pro` |
 | Enterprise | a signed licence file of level `enterprise` |
 
+Where the licence comes from, how an invoice is issued and what the account shows: [Pricing and Billing](Pricing-and-Billing) and [Portal](Portal).
+
 The Community build is published as a public release: <https://github.com/paulmann/RAGRAF/releases>. The paid modules
 and the activation kit are not part of that release.
 

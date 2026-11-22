@@ -61,6 +61,8 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 - **[CPG & Joern Layer](08-CPG-Joern-Layer)** — optional interprocedural graph
 - **[Admin Panel](09-Admin-Panel)** — local web dashboard
 - **[Editions & Licensing](15-Editions-and-Licensing)** — Community, Pro, Enterprise: what a licence opens
+- **[Pricing & Billing](Pricing-and-Billing)** — levels and periods, invoice, activation key
+- **[Portal](Portal)** — your invoices and the activation key, sign-in by e-mail
 - **[Benchmarks & Limits](11-Benchmarks-and-Limits)** — what was measured, what was not
 
 </td>

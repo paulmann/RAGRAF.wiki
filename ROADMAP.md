@@ -30,7 +30,7 @@ One row per release. "What it delivered" is the release note condensed to one li
 
 | Version | Date | What it delivered | Surface | GitHub release |
 |---|---|---|---|---|
-| **0.12.0** | 2026-11-22 | fact memory and the skills catalog (two Pro capabilities, eight operations); the contract-pin layer closed by file; the checker grew to 49 checks | 87 ops · 94 tools · 22 capabilities | [v0.12.0](https://github.com/paulmann/RAGRAF/releases/tag/v0.12.0) |
+| **0.12.0** | 2026-11-22 | fact memory and the skills catalog (two Pro capabilities, eight operations); the contract-pin layer closed by file; the checker grew to 49 checks | 87 ops · 94 tools · 22 capabilities | [v0.12.0](https://github.com/paulmann/RAGRAF/releases) |
 | **0.11.0** | 2026-11-10 | Stages X6–X21: the contract contour finished — behaviour probes (`contract_pin_sample`), the change journal (`contract_pin_history`) and the release-to-release summary (`contract_diff`); release report and gate in the supply. Every operation page of this wiki was rebuilt from the code in the same release. | 79 ops · 86 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.10.0** | 2026-11-10 | Stages X7 and X8: the last three remainders of the nine plan blocks closed, the plan closed — eight blocks complete, one partial (the pin on a live corpus still needs a human confirmation). Added the `provenance` capability (Pro). | 76 ops · 83 MCP tools · 20 capabilities (Pro 14) | published |
 | **0.9.0** | 2026-11-09 | Six stages: provenance of facts, one shared surface counter, intent anchors, behaviour cases, corpus inspection before indexing, and pinning of operation signatures. Added `provenance` (Pro). | 74 ops · 81 MCP tools · 20 capabilities (Pro 14) | tag + changelog |

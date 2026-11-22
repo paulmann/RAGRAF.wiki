@@ -18,6 +18,8 @@
 - [09 · Admin Panel](09-Admin-Panel)
 - [14 · Claude Code Plugin](14-Claude-Code-Plugin)
 - [15 · Editions & Licensing](15-Editions-and-Licensing)
+- [Pricing & Billing](Pricing-and-Billing)
+- [Portal — invoices & keys](Portal)
 
 ### 🔩 Operations
 - [A–Z index — every operation page](Operations-Index)
