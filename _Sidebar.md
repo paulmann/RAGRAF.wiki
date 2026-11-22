@@ -6,6 +6,7 @@
 - [01 · Problem Statement](01-Problem-Statement)
 - [03 · Architecture](03-Architecture)
 - [11 · Benchmarks & Limits](11-Benchmarks-and-Limits)
+- [TypeScript, JavaScript, Astro](TypeScript-and-Astro)
 
 ### 🚀 Use
 - [02 · Getting Started](02-Getting-Started)

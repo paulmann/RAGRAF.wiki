@@ -12,13 +12,13 @@ Revision state, coverage, degradation, journal size.
 
 ## Why it exists
 
-The full calculation costs a measured 4 630 ms: `graph_compute_state` loads torch (2 401 ms just to import) and computes PageRank over the graph, and the quality part reads a sample of vectors. Yet the composition of the answer changes ONLY at indexing, so it is written as a snapshot next to the revision, and the snapshot is accepted only when the revision and the modification time of both stores agree. When they do not, the answer is recomputed and the snapshot rewritten: a stale status is never returned.
+An index can be honest and still be described dishonestly: "vectors available" once meant that the embedding library was importable, even when the revision held zero vectors and search fell back to lexis alone. Since 0.13.0 the answer keeps three facts apart — the library, the number of vectors in the revision, and whether vector search is usable at all — and names the reason in `vector_note` instead of leaving the reader to guess.
 
 ## What it solves
 
-- See the revision, the coverage, the degradation and the journal size in one fast answer.
-- Read a snapshot that is guaranteed to belong to the current revision.
-- Notice degradation instead of discovering it from weak results.
+- See the active revision: files, nodes, edges, capability and the CPG mode.
+- Read the three vector facts separately: `vector_library`, `vectors_indexed`, `vector_available`, plus `vector_note` with the reason when the answer is no.
+- Judge coverage: stated and derived edges, symbols, chunks, the heuristic share against its budget.
 
 ## How to use it
 
@@ -248,7 +248,7 @@ This operation takes no parameters.
 
 ## What it returns
 
-Result keys visible in the code: `coverage`, `drift`, `edge_kinds`, `embedding_model`, `graph_compute`, `lexvec`, `project`, `quality`, `rev`, `root`, `stages`, `storage`, `vector_available`.
+Result keys visible in the code: `coverage`, `drift`, `edge_kinds`, `embedding_model`, `graph_compute`, `lexvec`, `project`, `quality`, `rev`, `root`, `stages`, `storage`, `vector_available`, `vector_library`, `vector_note`, `vectors_indexed`.
 
 The body also writes these fields into the answer envelope itself (`extra`): `counts`.
 
@@ -297,6 +297,6 @@ The boundary of the whole **Corpus administration** group is stated once, on the
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_index_status` in `src/ragraf/facade.py:2938` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_index_status` in `src/ragraf/facade.py:2999` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
 
-*The reason and the tasks above are a translation of the docstring of `op_index_status`, `src/ragraf/facade.py:2938`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
+*The reason and the tasks above are a translation of the docstring of `op_index_status`, `src/ragraf/facade.py:2999`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

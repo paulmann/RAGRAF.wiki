@@ -57,7 +57,7 @@ The envelope around the result is the same for every operation; how to read it: 
 | Calls | `db_ops.schema`, `db_ops.summary` |
 | Guarded by | the index revision is read (`current_rev`), so every fact belongs to a named revision; a missing index is refused by name (`_no_index`) instead of raising |
 | Writes | nothing outside its own answer |
-| Empty answer | no separate branch: the body returns what it computed |
+| Empty answer | yes |
 
 ```mermaid
 flowchart TD
@@ -66,12 +66,16 @@ flowchart TD
   NoIndex[refused: no index]
   Call0[db_ops.schema]
   Call1[db_ops.summary]
+  Found{found}
+  Empty[empty result]
   Out[envelope with result]
   Start --> Rev
   Rev -- none --> NoIndex
   Rev -- rev-N --> Call0
   Call0 --> Call1
-  Call1 --> Out
+  Call1 --> Found
+  Found -- no --> Empty
+  Found -- yes --> Out
 ```
 
 ## Where it stops

@@ -8,9 +8,9 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-94%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-87%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.11.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.13.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.12.0**: **87 operations**, **94 tools**, **26 subcommands**, **82 names** accepted by `ragraf query`, and **22 capabilities** (6 community, 10 pro, 6 enterprise; a Pro licence opens 16). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `a5651c48848d` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
+> **What the counts describe.** The figures on this wiki describe the release **0.13.0**: **87 operations**, **94 tools**, **26 subcommands**, **82 names** accepted by `ragraf query`, and **22 capabilities** (6 community, 10 pro, 6 enterprise; a Pro licence opens 16). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `2008c1a519ef` is the digest of the same measurement — if your build prints a different one, the tree is not this one.
 
 ---
 
@@ -37,6 +37,7 @@ the **Community** edition: nothing to license, nothing leaves the machine. Detai
 1. **[Problem Statement](01-Problem-Statement)** — why an agent with `rg` is not enough, with measurements
 2. **[Getting Started](02-Getting-Started)** — install in 5 minutes, first query in 10
 3. **[Architecture](03-Architecture)** — three SQLite stores, immutability, drift ledger
+4. **[TypeScript, JavaScript and Astro](TypeScript-and-Astro)** — what counts as a fact: symbols, import binding, `dead_code` honesty
 
 </td>
 <td width="50%" valign="top">

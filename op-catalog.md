@@ -12,13 +12,13 @@ Registry of projects: what is indexed, when, with which checksums.
 
 ## Why it exists
 
-The answer to "are the projects separate" is not a matter of belief: each entry has its own root, its own revision and its own checksum. Projects are physically separated by `.ragraf` directories, and the registry only gives the summary view over them.
+The registry answers "which corpora exist and which of them are indexed", and until 0.13.0 a damaged registry was the one failure it handled silently: a file whose `entries` was not an object produced an empty list, and "no corpora" read exactly like "nothing to show". A missing corpus looks like a working answer, so the loss would pass unnoticed. Now the read fails loudly — exit code 2, the reason in the answer, and a copy of the damaged file next to it (`catalog.json.broken-<timestamp>`) so the registry itself is not overwritten by an empty one.
 
 ## What it solves
 
-- See what is indexed on this machine, when, and with which sums.
-- Check that two projects do not share one index.
-- Pick a corpus by its revision and checksum rather than by its name.
+- List the corpora, their revisions and their state in one place.
+- Distinguish "no corpora registered" from "the registry cannot be read" — the second is an error with a reason, not an empty answer.
+- Find the preserved copy of a damaged registry before touching anything.
 
 ## How to use it
 
@@ -94,15 +94,19 @@ The envelope around the result is the same for every operation; how to read it: 
 | Calls | no module function: the body computes the answer itself |
 | Guarded by | nothing: no licence gate and no revision check, the body answers directly |
 | Writes | `note`, `suggest` into the answer envelope |
-| Empty answer | no separate branch: the body returns what it computed |
+| Empty answer | yes, and names where to go instead: `index` |
 
 ```mermaid
 flowchart TD
   Start[query catalog]
   Body[operation body]
+  Found{found}
+  Empty[empty result + suggest: index]
   Out[envelope with result]
   Start --> Body
-  Body --> Out
+  Body --> Found
+  Found -- no --> Empty
+  Found -- yes --> Out
 ```
 
 ## Where it stops
@@ -121,6 +125,6 @@ The boundary of the whole **Navigation and reading** group is stated once, on th
 
 ---
 
-*Where these fields come from: the parameters, their types and defaults are read from the signature `op_catalog` in `src/ragraf/facade.py:2595` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
+*Where these fields come from: the parameters, their types and defaults are read from the signature `op_catalog` in `src/ragraf/facade.py:2637` (line numbers as of 0.12.0); the MCP annotations from the tool registration; the edition from `src/ragraf/edition_baseline.json`; the guards, calls, stores, envelope fields and the diagram from the body of that same method. The example is a run of `tools/build-op-examples.py` on the demo corpus at revision rev-0002; fields whose value is Russian prose in this build (`limits`, explanatory strings) are counted, not quoted. Nothing else on this page is written by hand.*
 
-*The reason and the tasks above are a translation of the docstring of `op_catalog`, `src/ragraf/facade.py:2595`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*
+*The reason and the tasks above are a translation of the docstring of `op_catalog`, `src/ragraf/facade.py:2637`, kept in `tools/op-text.json` next to the line it came from. That file is the only hand-written text in the pipeline; the gate `tools/check-op-text.py` checks that the line exists and that its text is English.*

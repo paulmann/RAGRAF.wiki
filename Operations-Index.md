@@ -48,7 +48,7 @@ All **87** operations of the facade, alphabetically. Each name links to its own 
 | [`fact_history`](op-fact_history) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | All versions of a fact: replacements and the tombstone, each with its reason |
 | [`fact_recall`](op-fact_recall) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Reading facts by substring, namespace or tags; expired ones only on an explicit request |
 | [`fact_replace`](op-fact_replace) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Replacing a fact's value: a new version, the previous one kept in history with its reason |
-| [`fact_store`](op-fact_store) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Storing a fact with a key, a version and a lifetime; a second live record for the same key is refused with the current version |
+| [`fact_store`](op-fact_store) | [Corpus administration](04-Operations-Reference#corpus-administration) | pro | yes | yes | Storing a fact with a key, a version and a lifetime; a second live record for the same key is refused |
 | [`freshness`](op-freshness) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | community | yes | yes | Index freshness: whether the corpus checksum matches the code |
 | [`gate`](op-gate) | [Index quality](04-Operations-Reference#index-quality) | community | — | yes | P3-1 (§3.2). Gate decision on a tool call: allow / ask / deny |
 | [`global_overview`](op-global_overview) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | Map of the document graph: how much of what, and which themes dominate |
