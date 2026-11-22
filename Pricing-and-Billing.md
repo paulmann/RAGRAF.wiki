@@ -24,7 +24,13 @@ A period is a licence term, not a subscription that renews by itself: `month` is
 3. You pay by bank transfer, using the invoice.
 4. The payment status moves `waiting → paid` (or `expired`), and only forward. A payment that arrives **after** the invoice expired is still accepted: refusing it would lose the customer's money.
 5. For a paid invoice the site issues an **activation key** — once. A repeated request returns the same key, not a second one.
-6. You take the key in the account and turn it into a licence file on your own machine.
+6. You take the key in the account. The key proves the payment; it is not the licence.
+7. The licence file is signed by the rights holder and bound to your installation, so
+   your installation names itself first: `ragraf edition --fingerprint` works on every
+   edition, Community included. Send the fingerprint and the key, and the licence file
+   comes back.
+
+The whole path, step by step, is on the site: <https://ragraf.ru/en/docs/buying/>.
 
 ---
 
@@ -33,7 +39,7 @@ A period is a licence term, not a subscription that renews by itself: `month` is
 | Thing | Who produces it | Where it lives |
 |---|---|---|
 | Activation key, `XXXXX-XXXXX-XXXXX-XXXXX` | the site, after payment | the site's database and your account |
-| Licence file `edition.license` | `ragraf edition license-offline`, run by you | your machine |
+| Licence file `edition.license` | the rights holder, locally (signing key is not shipped) | your machine, state directory |
 
 The site **never signs a licence** and does not hold the signing key. Whoever breaks into the site gets unactivated keys at worst, and those cannot forge a licence. The reverse also holds: a licence issued for one installation is refused on another, and the refusal names both fingerprints.
 
