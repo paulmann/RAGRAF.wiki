@@ -39,9 +39,20 @@ The whole path, step by step, is on the site: <https://ragraf.ru/en/docs/buying/
 | Thing | Who produces it | Where it lives |
 |---|---|---|
 | Activation key, `XXXXX-XXXXX-XXXXX-XXXXX` | the site, after payment | the site's database and your account |
-| Licence file `edition.license` | the rights holder, locally (signing key is not shipped) | your machine, state directory |
+| Licence files `edition.license`, `edition.license.sig`, `edition.pub` | the rights holder, locally (signing key is not shipped) | your machine, state directory |
 
-The site **never signs a licence** and does not hold the signing key. Whoever breaks into the site gets unactivated keys at worst, and those cannot forge a licence. The reverse also holds: a licence issued for one installation is refused on another, and the refusal names both fingerprints.
+Three files, not one. The signature proves the file did not change after signing; the
+trusted `edition.pub` proves **who** signed it. Without that key the product answers
+`licence: untrusted` — "authorship not confirmed, the paid edition does not apply"
+(measured 22.11.2026 on a clean install from the archive, 0.13.1).
+
+The site **never signs a licence** and does not hold the signing key. Whoever breaks
+into the site gets unactivated keys at worst, and those cannot forge a licence. About
+binding: the installation fingerprint is compared by the **acceptance** step
+(`license_offline --mode accept`), not when the product reads the file at start-up.
+Acceptance on another machine is refused and names both fingerprints; a copied file
+read by the product therefore works until acceptance is demanded. Binding is an
+accounting record, not copy protection — and it is not presented as one.
 
 The activation steps are on [15 · Editions & Licensing](15-Editions-and-Licensing#activation-steps); the offline operation itself is [op · license_offline](op-license_offline).
 
