@@ -34,7 +34,15 @@ pip install -e .
 python tests/test_lang_routing.py                # 56 checks — portable suites run standalone
 ```
 
-Conventions (enforced by `tools/Invoke-ProjectDoctrine.ps1`, 14 checks — 11 pass in the published subset, 3 report files absent from it, roadmap `R-REL-1`):
+Every suite in `tests/` is a standalone script and must end with a line the runner can
+read: `ИТОГ: проверок N: пройдено M, провалено K`. A suite that exits with code 0 without
+reporting any check is marked `МОЛЧИТ` (SILENT) and **fails** the run: nine suites once
+printed their own wording, and 656 checks were counted as passed without ever being
+counted. Run the group with `python tools/check_all.py --group core`.
+
+Conventions (enforced by `tools/Invoke-ProjectDoctrine.ps1`, 50 checks — the number is
+printed by the checker itself from its own registry, so it is never typed by hand in the
+documentation):
 
 | Rule | Detail |
 |---|---|
