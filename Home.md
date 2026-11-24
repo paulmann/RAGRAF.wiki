@@ -8,9 +8,9 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-94%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-87%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.13.18-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.13.19-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.13.18**: **87 operations**, **94 tools**, **26 subcommands**, **82 names** accepted by `ragraf query`, and **22 capabilities** (6 community, 10 pro, 6 enterprise; a Pro licence opens 16). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `2008c1a519ef` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.13.19**: **87 operations**, **94 tools**, **26 subcommands**, **82 names** accepted by `ragraf query`, and **22 capabilities** (6 community, 10 pro, 6 enterprise; a Pro licence opens 16). Every one of them is read from the code by `tools/surface_counts.py`, and the surface fingerprint `2008c1a519ef` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 ---
 
