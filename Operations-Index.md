@@ -1,6 +1,6 @@
 # Operations A–Z
 
-All **87** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
+All **93** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
 
 | Operation | Group | Edition | MCP | CLI | What it answers |
 |---|---|---|---|---|---|
@@ -54,6 +54,12 @@ All **87** operations of the facade, alphabetically. Each name links to its own 
 | [`global_overview`](op-global_overview) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | Map of the document graph: how much of what, and which themes dominate |
 | [`impact`](op-impact) | [Code graph](04-Operations-Reference#code-graph) | community | yes | yes | What a change will touch. Proven and heuristic links kept apart (FT-18) |
 | [`index_status`](op-index_status) | [Corpus administration](04-Operations-Reference#corpus-administration) | community | yes | yes | Revision state, coverage, degradation, journal size |
+| [`invariant_list`](op-invariant_list) | [Invariants](16-Invariants) | pro | yes | yes | The pinned set: statement, probe kind, origin, verdict, retired entries optionally |
+| [`invariant_mutation`](op-invariant_mutation) | [Invariants](16-Invariants) | pro | yes | yes | A declared mutation area: snapshot before, verify after, roll the whole area back on violation |
+| [`invariant_pin`](op-invariant_pin) | [Invariants](16-Invariants) | pro | yes | yes | Pinning an invariant: statement, machine probe and a `path:line` origin that must exist |
+| [`invariant_release`](op-invariant_release) | [Invariants](16-Invariants) | pro | yes | yes | First half of unpinning: the constraint is gone from the system, with reason and place |
+| [`invariant_unpin`](op-invariant_unpin) | [Invariants](16-Invariants) | pro | yes | yes | Second half: removing an entry whose constraint is proven absent; `retire` for a mistake |
+| [`invariant_verify`](op-invariant_verify) | [Invariants](16-Invariants) | pro | yes | yes | Re-reading the WHOLE pinned set against the current state — not against a diff |
 | [`license_offline`](op-license_offline) | [External contours](04-Operations-Reference#external-contours) | enterprise | yes | yes | Offline licence for a closed contour: request, issue, acceptance, transfer |
 | [`live_read`](op-live_read) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | community | yes | yes | Reading the current file, highlighting what differs from the index (FT-31) |
 | [`neighbors`](op-neighbors) | [Navigation and reading](04-Operations-Reference#navigation-and-reading) | community | yes | yes | Neighbouring contours: a ready implementation of the same stack |

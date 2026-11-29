@@ -18,6 +18,7 @@
 - [09 · Admin Panel](09-Admin-Panel)
 - [14 · Claude Code Plugin](14-Claude-Code-Plugin)
 - [15 · Editions & Licensing](15-Editions-and-Licensing)
+- [16 · Invariants](16-Invariants)
 - [Pricing & Billing](Pricing-and-Billing)
 - [Portal — invoices & keys](Portal)
 

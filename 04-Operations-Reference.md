@@ -2,7 +2,7 @@
 
 *The complete list of RAGRAF facade operations: edition, what each one answers, the parameters it takes and where its answer stops.*
 
-There are exactly **87 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `2008c1a519ef` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
+There are exactly **93 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `6298a2597658` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
 
 An operation name is what you pass to the CLI (`ragraf query <operation>`) and what follows `ragraf_` in the MCP tool name. The edition next to a name is the licence level that opens the operation: `community` works without a licence, `pro` and `enterprise` require a signed file.
 

@@ -6,7 +6,7 @@
 
 ## One delivery, three licence levels
 
-There are **22 capabilities** in the product. Community accounts for **6** of them, Pro for **10**, Enterprise for **6**.
+There are **23 capabilities** in the product. Community accounts for **6** of them; a Pro licence opens **17**, an Enterprise licence opens all **23**.
 There is one distribution: the paid code travels in the same build, and the level is unlocked by a signed licence
 file, `edition.license` — no installation is performed when the level changes.
 
@@ -29,7 +29,7 @@ that is declared but not written is not passed off as working — it is named in
 
 ## Capability matrix
 
-Twenty capabilities, each with the operations it opens. Operation names are the facade names used in
+Twenty-three capabilities, each with the operations it opens. Operation names are the facade names used in
 [04 · Operations Reference](04-Operations-Reference); a capability is gated as one unit, not per operation.
 
 | Capability | Level | Operations | What it unlocks |
@@ -56,6 +56,7 @@ Twenty capabilities, each with the operations it opens. Operation names are the 
 | `offline-license` | Enterprise | `license_offline` | an offline licence for a closed contour |
 | `siem-export` | Enterprise | `siem_export`, `siem_test` | export of access logs and of the secret-vault audit events to an external SIEM (syslog or HTTP), with a delivery check |
 | `sso` | Enterprise | `sso_login`, `sso_map_roles` | single sign-on: OIDC authorization code + PKCE and mapping of external directory groups onto panel roles (SAML is not implemented — a refusal with a reason) |
+| `invariant-pin` | Pro | `invariant_pin`, `invariant_release`, `invariant_unpin`, `invariant_list`, `invariant_verify`, `invariant_mutation` | invariants as first-class facts: an append-only set with provenance, two-part removal, verification against the whole state and a rollback of the whole declared mutation |
 
 ---
 
@@ -204,3 +205,9 @@ The equivalent through the script is `python tools/ragraf.py edition`, and the s
 rest of them in [05 · CLI Reference](05-CLI-Reference). A response with an empty `missing` means that everything
 declared in this build is present. A non-empty `missing` is an honest list of what is absent, with a reason — the
 build is telling you what it is, not what it was sold as.
+
+**Importance threshold** (owner's decision, 2026-11-30): new work is shipped for Pro and
+Enterprise only. A Pro licence opens capabilities of importance up to **7/10** inclusive;
+Enterprise opens all. The threshold is data (`importance_policy.pro_max` in
+`src/ragraf/edition_baseline.json`): a capability above the threshold declared in `pro`
+refuses to load, and the refusal on Pro names the importance as the reason.
