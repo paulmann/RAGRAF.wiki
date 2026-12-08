@@ -13,6 +13,7 @@
 - [04 · Operations Reference](04-Operations-Reference)
 - [05 · CLI Reference](05-CLI-Reference)
 - [06 · MCP Integration](06-MCP-Integration)
+- [17 · Skills over MCP](17-Skills-over-MCP)
 - [07 · Configuration](07-Configuration)
 - [08 · CPG & Joern Layer](08-CPG-Joern-Layer)
 - [09 · Admin Panel](09-Admin-Panel)
