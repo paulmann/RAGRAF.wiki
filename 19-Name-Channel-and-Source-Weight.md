@@ -182,3 +182,69 @@ It is not independent in wording: the five queries come from the same
 measurement the rules were checked on. Independence here is by question (none of
 the ten is in it), not by corpus and not by author. A real test on another
 corpus remains open.
+
+## Stage 4 (0.21.0): channel parity and a cross-corpus check
+
+### `ragraf_grep` and `--brief`: the "CLI first" promise, kept
+
+`op_grep` — the exhaustive scan over the index text — existed in the facade and was
+reachable only from the terminal: there was no `ragraf_grep` tool. A client
+speaking MCP could not build a survey of "where does X occur", while one command
+in a shell could. The tool is now declared in all three places (list, description,
+handler), surface 103 operations / 110 tools.
+
+The `brief` argument (service part stripped, facts kept, `brief_omitted` naming
+what was dropped) was an argument of every MCP tool and was absent from the CLI.
+One rule now lives in `src/ragraf/brief.py`; both channels call it.
+
+### Tests are code, but not the implementation
+
+On RAGRAF's own corpus the first hit for "where is the corpus checksum computed"
+was `tests/test_evidence_floor.py`. A test suite repeats the words of the
+implementation, so without a penalty it takes the top slots. The penalty is mild
+(0.55) and the reason is printed with the hit: a test stays visible, because on
+"how is this checked" the answer *is* the test. On the C# corpus the rule also
+improved the order: recall@1 4 → 5, @3 6 → 7, mean rank 2.50 → 2.10.
+
+### A symbol name is evidence of its own
+
+The evidence floor (0.20.1) dropped hits found by the name channel:
+`ComLimitPolicy.cs` does not contain the words "пределы измерений". Without the
+fix the ten C# questions fell from 10/10 to 7/10; with it they are back at 10/10.
+
+### Cross-corpus check: what transfers and what does not
+
+Same rules, no value changed, ten questions per corpus, gold addresses taken from
+the tree and its documentation.
+
+| Corpus | `search` in top 10 | recall@3 | recall@5 | mean rank |
+|---|---|---|---|---|
+| C# corpus (where the rules were chosen) | **10** | 7 | 10 | 2.10 |
+| RAGRAF (Python), `mode=auto` | 7 | 2 | 4 | 6.00 |
+| RAGRAF, `mode=code` | 8 | **5** | **8** | 2.88 |
+| MD.Scribe (PHP), `mode=auto` | 2 | 2 | 2 | 4.67 |
+| MD.Scribe, `mode=code` | 3 | 2 | 3 | 2.67 |
+
+Three measured causes, none of them a mystery:
+
+1. **A Russian question against English identifiers.** "Where is the corpus
+   checksum computed" matches dozens of `.md` and `tests/` files verbatim; the
+   implementation is one (`src/ragraf/corpus.py:75`). `symbol corpus_hash`
+   returns exactly that address first — the answer is in the index, in a
+   *different channel*. `search` answers "what looks similar", `symbol` answers
+   "where it is defined".
+2. **A prose README beats code.** On MD.Scribe the top slots belong to
+   `README.ru.md`: it describes the whole product in the same Russian words as
+   the question, and the document role multiplier (0.6) cannot offset that.
+3. **The evidence threshold depends on corpus language.** Measured: on RAGRAF
+   (Russian comments) the floor lifts recall@5 from 1 to 4; on MD.Scribe (English
+   identifiers) it lowers it from 4 to 2, because code hits do not contain the
+   Russian words of the question.
+
+What transfers without changes: the canon rule by project tree, the file-class
+weight, the name channel (on MD.Scribe it produced both of its hits), the test
+penalty.
+
+Open follow-ups are named, not hidden: automatic mode routing (the queued
+`query-modes-router`), and making `search_evidence_share` follow the corpus
+language instead of being the constant 0.5.
