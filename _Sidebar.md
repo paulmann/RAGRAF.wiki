@@ -8,6 +8,7 @@
 - [11 · Benchmarks & Limits](11-Benchmarks-and-Limits)
 - [17 · C# semantics & process lifecycle](17-CSharp-Semantics)
 - [18 · Terms, structural signal, index progress](18-Terms-and-Progress)
+- [19 · Name channel, file-class weight, reindex](19-Name-Channel-and-Source-Weight)
 - [TypeScript, JavaScript, Astro](TypeScript-and-Astro)
 
 ### 🚀 Use
