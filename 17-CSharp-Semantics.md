@@ -3,7 +3,7 @@
 > Two changes that make the index answer questions it used to dodge:
 > a **semantic layer for C#** (types, call receivers, inheritance, field access)
 > and a **process lifecycle** that keeps Joern JVMs from outliving the run.
-> Both were measured on the CONBAT BSL WIZARD corpus, not designed on paper.
+> Both were measured on an external C# corpus, not designed on paper.
 
 ## Why the layer exists
 
@@ -68,7 +68,7 @@ If none of these yields a single target, the edge stays a stub. Partial classes
 and same-named types in different namespaces are equal; choosing one would be
 invention.
 
-Measured on CONBAT (rev-0021): 46 862 edges bound; `calls` 7 832 → 50 485,
+Measured on the same external C# corpus (rev-0021): 46 862 edges bound; `calls` 7 832 → 50 485,
 `calls_heuristic` 51 621 → 7 057.
 
 ## `entity_card` — one call instead of six
