@@ -6,6 +6,7 @@
 - [01 · Problem Statement](01-Problem-Statement)
 - [03 · Architecture](03-Architecture)
 - [11 · Benchmarks & Limits](11-Benchmarks-and-Limits)
+- [17 · C# semantics & process lifecycle](17-CSharp-Semantics)
 - [TypeScript, JavaScript, Astro](TypeScript-and-Astro)
 
 ### 🚀 Use
