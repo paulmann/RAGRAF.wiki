@@ -1,7 +1,7 @@
 # 19 · Search: the name channel, file-class weight, and reindex by code changes
 
-Three changes shipped in **0.19.0**. Each one is measured on the same ten CONBAT
-questions, and each one has a number attached — including the variants that
+Three changes shipped in **0.19.0**. Each one is measured on the same ten questions of an external C#
+corpus, and each one has a number attached — including the variants that
 failed and were dropped.
 
 ## The name channel
