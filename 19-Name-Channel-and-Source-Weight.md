@@ -105,3 +105,80 @@ corpus without its own measurement. The second dataset is the quality loop
 See also: [17 · C# semantics](17-CSharp-Semantics),
 [18 · Terms and progress](18-Terms-and-Progress),
 [11 · Benchmarks and limits](11-Benchmarks-and-Limits).
+
+## Stage 3 (0.20.0): canon by project tree, exact identifiers
+
+Two defects, both visible only because the measurement used the same ten
+questions as before.
+
+### The canon rule picked a copy from the root
+
+`canon.py` chose the shortest path. Next to the project tree sat a byte-identical
+copy:
+
+```text
+Sources/Transposition.cs          17 chars   ← declared the canon
+Source.15/Transposition.cs        25 chars   ← declared a copy
+```
+
+So `symbol` ranked the copy above the canon (3 instead of 1), and the name
+channel could not take the file at all: the word appeared in four file names and
+none was "the only one".
+
+The key is now, in order: the `canon:` pattern from the corpus config → **not a
+run artifact** → **more files in the parent directory** (113 in `Source.15/`
+against 11 in `Sources/`) → shorter path → lexicographic. A tie is still never
+resolved by directory-walk order. The file-class rule moved into one module
+(`src/ragraf/pathclass.py`), used by both the canon choice and the search
+weight, because two copies of it would drift apart silently.
+
+### Exact identifiers from the glossary never reached the search
+
+The dictionary had `firmware → firmware, fw, ids: [VER_label]`, and the file
+header says plainly: "ids — ready identifiers (exact names, not words)". In the
+code they fell into the same word list and were filtered by the vocabulary of
+name *words*: `ver_label` splits into `ver` and `label`, the string `ver_label`
+is absent, and the identifier was dropped. The query "firmware version" went to
+documentation — exactly the A/B failure of 30.11.2026.
+
+Identifiers are now separated from words and matched as an **exact symbol
+name** in the name channel, with the canon above copies and artifacts.
+
+### Result: the same ten questions, two builds
+
+Both builds on one index (`rev-0024`), one machine, one question set.
+
+| Metric | 0.19.0 | after stage 3 |
+|---|---|---|
+| search, hits in the top 10 | 9/10 | **10/10** |
+| recall@1 | 4 | **5** |
+| recall@3 | 5 | **6** |
+| recall@5 | 9 | **10** |
+| recall@10 | 9 | **10** |
+| mean rank | 2.67 | **2.50** |
+
+Q07 "where is the transposition": miss → **rank 1**. No question got worse.
+
+### Second set: the five A/B queries
+
+`tools/bench_ab_queries.py` replays the five queries that failed on 30.11.2026
+and measures the properties that failed, not "did it find a file".
+
+| Property | 0.19.0 | after stage 3 |
+|---|---|---|
+| `search "bslc"`: canon present, copies do not fill the answer | canon first, 4 copies of 20 | same |
+| `symbol SPIS_YSTR_MEGARON`: canon first | yes | yes |
+| `search "версия прошивки"`: the answer is `VER_label`, not docs | docs, no `VER_label` | **`VER_label`, rank 1** |
+| `callers OTHET_RIH`: no invented links | 0 of 0 | 0 of 0 |
+| `search "политика разряда"`: `DischargePolicy` | rank 1 | rank 1 |
+
+Exactly one row changed — the one that was fixed. The other four were closed
+earlier (canon before copies in 0.14.2, the C# semantic layer in 0.17.0), and
+the second set confirms that instead of restating it.
+
+### What the second set is not
+
+It is not independent in wording: the five queries come from the same
+measurement the rules were checked on. Independence here is by question (none of
+the ten is in it), not by corpus and not by author. A real test on another
+corpus remains open.
