@@ -6,7 +6,7 @@
 
 ## One delivery, three licence levels
 
-There are **23 capabilities** in the product. Community accounts for **6** of them; a Pro licence opens **17**, an Enterprise licence opens all **23**.
+There are **25 capabilities** in the product. Community accounts for **8** of them; a Pro licence opens **19**, an Enterprise licence opens all **25**.
 There is one distribution: the paid code travels in the same build, and the level is unlocked by a signed licence
 file, `edition.license` — no installation is performed when the level changes.
 
@@ -29,11 +29,12 @@ that is declared but not written is not passed off as working — it is named in
 
 ## Capability matrix
 
-Twenty-three capabilities, each with the operations it opens. Operation names are the facade names used in
+Twenty-five capabilities, each with the operations it opens. Operation names are the facade names used in
 [04 · Operations Reference](04-Operations-Reference); a capability is gated as one unit, not per operation.
 
 | Capability | Level | Operations | What it unlocks |
 |---|---|---|---|
+| `agent-coordination` | Community | `claims` | claims between agents: scope, TTL, heartbeat and conflicts (.blocked protocol) |
 | `audit` | Community | `index_status`, `catalog`, `drift_report`, `drift_ack`, `note`, `notes`, `task_set`, `task_stats`, `gate`, `calibrate`, `compact` | state and trust: revision, registry, drift journal, notes, task, gate |
 | `db-live` | Community | `db_schema`, `db_table`, `db_relations`, `db_sample`, `db_drift`, `db_cross` | live databases: structure, tables, relations, sample rows, drift, cross-check against the code |
 | `documents` | Community | `doc_search`, `doc_get`, `doc_status`, `doc_validate` | the document layer: document structure, chunk locator, chunking validator |
@@ -53,6 +54,7 @@ Twenty-three capabilities, each with the operations it opens. Operation names ar
 | `attestation` | Enterprise | `attest_bundle` | attestation of the distribution: a signed set of evidence for an external audit |
 | `contract-drift` | Enterprise | `contract_drift` | checking intent against code by FQN: modules, contracts, the drift detector |
 | `contract-pin` | Enterprise | `contract_pin_status`, `contract_pin_approve`, `contract_diff`, `contract_pin_history`, `contract_pin_sample` | pinning the operation signature: the hash of the description (parameters with defaults and response keys) is confirmed by a human, and any divergence or client breakage shows up in the journal |
+| `coordination-audit` | Pro | `claims_admin` | audit of agent coordination: takeover journal, reap --mark-only (declared) |
 | `offline-license` | Enterprise | `license_offline` | an offline licence for a closed contour |
 | `siem-export` | Enterprise | `siem_export`, `siem_test` | export of access logs and of the secret-vault audit events to an external SIEM (syslog or HTTP), with a delivery check |
 | `sso` | Enterprise | `sso_login`, `sso_map_roles` | single sign-on: OIDC authorization code + PKCE and mapping of external directory groups onto panel roles (SAML is not implemented — a refusal with a reason) |

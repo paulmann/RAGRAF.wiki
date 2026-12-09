@@ -121,6 +121,41 @@ python tools/install_dsh_plugin.py remove  --profile desktop   # rollback
 
 Two constraints worth knowing in advance: the hook configuration and the plugin layers are read **once at start-up** (restart the application, otherwise there are no hooks), and the profile's `AGENTS.md` is limited by the instruction budget (65 536 bytes) — an oversized file is discarded whole, and the rules never reach the model.
 
+### MultiTool
+
+MultiTool is an Electron desktop app (an opencode-compatible host, product name on this machine: `MultiTool 1.0.20261207`). It speaks MCP stdio; the server is registered in `~/.config/gigatool/opencode.json` (global) or a project-local `opencode.json` / `gigatool.json`.
+
+```json
+{
+  "mcp": {
+    "ragraf": {
+      "type": "local",
+      "command": [
+        "ragraf-mcp",
+        "--agent",
+        "MultiTool",
+        "--agent-kind",
+        "external"
+      ],
+      "environment": {
+        "RAGRAF_AGENT": "MultiTool",
+        "RAGRAF_AGENT_KIND": "external",
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "enabled": true,
+      "timeout": 180000
+    }
+  }
+}
+```
+
+Notes specific to this client:
+
+- **Attribution.** The host reports `clientInfo.name = "opencode"`, so without the explicit `--agent MultiTool --agent-kind external` (or the same env values) the client is indistinguishable from plain OpenCode in the usage log. Statistics: `ragraf.py -p <config> usage`, section "by agent".
+- **Rules for the agent** go into `%USERPROFILE%\.config\gigatool\AGENTS.md` (global instructions) or a project `AGENTS.md`; the block `integrations/CLI-FIRST.md` is the ready-made fragment.
+- **Pro/Enterprise** capabilities are plain `ragraf_*` tools in this client: `ragraf_secret_*` / `ragraf_broker_*` (password vault and secret broker), `ragraf_siem_*`, `ragraf_sso_*`, `ragraf_attest_bundle`, `ragraf_contract_*`, `ragraf_bench_run`, `ragraf_communities`. A full guide with ready prompts: <https://ragraf.ru/ru/integrations/multitool/>.
+
 ### Any MCP client, and working without an agent
 
 A client that supports the stdio transport is connected with the same block: the command is the interpreter, the arguments are `tools/ragraf-mcp.py`, `env` holds the two UTF-8 variables.
