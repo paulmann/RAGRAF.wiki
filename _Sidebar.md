@@ -26,6 +26,8 @@
 - [Pricing & Billing](Pricing-and-Billing)
 - [Portal — invoices & keys](Portal)
 
+- [20 · Evidence & Resolvers](20-Evidence-and-Resolvers)
+
 ### 🔩 Operations
 - [A–Z index — every operation page](Operations-Index)
 
