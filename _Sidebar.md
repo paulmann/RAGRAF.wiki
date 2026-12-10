@@ -27,6 +27,7 @@
 - [Portal — invoices & keys](Portal)
 
 - [20 · Evidence & Resolvers](20-Evidence-and-Resolvers)
+- [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
 - [A–Z index — every operation page](Operations-Index)
