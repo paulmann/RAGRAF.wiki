@@ -34,7 +34,7 @@ Twenty-five capabilities, each with the operations it opens. Operation names are
 
 | Capability | Level | Operations | What it unlocks |
 |---|---|---|---|
-| `agent-coordination` | Community | `claims` | claims between agents: scope, TTL, heartbeat and conflicts (.blocked protocol) |
+| `agent-coordination` | Community | — | claims between agents: scope, TTL, heartbeat and conflicts (.blocked protocol). Declared: the operational layer (`claims` op, CLI, MCP tool) is not written |
 | `audit` | Community | `index_status`, `catalog`, `drift_report`, `drift_ack`, `note`, `notes`, `task_set`, `task_stats`, `gate`, `calibrate`, `compact` | state and trust: revision, registry, drift journal, notes, task, gate |
 | `db-live` | Community | `db_schema`, `db_table`, `db_relations`, `db_sample`, `db_drift`, `db_cross` | live databases: structure, tables, relations, sample rows, drift, cross-check against the code |
 | `documents` | Community | `doc_search`, `doc_get`, `doc_status`, `doc_validate` | the document layer: document structure, chunk locator, chunking validator |
