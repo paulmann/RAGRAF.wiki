@@ -27,6 +27,7 @@
 - [Portal — invoices & keys](Portal)
 
 - [20 · Evidence & Resolvers](20-Evidence-and-Resolvers)
+- [22 · Query Router](22-Query-Router)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
