@@ -14,6 +14,8 @@
 
 ---
 
+> **New measurement in 0.24.0.** The search rules were re-run on a foreign corpus (PHP, English-only sources, Russian questions): ordering and the file-class weight transfer, the term channel does not — see [24 · Rule Transfer](24-Rule-Transfer).
+
 > **New in 0.24.0.** A fact now says where it came from: `fact_store` and `fact_recall` carry the source kind, reference, author and statement time, and a high-confidence record with no source is refused machine-readable — see [23 · Fact Provenance](23-Fact-Provenance).
 
 > **New in 0.22.1.** Running from a checkout no longer produces a bare `ConfigError`: every entry point checks PyYAML first, re-runs itself under a working interpreter or exits with code 3 and the exact fix — see [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies).

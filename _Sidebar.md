@@ -29,6 +29,7 @@
 - [20 · Evidence & Resolvers](20-Evidence-and-Resolvers)
 - [22 · Query Router](22-Query-Router)
 - [23 · Fact Provenance](23-Fact-Provenance)
+- [24 · Rule Transfer](24-Rule-Transfer)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
