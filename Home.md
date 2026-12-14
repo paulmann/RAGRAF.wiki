@@ -6,11 +6,16 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-114%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-107%20operations-success)](04-Operations-Reference)
+[![MCP tools](https://img.shields.io/badge/MCP-115%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-108%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.24.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **107 operations**, **114 tools**, **28 subcommands**, **87 data formats** and **30 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `2002e502d929` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **108 operations**, **115 tools**, **28 subcommands**, **87 data formats** and **31 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `2f57a2d7e1f6` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+
+> **New in the next release.** A write can now be checked against the live
+> source, not another reading of the index: `recheck` compares the file's sha256
+> with the active revision and refuses a claim on a stale file even when the
+> needle still matches — see [26 · Recheck Before a Write](26-Recheck-Before-Write).
 
 ---
 
