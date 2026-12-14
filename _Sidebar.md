@@ -30,6 +30,7 @@
 - [22 · Query Router](22-Query-Router)
 - [23 · Fact Provenance](23-Fact-Provenance)
 - [24 · Rule Transfer](24-Rule-Transfer)
+- [25 · Write With a Precondition](25-Write-With-Precondition)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
