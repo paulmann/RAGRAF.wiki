@@ -15,7 +15,7 @@ write" only makes the gap smaller; it does not close it.
 
 The write now carries the version it was based on (`expected_version`) and is
 applied by a single conditional statement
-(`UPDATE ... WHERE fact_id = ? AND version = ?`, `src/ragraf/facts.py:404`).
+(`UPDATE ... WHERE fact_id = ? AND version = ?`, `src/ragraf/facts.py:434`).
 If the version moved, the transaction rolls back as a whole — value and history
 row both — and the answer is a machine-readable refusal.
 
@@ -27,7 +27,7 @@ row both — and the answer is a machine-readable refusal.
 | the fact was forgotten | `fact_gone`, `retryable: false` |
 | `expected_version` omitted (0) | old behaviour: no precondition |
 
-The same precondition guards forgetting (`src/ragraf/facts.py:476`), so a fact
+The same precondition guards forgetting (`src/ragraf/facts.py:512`), so a fact
 that was replaced after the read is not silently tombstoned.
 
 ## The key race is closed by the index, not by a check
@@ -36,7 +36,7 @@ that was replaced after the read is not silently tombstoned.
 say *which* record is in the way. The decision belongs to the partial unique
 index `idx_fact_identity`: two processes that both passed the check collide
 there, and the loser gets the same `fact_exists` refusal (with `race: true`)
-instead of a raw `sqlite3.IntegrityError` (`src/ragraf/facts.py:319`). A
+instead of a raw `sqlite3.IntegrityError` (`src/ragraf/facts.py:318`). A
 constraint is enforced; a check is agreed upon.
 
 ## One retry, then escalate

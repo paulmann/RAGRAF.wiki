@@ -10,12 +10,14 @@
 [![Facade ops](https://img.shields.io/badge/facade-108%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.24.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **108 operations**, **115 tools**, **28 subcommands**, **87 data formats** and **31 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `2f57a2d7e1f6` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **110 operations**, **117 tools**, **28 subcommands**, **87 data formats** and **31 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `02a65996a6ec` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 > **New in the next release.** A write can now be checked against the live
 > source, not another reading of the index: `recheck` compares the file's sha256
 > with the active revision and refuses a claim on a stale file even when the
 > needle still matches — see [26 · Recheck Before a Write](26-Recheck-Before-Write).
+
+> **Also ready (after 0.24.0).** A fact now has a validity interval: `fact_asof` answers what was true on a moment, `fact_timeline` lists intervals and closure reasons — see [27 · Fact Timeline](27-Fact-Timeline).
 
 ---
 

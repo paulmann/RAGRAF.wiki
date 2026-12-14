@@ -32,6 +32,7 @@
 - [24 · Rule Transfer](24-Rule-Transfer)
 - [25 · Write With a Precondition](25-Write-With-Precondition)
 - [26 · Recheck Before a Write](26-Recheck-Before-Write)
+- [27 · Fact Timeline](27-Fact-Timeline)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
