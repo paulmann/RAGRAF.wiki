@@ -7,10 +7,10 @@
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-115%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-110%20operations-success)](04-Operations-Reference)
+[![Facade ops](https://img.shields.io/badge/facade-111%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.24.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **110 operations**, **117 tools**, **28 subcommands**, **87 data formats** and **31 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `ec27c157cb2b` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.24.0**: **111 operations**, **118 tools**, **28 subcommands**, **87 data formats** and **31 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `80c7aa083a69` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 > **New in the next release.** A write can now be checked against the live
 > source, not another reading of the index: `recheck` compares the file's sha256
@@ -20,6 +20,8 @@
 > **Also ready (after 0.24.0).** A fact now has a validity interval: `fact_asof` answers what was true on a moment, `fact_timeline` lists intervals and closure reasons — see [27 · Fact Timeline](27-Fact-Timeline).
 
 > **Also ready (after 0.24.0).** `bench_run` now reports paired bootstrap intervals over questions, raw rows, the set SHA-256 and a frozen holdout split — see [28 · Bench Bootstrap](28-Bench-Bootstrap).
+
+> **Also ready (after 0.24.0).** The answer itself is measured now: `answer_rubric` judges saved answers by expected behaviour, required facts, allowed sources and citations — see [29 · Answer Rubric](29-Answer-Rubric).
 
 ---
 
