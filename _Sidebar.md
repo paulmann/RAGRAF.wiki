@@ -36,6 +36,7 @@
 - [28 · Bench Bootstrap](28-Bench-Bootstrap)
 - [29 · Bench Judge Validation](29-Judge-Validation)
 - [29 · Answer Rubric](29-Answer-Rubric)
+- [30 · Validator Regressions](30-Validator-Regressions)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
