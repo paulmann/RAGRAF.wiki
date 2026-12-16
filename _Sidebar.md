@@ -37,6 +37,7 @@
 - [29 · Bench Judge Validation](29-Judge-Validation)
 - [29 · Answer Rubric](29-Answer-Rubric)
 - [30 · Validator Regressions](30-Validator-Regressions)
+- [31 · Graph Coverage](31-Graph-Coverage)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
