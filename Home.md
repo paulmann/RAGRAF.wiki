@@ -18,6 +18,10 @@
 > - **Bench bootstrap.** `bench_run` reports paired bootstrap intervals over questions, raw rows, the set SHA-256 and a frozen holdout split — see [28 · Bench Bootstrap](28-Bench-Bootstrap).
 > - **Answer rubric.** The answer itself is measured: `answer_rubric` judges saved answers by expected behaviour, required facts, allowed sources and citations — see [29 · Answer Rubric](29-Answer-Rubric).
 
+> **Also ready (after 0.24.0).** The passage judge now keeps strict and
+> normalized (word-form) measures side by side, reports Cohen kappa for an
+> independent check and can rescore saved rows — see [29 · Bench Judge Validation](29-Judge-Validation).
+
 ---
 
 > **New measurement in 0.24.0.** The search rules were re-run on a foreign corpus (PHP, English-only sources, Russian questions): ordering and the file-class weight transfer, the term channel does not — see [24 · Rule Transfer](24-Rule-Transfer).

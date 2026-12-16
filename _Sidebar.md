@@ -34,6 +34,7 @@
 - [26 · Recheck Before a Write](26-Recheck-Before-Write)
 - [27 · Fact Timeline](27-Fact-Timeline)
 - [28 · Bench Bootstrap](28-Bench-Bootstrap)
+- [29 · Bench Judge Validation](29-Judge-Validation)
 - [29 · Answer Rubric](29-Answer-Rubric)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
