@@ -40,6 +40,7 @@
 - [31 · Graph Coverage](31-Graph-Coverage)
 - [32 · Term Map Auto](32-Term-Map-Auto)
 - [33 · Graph Ranking](33-Graph-Ranking)
+- [34 · Fact Recall Ranking](34-Fact-Recall-Ranking)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations

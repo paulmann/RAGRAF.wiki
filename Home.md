@@ -10,7 +10,7 @@
 [![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.26.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.26.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **32 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `139c3efc6a05` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.26.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **32 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f98798c67f3` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 > **New in 0.26.0 — three additions.**
 > - **Graph coverage.** Graph answers now name the limit of their evidence: `coverage` in `callers`/`callees`/`impact` and operation `graph_coverage` — extracted entities, external stubs, resolved share of call edges (30.2 % on rev-1982) — see [31 · Graph Coverage](31-Graph-Coverage).
@@ -24,6 +24,11 @@
 > see [32 · Term Map Auto](32-Term-Map-Auto).
 
 > **Also ready (after 0.26.0).** `ranking` exposes PageRank and personalized PageRank over the code graph: from named symbols, along or against the call direction — see [33 · Graph Ranking](33-Graph-Ranking).
+
+> **Also ready (after 0.26.0).** `fact_recall` gains an FTS5
+> word index, `order_by` (`confidence`, `relevance`, `importance`),
+> `min_confidence`, `as_of` and a scored relevance order with named weights —
+> see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking).
 
 ---
 
