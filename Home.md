@@ -19,6 +19,10 @@
 
 > **New in 0.25.0.** Recheck before a write, a fact validity interval (`fact_asof`, `fact_timeline`), bench bootstrap intervals and the answer rubric — see [26 · Recheck Before a Write](26-Recheck-Before-Write), [27 · Fact Timeline](27-Fact-Timeline), [28 · Bench Bootstrap](28-Bench-Bootstrap), [29 · Answer Rubric](29-Answer-Rubric).
 
+> **Also ready (after 0.26.0).** Term map auto-expansion: transliteration and
+> identifier splitting match Russian queries to transliterated symbol names —
+> see [32 · Term Map Auto](32-Term-Map-Auto).
+
 ---
 
 > **New measurement in 0.24.0.** The search rules were re-run on a foreign corpus (PHP, English-only sources, Russian questions): ordering and the file-class weight transfer, the term channel does not — see [24 · Rule Transfer](24-Rule-Transfer).
