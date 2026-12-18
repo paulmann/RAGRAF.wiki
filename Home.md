@@ -6,29 +6,20 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-120%20tools-8A2BE2)](06-MCP-Integration)
+[![MCP tools](https://img.shields.io/badge/MCP-121%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.26.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.27.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.26.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **32 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f98798c67f3` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.27.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f98798c67f3` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **New in 0.26.0 — three additions.**
-> - **Graph coverage.** Graph answers now name the limit of their evidence: `coverage` in `callers`/`callees`/`impact` and operation `graph_coverage` — extracted entities, external stubs, resolved share of call edges (30.2 % on rev-1982) — see [31 · Graph Coverage](31-Graph-Coverage).
-> - **Validator regressions.** The validator is compared on and off over the same saved generations: corrections, regressions, false refusals, citation precision and coverage separately — see [30 · Validator Regressions](30-Validator-Regressions).
-> - **Bench judge validation.** The passage judge keeps strict and normalized (word-form) measures side by side, reports Cohen kappa and can rescore saved rows — see [29 · Bench Judge Validation](29-Judge-Validation).
+> **New in 0.27.0 — three additions.**
+> - **Fact recall ranking.** `fact_recall` gains an FTS5 word index, `order_by` (`confidence`, `relevance`, `importance`), `min_confidence`, `as_of` and a scored relevance order with named weights — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking).
+> - **Graph ranking.** `ranking` exposes PageRank and personalized PageRank over the code graph: from named symbols, along or against the call direction — see [33 · Graph Ranking](33-Graph-Ranking).
+> - **Term map auto-expansion.** Transliteration and identifier splitting match Russian queries to transliterated symbol names — see [32 · Term Map Auto](32-Term-Map-Auto).
+
+> **New in 0.26.0.** Graph coverage, validator regressions and bench judge validation — see [31 · Graph Coverage](31-Graph-Coverage), [30 · Validator Regressions](30-Validator-Regressions), [29 · Bench Judge Validation](29-Judge-Validation).
 
 > **New in 0.25.0.** Recheck before a write, a fact validity interval (`fact_asof`, `fact_timeline`), bench bootstrap intervals and the answer rubric — see [26 · Recheck Before a Write](26-Recheck-Before-Write), [27 · Fact Timeline](27-Fact-Timeline), [28 · Bench Bootstrap](28-Bench-Bootstrap), [29 · Answer Rubric](29-Answer-Rubric).
-
-> **Also ready (after 0.26.0).** Term map auto-expansion: transliteration and
-> identifier splitting match Russian queries to transliterated symbol names —
-> see [32 · Term Map Auto](32-Term-Map-Auto).
-
-> **Also ready (after 0.26.0).** `ranking` exposes PageRank and personalized PageRank over the code graph: from named symbols, along or against the call direction — see [33 · Graph Ranking](33-Graph-Ranking).
-
-> **Also ready (after 0.26.0).** `fact_recall` gains an FTS5
-> word index, `order_by` (`confidence`, `relevance`, `importance`),
-> `min_confidence`, `as_of` and a scored relevance order with named weights —
-> see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking).
 
 ---
 
