@@ -10,10 +10,12 @@
 [![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.27.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.27.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f98798c67f3` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.27.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `cce7042dee62` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 > **New in 0.27.0 — three additions.**
 > - **Fact recall ranking.** `fact_recall` gains an FTS5 word index, `order_by` (`confidence`, `relevance`, `importance`), `min_confidence`, `as_of` and a scored relevance order with named weights — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking).
+
+> **Also ready (after 0.27.0).** Fact shelf life is a class now: `identity` 0, `topic` 90, `stance` 180, `tone` 14, `link` 365, `rule` 0 — an explicit `ttl_days` still overrides it — see [35 · Fact TTL Classes](35-Fact-TTL-Classes).
 > - **Graph ranking.** `ranking` exposes PageRank and personalized PageRank over the code graph: from named symbols, along or against the call direction — see [33 · Graph Ranking](33-Graph-Ranking).
 > - **Term map auto-expansion.** Transliteration and identifier splitting match Russian queries to transliterated symbol names — see [32 · Term Map Auto](32-Term-Map-Auto).
 
