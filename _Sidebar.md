@@ -42,6 +42,7 @@
 - [33 · Graph Ranking](33-Graph-Ranking)
 - [34 · Fact Recall Ranking](34-Fact-Recall-Ranking)
 - [35 · Fact TTL Classes](35-Fact-TTL-Classes)
+- [36 · Code-Docs Inlets](36-Code-Docs-Split)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations

@@ -16,6 +16,8 @@
 > - **Fact recall ranking.** `fact_recall` gains an FTS5 word index, `order_by` (`confidence`, `relevance`, `importance`), `min_confidence`, `as_of` and a scored relevance order with named weights — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking).
 
 > **Also ready (after 0.27.0).** Fact shelf life is a class now: `identity` 0, `topic` 90, `stance` 180, `tone` 14, `link` 365, `rule` 0 — an explicit `ttl_days` still overrides it — see [35 · Fact TTL Classes](35-Fact-TTL-Classes).
+
+> **Also ready (after 0.27.0).** Corpus inlets: code and documents have their own hashes and a document edit no longer picks the full CPG rebuild — see [36 · Code-Docs Inlets](36-Code-Docs-Split).
 > - **Graph ranking.** `ranking` exposes PageRank and personalized PageRank over the code graph: from named symbols, along or against the call direction — see [33 · Graph Ranking](33-Graph-Ranking).
 > - **Term map auto-expansion.** Transliteration and identifier splitting match Russian queries to transliterated symbol names — see [32 · Term Map Auto](32-Term-Map-Auto).
 
