@@ -16,6 +16,8 @@
 > - **Fact TTL classes.** Fact shelf life is a class now: `identity` 0, `topic` 90, `stance` 180, `tone` 14, `link` 365, `rule` 0 — an explicit `ttl_days` still overrides it — see [35 · Fact TTL Classes](35-Fact-TTL-Classes).
 > - **Corpus inlets.** Code and documents have their own hashes and a document edit no longer picks the full CPG rebuild; search hits carry `inlet` and `inlet_mix`, status reports `inlets` — see [36 · Code-Docs Inlets](36-Code-Docs-Split).
 
+> **Also ready (next release).** Multi-corpus hub verified by measurement: 54 corpora on 8 threads in 1.56 s warm, one embedding model per process, per-thread facade pool — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub).
+
 > **New in 0.27.0.** Fact recall ranking, graph ranking and term map auto-expansion — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking), [33 · Graph Ranking](33-Graph-Ranking), [32 · Term Map Auto](32-Term-Map-Auto).
 
 > **New in 0.26.0.** Graph coverage, validator regressions and bench judge validation — see [31 · Graph Coverage](31-Graph-Coverage), [30 · Validator Regressions](30-Validator-Regressions), [29 · Bench Judge Validation](29-Judge-Validation).
