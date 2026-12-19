@@ -3,7 +3,7 @@
 > Ready after **0.27.0** (idea `code-docs-split`, 9/10, Enterprise; shared
 > modules `corpus.py` / `watch.py` — no new operations or tools, surface counts
 > unchanged: 114 operations, 121 tools, 33 capabilities; fingerprint
-> `cce7042dee62`). Module `src/ragraf/inlets.py`; document
+> `1bfaad2e8393`). Module `src/ragraf/inlets.py`; document
 > `docs/03_implementation/INLET-SPLIT.md`.
 
 ## Why
