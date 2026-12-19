@@ -66,6 +66,28 @@ index older than the interval: without `inlets_changed` `choose_mode` returns
 edit reports `["code"]`. Previous suites: `test_threshold.py` 33/33,
 `test_interval_budget.py` 10/10.
 
+## Slice 2 (19.12.2026): hit provenance and visible inlets
+
+- **Hit provenance names the inlet.** Every `search` hit carries `inlet` (`code`
+  or `docs`, the same rule as the inlet hashes — `inlets.inlet_of`) and the
+  envelope carries `inlet_mix` (hits per inlet), computed in one pass over the
+  FINAL output (after `mode` filters and level additions). It is not a
+  replacement for `material`: `material` is the format group, `inlet` is the
+  hash partition — a `.json` file is `material=data` and `inlet=docs`.
+- **`inlet_hashes` in `freshness`**: the full check reports `code`, `docs` and
+  `all` (= `corpus_hash`) from the same scan; the fingerprint fast path does not
+  compute them and the field is absent (not an empty decoy).
+- **`inlets` in `index_status`**: `code`/`docs`/`all`, each `{files, hash}`,
+  from the `file` table of the active revision; `all.hash == corpus_hash`.
+  The status snapshot format version is 5 (`STATUS_SNAPSHOT_VERSION`) so a
+  snapshot without the block is not served.
+- Checks: `tests/test_inlet_split.py` — now 53 properties (inlet on hits,
+  `inlet_mix` sums to the hit count, doc hit `docs`, code hit `code`; the
+  `material` vs `inlet` bait on a `.json` path; `inlets` block vs the scan hashes).
+- Still not done: see "What this layer does not do" below (two revisions and
+  locks, documents-only pass without the AST walk, composite `index_rev`, RRF,
+  migration, `global_map`/`duplicates`).
+
 ## What this layer does not do (the rest of the card)
 
 - Two revisions and two locks: code and documents indexed in parallel,
@@ -75,7 +97,8 @@ edit reports `["code"]`. Previous suites: `test_threshold.py` 33/33,
   and lexicon for the whole corpus (measured 25–36 s ≤ 40 s, within acceptance,
   but not "documents only").
 - Composite `index_rev` (`code:rev-N/docs:rev-M`) for every consumer (MCP,
-  panel, registry, wiki, site) and hit provenance naming the inlet.
+  panel, registry, wiki, site). Hit provenance naming the inlet and the
+  `inlets` block in `index_status` are done in slice 2.
 - RRF merge of the two search channels keeping `doc_role_prior`.
 - Migration of an existing `.ragraf`; `global_map` and `duplicates` over two
   sums.
