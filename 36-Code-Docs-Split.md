@@ -88,11 +88,39 @@ edit reports `["code"]`. Previous suites: `test_threshold.py` 33/33,
   locks, documents-only pass without the AST walk, composite `index_rev`, RRF,
   migration, `global_map`/`duplicates`).
 
+## Slice 3 (19.12.2026): readers do not wait for a rebuild; `inlet` on grep and literal hits
+
+- **Gap found.** The facade guard called `watch.check(auto_reindex=True)` and
+  `run_reindex` took the corpus lock with the default 120 s wait: any read of
+  the SAME corpus during a documents rebuild (callers, impact, search) hung in
+  the lock queue for up to two minutes before answering from the previous
+  revision. Acceptance "callers/impact answer during a documents rebuild with
+  the previous revision" therefore did not really hold.
+- `Catalog.corpus_lock_info(category)` — the holder of the corpus lock: pid,
+  heartbeat age, verdict (empty when there is no lock or it is unreadable).
+- `watch.run_reindex(..., lock_wait_sec=...)` and `watch.check(..., lock_wait_sec=...)`:
+  `None` keeps 120 s (writers: ensure, index); a reader passes a short value
+  (0.05 s is enough for `O_CREAT|O_EXCL` of a free lock). On refusal the note
+  names the holder: "индексация уже выполняется другим процессом (pid N, …);
+  ответ по прежней ревизии".
+- `Facade._run_guard` and `op_freshness` pass `lock_wait_sec=0.05`: the answer
+  comes from the previous revision with `freshness.stale=true` and the reason.
+- `inlet` on the remaining search-like outputs: `grep` hits and `search_multi`
+  (literal hits) carry `inlet` by `inlets.inlet_of`, as `search` does.
+- Checks: `tests/test_inlet_split.py` — now 73 properties (busy-lock bait:
+  lock held, doc edited, `watch.check(..., lock_wait_sec=0.05)` and a guarded
+  `Op_search` answer in under 10 s instead of 120 s, with the holder pid and
+  the previous revision; after releasing the lock — fast rebuild, inlet `docs`;
+  `inlet` on grep and search_multi hits). Previous suites: `test_locks` 13/13,
+  `test_watch_single_scan` 27/27, `test_threshold` 33/33,
+  `test_interval_budget` 10/10, `test_status_snapshot_cheap` 20/20.
+
 ## What this layer does not do (the rest of the card)
 
-- Two revisions and two locks: code and documents indexed in parallel,
-  `callers`/`impact` answering while documents rebuild with the previous code
-  revision. Reindex is still one per corpus and holds the corpus lock.
+- Two revisions and two WRITE locks: code and documents indexed in parallel,
+  each inlet with its own revision and its own indexing lock (reindex is still
+  one per corpus). Readers already answer from the previous revision during a
+  rebuild and do not wait for the lock (slice 3).
 - A documents-ONLY pass without the AST walk: the fast mode still builds AST
   and lexicon for the whole corpus (measured 25–36 s ≤ 40 s, within acceptance,
   but not "documents only").
