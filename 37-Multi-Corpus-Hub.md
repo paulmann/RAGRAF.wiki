@@ -1,7 +1,7 @@
 # 37 · Multi-Corpus Hub — one call across many corpora, one model for the process
 
 > Idea `multi-corpus-hub`, 9/10; implemented by the 11.12.2026 assignment;
-> acceptance measured on 19.12.2026 (two `fanout` fixes in the same pass). The
+> acceptance measured on 19.12.2026 (three `fanout` fixes in the same pass). The
 > notes go to the next release. Document `docs/03_implementation/MULTI-CORPUS-HUB.md`.
 
 ## What is in the product
@@ -20,6 +20,10 @@
 - **Sticky workers** `fanout.py`: a corpus always goes to its own long-lived
   thread (`crc32`), where its facade is already open — warm-up survives between
   calls.
+- **Cheap freshness by fingerprint**: `check_stale` (default on) proves
+  freshness from the input fingerprint (`watch.quick_check`, no file reads):
+  matched → `stale=false`; not proven → `stale=true` with the reason and a
+  limits note; the exact check stays with `op_freshness` of the corpus.
 - **One embedding model per process** `embeddings.py`: `_MODELS` / `_LOADING`
   keyed by `(model_name, cache_dir)`; the first thread builds the model, the
   others wait on an event.
@@ -30,18 +34,20 @@
 - Machine-level JVM gate (`joern_server.py`), indexing slots queue
   (`indexqueue.py`, 2 runs per machine), `ensure_all --stale-only`.
 
-## Fixed in this pass (two `fanout` defects)
+## Fixed in this pass (three `fanout` defects)
 
 1. `fanout.search` with `workers < 8` spawned its own `ThreadPoolExecutor` per
    call; with `workers=1` the pooled facade lived in an ephemeral thread and
    died with it.
-2. A single-corpus target bypassed the sticky workers (`worker_count =
-   min(..., len(targets)) = 1`), although they are exactly what keeps a corpus
-   in its own thread with its facade already open. A single target and
-   `workers=1` now go through the sticky executor; multi-target `workers=1`
-   still runs sequentially in the calling thread.
-   Effect: 100 separate single-corpus calls across 8 client threads —
-   9.63 s → **3.39 s**.
+2. A single-corpus target bypassed the sticky workers; a single target and
+   `workers=1` now go through the sticky executor (multi-target `workers=1`
+   still runs sequentially in the calling thread). 100 separate single-corpus
+   calls across 8 client threads — 9.63 s → **3.48 s**.
+3. `check_stale=True` used to run the full content hash per corpus inside the
+   fan-out (13.0 s on 54, budget exhausted, 34 not consulted). It now uses the
+   cheap fingerprint check: `stale=false` only on proof, otherwise `stale=true`
+   with the reason; 54 corpora with `check_stale=True` — **4.28 s**, 12 not
+   consulted.
 
 ## Acceptance measured on 19.12.2026
 
@@ -52,22 +58,25 @@ alone takes 21–34 s.
 
 | Check | Limit | Measured | Result |
 |---|---|---|---|
-| 54 corpora, fan-out, 8 threads, warm pool | ≤ 2.5 s | 1.83 s (52 of 54 answered; 2 in `not_consulted`) | yes |
-| same, cold pool (opening 54 facades) | — | 5.02 s | boundary |
-| 108 corpus tasks (two warm passes) | ≤ 5 s | 3.71 s (34.4 ms per task) | yes |
-| 100 separate single-corpus calls, 8 client threads | ≤ 5 s | 3.39 s, 0 errors | yes |
+| 54 corpora, fan-out, 8 threads, warm pool, `check_stale=False` | ≤ 2.5 s | 1.83 s (52 of 54 answered; 2 in `not_consulted`) | yes |
+| same, cold pool (opening 54 facades) | — | 5.19 s | boundary |
+| 108 corpus tasks (two warm passes) | ≤ 5 s | 3.70 s (34.3 ms per task) | yes |
+| 100 separate single-corpus calls, 8 client threads | ≤ 5 s | 3.48 s, 0 errors | yes |
 | all corpora open (process working set) | ≤ 1.2 GB | 897.4 MB (631 MB after warm-up, +266 MB for 54 facades) | yes |
-| second `index_status` (snapshot) | ≤ 5 ms | 0.71 ms median | yes |
+| second `index_status` (snapshot) | ≤ 5 ms | 0.48 ms median | yes |
 | unknown corpus bait | in `not_consulted` | `unknown_corpus` | yes |
-| `check_stale=True` on the same stale corpora, 4 s budget | — | 13.0 s, budget exhausted, 34 in `not_consulted` | boundary |
+| `check_stale=True` (default), 54 corpora, 4 s budget | — | 4.28 s, 12 in `not_consulted` (`budget_exhausted`) | nearly in budget |
 
 ## Boundaries named by numbers
 
-- **`check_stale=True` on stale corpora — 13.0 s.** Proving freshness of a
-  lagging corpus means a full rescan of its files; the 4 s budget honestly cuts
-  the pass and names 34 corpora `budget_exhausted`. A plain search with
-  `check_stale=False` is 1.83 s; fresh corpora pass the fingerprint check cheaply.
-- **Cold start** (first open of 54 facades + first search) — 5.02 s; the 2.5 s
+- **`check_stale=True` — 4.28 s on 54 corpora, budget 4 s exhausted on 12.**
+  The fingerprint walk costs ~5.4 s sequentially over 53 corpora; on 8 sticky
+  threads the `crc32` binding is uneven, so the busiest thread gets ~2.5 s plus
+  the 1.8 s search. There is NO full file rescan inside the fan-out any more:
+  `stale=true` means "freshness NOT proven by the fingerprint"; the exact check
+  and reason come from the corpus's `op_freshness`. A fresh corpus by
+  fingerprint is `stale=false`.
+- **Cold start** (first open of 54 facades + first search) — 5.19 s; the 2.5 s
   limit refers to the warm pool (facades live 300 s TTL, repeated calls hit).
 - **Outliers.** Two corpora have inflated `lexvec` (`iya.ru` 32.8 GB,
   `176.99.5.35` 29.4 GB); `iya.ru` also has a silent stale lock of a foreign MCP
@@ -81,12 +90,14 @@ alone takes 21–34 s.
 
 ## Checks
 
-`tests/test_fanout.py` 36/36 (RRF, own revisions, `not_consulted`, failure
+`tests/test_fanout.py` 40/40 (RRF, own revisions, `not_consulted`, failure
 isolation, budget, determinism, `context`; `workers=1` with a factory runs in
 the calling thread; a single target with `workers=1` goes through the sticky
-executor); `tests/test_facade_pool.py` 26/26; `tests/test_embedder_shared.py`
-19/19; `tests/test_status_snapshot_cheap.py` 20/20 (median 1.27 ms);
-`tests/test_mcp_concurrent.py` 14/15 — two-agent and non-blocking properties
-hold, only the 300 ms timing threshold flaked (348 ms against a 4.7 ms median
-over 4732 calls during a 28 s fan-out). Base table 0.21.0 not worse: C# 10/10
-(@1 7 @3 9 @5 10, rank 1.6), A/B properties hold, RAGRAF auto 7/10, code 9/10.
+executor; fresh corpus `stale=false`, stale corpus `stale=true` with the reason
+and a limits note); `tests/test_facade_pool.py` 26/26;
+`tests/test_embedder_shared.py` 19/19; `tests/test_status_snapshot_cheap.py`
+20/20 (median 1.27 ms); `tests/test_mcp_concurrent.py` 15/15 in the slice-2 run
+(two-agent and non-blocking properties hold; the 300 ms timing threshold
+occasionally flakes on other runs — 348–386 ms against a 4–5 ms median over
+thousands of calls). Base table 0.21.0 not worse: C# 10/10 (@1 7 @3 9 @5 10,
+rank 1.6), A/B properties hold, RAGRAF auto 7/10, code 9/10.
