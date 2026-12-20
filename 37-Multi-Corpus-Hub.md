@@ -2,7 +2,8 @@
 
 > Idea `multi-corpus-hub`, 9/10; implemented by the 11.12.2026 assignment;
 > acceptance measured on 19.12.2026 (three `fanout` fixes in the same pass);
-> slice 4 (20.12.2026) moved the freshness check out of the search threads. The
+> slice 4 (20.12.2026) moved the freshness check out of the search threads;
+> slice 5 (20.12.2026) cached the shared glossary parse per process. The
 > notes go to the next release. Document `docs/03_implementation/MULTI-CORPUS-HUB.md`.
 
 ## What is in the product
@@ -83,6 +84,29 @@ Done:
 | `not_consulted` total | 13 | **2** (missing root, `no_index`) |
 | checks decided by the deadline | — | 49 of 52 (3 honest `stale=true` by budget) |
 
+## Slice 5 — cold start: shared glossary parsed once per process (20.12.2026)
+
+Measured the same day: a cold `fanout` over 54 corpora took **5.03 s** against
+1.88 s warm. Profiling: opening a facade is cheap (24 facades in 8 threads in
+0.20 s, median 40 ms), but the first `op_search` on a fresh facade spent ~115 ms
+of ~155 ms in `glossary.load()` — the product-wide glossary YAML was parsed
+again by every pool facade (54 times per process, ~5.3 s of process time).
+
+Done: `glossary.load()` caches the parsed glossary per process by
+`(path, size, mtime_ns)` under a lock; an edited file gets a new key and drops
+the stale entry; errors (missing file, broken YAML) are not cached. `Entry` is
+frozen and `expand` is read-only, so sharing is safe.
+
+| | before | after |
+|---|---|---|
+| cold `fanout`, 54 corpora | 4.97–5.03 s | **3.15 s** |
+| first `op_search` on a new facade | 155 ms | **39 ms** (warm 25 ms) |
+| median `elapsed_ms` of the cold pass | 342 ms | **169 ms** |
+
+What remains of the cold start: the embedding model load on the first search
+(~1.5 s for the first wave of 8 threads) and the first touch of 52 corpora; the
+2.5 s limit still refers to the warm pool.
+
 ## Acceptance measured on 19.12.2026
 
 Set: 54 corpora with a revision and an existing root; five corpora over 5 GB are
@@ -93,7 +117,7 @@ alone takes 21–34 s.
 | Check | Limit | Measured | Result |
 |---|---|---|---|
 | 54 corpora, fan-out, 8 threads, warm pool, `check_stale=False` | ≤ 2.5 s | 1.83 s (52 of 54 answered; 2 in `not_consulted`) | yes |
-| same, cold pool (opening 54 facades) | — | 5.19 s | boundary |
+| same, cold pool (opening 54 facades + first search) | — | **3.15 s** (slice 5; was 4.97–5.19 s) | boundary; 2.5 s limit is for the warm pool |
 | 108 corpus tasks (two warm passes) | ≤ 5 s | 3.70 s (34.3 ms per task) | yes |
 | 100 separate single-corpus calls, 8 client threads | ≤ 5 s | 3.48 s, 0 errors | yes |
 | all corpora open (process working set) | ≤ 1.2 GB | 897.4 MB (631 MB after warm-up, +266 MB for 54 facades) | yes |
@@ -110,8 +134,10 @@ alone takes 21–34 s.
   `stale=true` means "freshness NOT proven by the fingerprint"; the exact check
   and reason come from the corpus's `op_freshness`. A fresh corpus by
   fingerprint is `stale=false`.
-- **Cold start** (first open of 54 facades + first search) — 5.19 s; the 2.5 s
-  limit refers to the warm pool (facades live 300 s TTL, repeated calls hit).
+- **Cold start** (first open of 54 facades + first search) — 3.15 s after
+  slice 5 (was 4.97–5.19 s; the glossary cache removed ~1.8 s). What remains is
+  the embedding model load (~1.5 s of the first wave) and the first touch of the
+  corpora; the 2.5 s limit refers to the warm pool (facades live 300 s TTL).
 - **Outliers.** Two corpora have inflated `lexvec` (`iya.ru` 32.8 GB,
   `176.99.5.35` 29.4 GB); `iya.ru` also has a silent stale lock of a foreign MCP
   process. Not a property of the hub — a finding for the owner.
@@ -131,7 +157,9 @@ executor; fresh corpus `stale=false`, stale corpus `stale=true` with the reason
 and a limits note; section 11: a slow check does not hold the answer past the
 budget, no `budget_exhausted`, a fast corpus is proven while a slow one is not);
 `tests/test_exclude_defaults.py` 29/29 (section 6: compiled pattern set equals
-the per-pattern loop); `tests/test_facade_pool.py` 26/26;
+the per-pattern loop); `tests/test_glossary_terms.py` 40/40 (section 8:
+glossary parse cached per process — same object, edit re-parsed, error not
+sticky, different paths are separate entries); `tests/test_facade_pool.py` 26/26;
 `tests/test_embedder_shared.py` 19/19; `tests/test_status_snapshot_cheap.py`
 20/20 (median 1.27 ms); `tests/test_mcp_concurrent.py` 15/15 in the slice-2 run
 (two-agent and non-blocking properties hold; the 300 ms timing threshold
