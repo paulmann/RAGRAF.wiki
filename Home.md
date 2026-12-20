@@ -17,6 +17,8 @@
 > - **Global community reports.** A search classified as `global` carries top-level community reports (`communities_global`, level 2 of 3, enterprise `community-hierarchy`) — see [38 · Communities Global](38-Communities-Global).
 > - **Entity and relation descriptions.** Document-graph extraction asks for a `description` next to the mandatory `quote`; additive columns with catch-up migration; prompt `docgraph-v2` — see [39 · Entity Descriptions](39-Entity-Descriptions).
 
+> **Also ready (after 0.29.0).** The answer says what reached the prompt: `served_context` in the envelope and in the call journal (`usage_call.served_context`) — rank and score of every hit before truncation, `in_prompt` and `cut` (`passages`/`max_passages`/`prompt_chars`) — see [40 · Served-Context Journal](40-Served-Context-Journal).
+
 > **New in 0.28.0.** Fact TTL classes and corpus inlets — see [35 · Fact TTL Classes](35-Fact-TTL-Classes), [36 · Code-Docs Inlets](36-Code-Docs-Split).
 
 > **New in 0.27.0.** Fact recall ranking, graph ranking and term map auto-expansion — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking), [33 · Graph Ranking](33-Graph-Ranking), [32 · Term Map Auto](32-Term-Map-Auto).

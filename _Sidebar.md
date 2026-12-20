@@ -46,6 +46,7 @@
 - [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub)
 - [38 · Communities in Global Search](38-Communities-Global)
 - [39 · Entity Descriptions](39-Entity-Descriptions)
+- [40 · Served-Context Journal](40-Served-Context-Journal)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
