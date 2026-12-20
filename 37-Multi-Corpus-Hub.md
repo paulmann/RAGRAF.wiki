@@ -1,7 +1,8 @@
 # 37 · Multi-Corpus Hub — one call across many corpora, one model for the process
 
 > Idea `multi-corpus-hub`, 9/10; implemented by the 11.12.2026 assignment;
-> acceptance measured on 19.12.2026 (three `fanout` fixes in the same pass). The
+> acceptance measured on 19.12.2026 (three `fanout` fixes in the same pass);
+> slice 4 (20.12.2026) moved the freshness check out of the search threads. The
 > notes go to the next release. Document `docs/03_implementation/MULTI-CORPUS-HUB.md`.
 
 ## What is in the product
@@ -49,6 +50,39 @@
    with the reason; 54 corpora with `check_stale=True` — **4.28 s**, 12 not
    consulted.
 
+## Slice 4 — freshness check outside the search pool (20.12.2026)
+
+Measured on the same set the same day: `check_stale=True` took **5.60 s** against
+the 4 s budget and left **12** corpora in `not_consulted` (`budget_exhausted`).
+Profile (`.work/profile-qc.py`): freshness costs ~4.1 s in total over the set
+(`rdpmon` 1.1 s, `GIT` 0.9 s, `a.batteryservice.ru` 0.5 s); on the 8 sticky
+threads the `crc32` binding put the heavy corpora into one thread, so the queue
+behind it never started. And the walk itself was the slow part: `glob_match`
+called once per pattern per file — 967,363 calls on one tree (1.25 s of 2.35 s
+under profiler).
+
+Done:
+
+1. `util.matches_any` / `util.prune_dir` compile the whole pattern set into ONE
+   regex with a group per pattern (cached per set; `util.py:287`, `:307`,
+   `:319`, `:339`). Alternation is tried left to right, so "first match" is the
+   same one; equivalence to the per-pattern loop is pinned by
+   `tests/test_exclude_defaults.py` section 6. One tree's walk: **2.35 → 1.23 s**
+   under profiler.
+2. `fanout.py:479` — `_FreshnessRun`: the check runs in daemon threads outside
+   the sticky pool, in parallel with the search; a corpus is queued ONLY after
+   its search succeeded (a `no_index` corpus — the 6.4 s `sysadministrator.ru`
+   walk — is never checked); the queue closes at the deadline, so tails do not
+   outlive the call. An unfinished check is `stale=true` with a budget reason
+   and the corpus keeps its hits; `stale=false` only on a matching fingerprint.
+
+| | before | after |
+|---|---|---|
+| `check_stale=True`, 54 corpora | 5.60 s | **4.02 s** (`used_ms` 4016) |
+| `budget_exhausted` | 12 | **0** |
+| `not_consulted` total | 13 | **2** (missing root, `no_index`) |
+| checks decided by the deadline | — | 49 of 52 (3 honest `stale=true` by budget) |
+
 ## Acceptance measured on 19.12.2026
 
 Set: 54 corpora with a revision and an existing root; five corpora over 5 GB are
@@ -65,14 +99,14 @@ alone takes 21–34 s.
 | all corpora open (process working set) | ≤ 1.2 GB | 897.4 MB (631 MB after warm-up, +266 MB for 54 facades) | yes |
 | second `index_status` (snapshot) | ≤ 5 ms | 0.48 ms median | yes |
 | unknown corpus bait | in `not_consulted` | `unknown_corpus` | yes |
-| `check_stale=True` (default), 54 corpora, 4 s budget | — | 4.28 s, 12 in `not_consulted` (`budget_exhausted`) | nearly in budget |
+| `check_stale=True` (default), 54 corpora, 4 s budget | — | **4.02 s** (slice 4; was 4.28–5.60 s), `budget_exhausted` **0** (was 12) | yes |
 
 ## Boundaries named by numbers
 
-- **`check_stale=True` — 4.28 s on 54 corpora, budget 4 s exhausted on 12.**
-  The fingerprint walk costs ~5.4 s sequentially over 53 corpora; on 8 sticky
-  threads the `crc32` binding is uneven, so the busiest thread gets ~2.5 s plus
-  the 1.8 s search. There is NO full file rescan inside the fan-out any more:
+- **`check_stale=True` — 4.02 s on 54 corpora at a 4 s budget (slice 4).**
+  Search (1.84 s) and the cheap fingerprint check run in parallel; by the
+  deadline 49 checks of 52 are decided, three report `stale=true` with a budget
+  reason and keep their hits. There is NO full file rescan inside the fan-out:
   `stale=true` means "freshness NOT proven by the fingerprint"; the exact check
   and reason come from the corpus's `op_freshness`. A fresh corpus by
   fingerprint is `stale=false`.
@@ -90,11 +124,14 @@ alone takes 21–34 s.
 
 ## Checks
 
-`tests/test_fanout.py` 40/40 (RRF, own revisions, `not_consulted`, failure
+`tests/test_fanout.py` 48/48 (RRF, own revisions, `not_consulted`, failure
 isolation, budget, determinism, `context`; `workers=1` with a factory runs in
 the calling thread; a single target with `workers=1` goes through the sticky
 executor; fresh corpus `stale=false`, stale corpus `stale=true` with the reason
-and a limits note); `tests/test_facade_pool.py` 26/26;
+and a limits note; section 11: a slow check does not hold the answer past the
+budget, no `budget_exhausted`, a fast corpus is proven while a slow one is not);
+`tests/test_exclude_defaults.py` 29/29 (section 6: compiled pattern set equals
+the per-pattern loop); `tests/test_facade_pool.py` 26/26;
 `tests/test_embedder_shared.py` 19/19; `tests/test_status_snapshot_cheap.py`
 20/20 (median 1.27 ms); `tests/test_mcp_concurrent.py` 15/15 in the slice-2 run
 (two-agent and non-blocking properties hold; the 300 ms timing threshold
