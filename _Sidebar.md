@@ -44,6 +44,7 @@
 - [35 · Fact TTL Classes](35-Fact-TTL-Classes)
 - [36 · Code-Docs Inlets](36-Code-Docs-Split)
 - [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub)
+- [38 · Communities in Global Search](38-Communities-Global)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
