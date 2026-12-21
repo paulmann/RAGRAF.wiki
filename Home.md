@@ -8,16 +8,15 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-121%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.29.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.30.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.29.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.30.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **New in 0.29.0 — three additions and two federated-search fixes.**
-> - **Multi-corpus hub.** Federated search across 54 corpora on 8 threads: 1.83 s warm, one embedding model per process, per-thread facade pool, cheap fingerprint freshness (4.3 s), cold fan-out 3.15 s; queue deadline keeps the 4 s budget — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub).
-> - **Global community reports.** A search classified as `global` carries top-level community reports (`communities_global`, level 2 of 3, enterprise `community-hierarchy`) — see [38 · Communities Global](38-Communities-Global).
-> - **Entity and relation descriptions.** Document-graph extraction asks for a `description` next to the mandatory `quote`; additive columns with catch-up migration; prompt `docgraph-v2` — see [39 · Entity Descriptions](39-Entity-Descriptions).
+> **New in 0.30.0 — one addition and one tooling fix.**
+> - **Served-context journal.** The answer says what reached the prompt: `served_context` in the envelope and in the call journal (`usage_call.served_context`) — rank and score of every hit before truncation, `in_prompt` and `cut` (`passages`/`max_passages`/`prompt_chars`) — see [40 · Served-Context Journal](40-Served-Context-Journal).
+> - **Cycle guard sees another RAGRAF run in the same tree.** `foreign_active()` reads fresh active runs of other writer tasks (the ideas cycle, the release task) or unlabelled sessions in this workspace; read-only tasks and silent runs are ignored.
 
-> **Also ready (after 0.29.0).** The answer says what reached the prompt: `served_context` in the envelope and in the call journal (`usage_call.served_context`) — rank and score of every hit before truncation, `in_prompt` and `cut` (`passages`/`max_passages`/`prompt_chars`) — see [40 · Served-Context Journal](40-Served-Context-Journal).
+> **New in 0.29.0.** Multi-corpus hub, global community reports and entity descriptions — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub), [38 · Communities Global](38-Communities-Global), [39 · Entity Descriptions](39-Entity-Descriptions).
 
 > **New in 0.28.0.** Fact TTL classes and corpus inlets — see [35 · Fact TTL Classes](35-Fact-TTL-Classes), [36 · Code-Docs Inlets](36-Code-Docs-Split).
 
