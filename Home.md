@@ -22,6 +22,8 @@
 
 > **New in 0.29.0.** Multi-corpus hub, global community reports and entity descriptions — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub), [38 · Communities Global](38-Communities-Global), [39 · Entity Descriptions](39-Entity-Descriptions).
 
+> **Also ready (after 0.30.0).** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
+
 > **New in 0.28.0.** Fact TTL classes and corpus inlets — see [35 · Fact TTL Classes](35-Fact-TTL-Classes), [36 · Code-Docs Inlets](36-Code-Docs-Split).
 
 > **New in 0.27.0.** Fact recall ranking, graph ranking and term map auto-expansion — see [34 · Fact Recall Ranking](34-Fact-Recall-Ranking), [33 · Graph Ranking](33-Graph-Ranking), [32 · Term Map Auto](32-Term-Map-Auto).
