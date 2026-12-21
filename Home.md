@@ -16,6 +16,10 @@
 > - **Served-context journal.** The answer says what reached the prompt: `served_context` in the envelope and in the call journal (`usage_call.served_context`) — rank and score of every hit before truncation, `in_prompt` and `cut` (`passages`/`max_passages`/`prompt_chars`) — see [40 · Served-Context Journal](40-Served-Context-Journal).
 > - **Cycle guard sees another RAGRAF run in the same tree.** `foreign_active()` reads fresh active runs of other writer tasks (the ideas cycle, the release task) or unlabelled sessions in this workspace; read-only tasks and silent runs are ignored.
 
+> **Also ready (after 0.30.0).** Answer scenario strata: rubric scenarios carry
+> a closed-list stratum and the summary reports pass share, failed ids and reasons
+> per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
+
 > **New in 0.29.0.** Multi-corpus hub, global community reports and entity descriptions — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub), [38 · Communities Global](38-Communities-Global), [39 · Entity Descriptions](39-Entity-Descriptions).
 
 > **New in 0.28.0.** Fact TTL classes and corpus inlets — see [35 · Fact TTL Classes](35-Fact-TTL-Classes), [36 · Code-Docs Inlets](36-Code-Docs-Split).
