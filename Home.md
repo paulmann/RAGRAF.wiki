@@ -8,21 +8,17 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-121%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.30.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.31.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.30.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.31.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **New in 0.30.0 — one addition and one tooling fix.**
-> - **Served-context journal.** The answer says what reached the prompt: `served_context` in the envelope and in the call journal (`usage_call.served_context`) — rank and score of every hit before truncation, `in_prompt` and `cut` (`passages`/`max_passages`/`prompt_chars`) — see [40 · Served-Context Journal](40-Served-Context-Journal).
-> - **Cycle guard sees another RAGRAF run in the same tree.** `foreign_active()` reads fresh active runs of other writer tasks (the ideas cycle, the release task) or unlabelled sessions in this workspace; read-only tasks and silent runs are ignored.
+> **New in 0.31.0 — two additions.**
+> - **Fact quality bench.** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
+> - **Answer scenario strata.** Rubric scenarios carry a closed-list stratum and the summary reports pass share, failed ids and reasons per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
 
-> **Also ready (after 0.30.0).** Answer scenario strata: rubric scenarios carry
-> a closed-list stratum and the summary reports pass share, failed ids and reasons
-> per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
+> **New in 0.30.0.** Served-context journal and a cycle guard that sees other RAGRAF runs — see [40 · Served-Context Journal](40-Served-Context-Journal).
 
 > **New in 0.29.0.** Multi-corpus hub, global community reports and entity descriptions — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub), [38 · Communities Global](38-Communities-Global), [39 · Entity Descriptions](39-Entity-Descriptions).
-
-> **Also ready (after 0.30.0).** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
 
 > **New in 0.28.0.** Fact TTL classes and corpus inlets — see [35 · Fact TTL Classes](35-Fact-TTL-Classes), [36 · Code-Docs Inlets](36-Code-Docs-Split).
 
