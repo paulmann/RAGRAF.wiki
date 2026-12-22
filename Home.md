@@ -12,6 +12,8 @@
 
 > **What the counts describe.** The figures on this wiki describe the release **0.31.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
+> **Also ready (after 0.31.0).** Fact supersession: `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
+
 > **New in 0.31.0 — two additions.**
 > - **Fact quality bench.** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
 > - **Answer scenario strata.** Rubric scenarios carry a closed-list stratum and the summary reports pass share, failed ids and reasons per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
