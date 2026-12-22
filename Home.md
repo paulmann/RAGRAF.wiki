@@ -16,6 +16,11 @@
 > - **Fact quality bench.** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
 > - **Answer scenario strata.** Rubric scenarios carry a closed-list stratum and the summary reports pass share, failed ids and reasons per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
 
+> **Also ready (after 0.31.0).** Flaky vs regression: a flipped case is blocked
+> first, then classified by reruns (deterministic fail = regression, 0-1 of 3 =
+> flaky with an owner; quarantine only after classification, as debt) — see
+> [43 · Flaky vs Regression](43-Flaky-Classification).
+
 > **New in 0.30.0.** Served-context journal and a cycle guard that sees other RAGRAF runs — see [40 · Served-Context Journal](40-Served-Context-Journal).
 
 > **New in 0.29.0.** Multi-corpus hub, global community reports and entity descriptions — see [37 · Multi-Corpus Hub](37-Multi-Corpus-Hub), [38 · Communities Global](38-Communities-Global), [39 · Entity Descriptions](39-Entity-Descriptions).

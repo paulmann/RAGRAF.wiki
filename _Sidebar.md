@@ -49,6 +49,7 @@
 - [40 · Served-Context Journal](40-Served-Context-Journal)
 - [41 · Answer Scenario Strata](41-Answer-Scenario-Strata)
 - [42 · Fact Quality Bench](42-Fact-Quality-Bench)
+- [43 · Flaky vs Regression](43-Flaky-Classification)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
