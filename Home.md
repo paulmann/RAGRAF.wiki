@@ -14,6 +14,8 @@
 
 > **Also ready (after 0.31.0).** Fact supersession: `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
 
+> **Also ready (after 0.31.0).** Fact export and physical erasure: `fact_export` returns every version and source; `fact_erase` deletes rows, history and FTS with a reason, a scope, `confirm=True`, a backup in `.ragraf/backups/` and an audit note (admin scope only); `forget` stays soft — see [45 · Fact Export and Erase](45-Fact-Export-Erase).
+
 > **New in 0.31.0 — two additions.**
 > - **Fact quality bench.** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
 > - **Answer scenario strata.** Rubric scenarios carry a closed-list stratum and the summary reports pass share, failed ids and reasons per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
