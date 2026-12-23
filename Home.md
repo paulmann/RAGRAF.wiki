@@ -6,24 +6,18 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-121%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-114%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.31.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![MCP tools](https://img.shields.io/badge/MCP-125%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-118%20operations-success)](04-Operations-Reference)
+[![Version](https://img.shields.io/badge/version-0.32.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.31.0**: **114 operations**, **121 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `1bfaad2e8393` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.32.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f8c76f04d9d` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **Also ready (after 0.31.0).** Fact supersession: `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
+> **New in 0.32.0 — three additions.**
+> - **Fact export and physical erasure.** `fact_export` returns every version and source; `fact_erase` deletes rows, history and FTS with a reason, a scope, `confirm=True`, a backup in `.ragraf/backups/` and an audit note (admin scope only); `forget` stays soft — see [45 · Fact Export and Erase](45-Fact-Export-Erase).
+> - **Fact supersession.** `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
+> - **Flaky vs regression.** A flipped case is blocked first, then classified by reruns (deterministic fail = regression, 0–1 of 3 = flaky with an owner; quarantine only after classification, as debt) — see [43 · Flaky vs Regression](43-Flaky-Classification).
 
-> **Also ready (after 0.31.0).** Fact export and physical erasure: `fact_export` returns every version and source; `fact_erase` deletes rows, history and FTS with a reason, a scope, `confirm=True`, a backup in `.ragraf/backups/` and an audit note (admin scope only); `forget` stays soft — see [45 · Fact Export and Erase](45-Fact-Export-Erase).
-
-> **New in 0.31.0 — two additions.**
-> - **Fact quality bench.** A golden set and metrics for the facts memory: `bench/facts_eval.yaml` — 40 questions of four families (recall@3, as-of accuracy, changes over a period, tag relations), source share, contradictions caught before the answer and token cost — see [42 · Fact Quality Bench](42-Fact-Quality-Bench).
-> - **Answer scenario strata.** Rubric scenarios carry a closed-list stratum and the summary reports pass share, failed ids and reasons per stratum — see [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
-
-> **Also ready (after 0.31.0).** Flaky vs regression: a flipped case is blocked
-> first, then classified by reruns (deterministic fail = regression, 0-1 of 3 =
-> flaky with an owner; quarantine only after classification, as debt) — see
-> [43 · Flaky vs Regression](43-Flaky-Classification).
+> **New in 0.31.0.** Fact quality bench and answer scenario strata — see [42 · Fact Quality Bench](42-Fact-Quality-Bench), [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
 
 > **New in 0.30.0.** Served-context journal and a cycle guard that sees other RAGRAF runs — see [40 · Served-Context Journal](40-Served-Context-Journal).
 
