@@ -51,6 +51,7 @@
 - [42 · Fact Quality Bench](42-Fact-Quality-Bench)
 - [43 · Flaky vs Regression](43-Flaky-Classification)
 - [44 · Fact Supersession](44-Fact-Supersession)
+- [46 · Ensure Missing Index](46-Ensure-Missing-Index)
 - [45 · Fact Export and Erase](45-Fact-Export-Erase)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 

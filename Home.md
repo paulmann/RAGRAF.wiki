@@ -12,6 +12,11 @@
 
 > **What the counts describe.** The figures on this wiki describe the release **0.32.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f8c76f04d9d` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
+> **Also ready (after 0.32.0).** Ensure no longer calls a deleted index
+> «actual»: `storage_gap` checks graph/lexvec stores and a ready revision; a
+> missing index forces a full rebuild and `--no-index` returns an error — see
+> [46 · Ensure Missing Index](46-Ensure-Missing-Index).
+
 > **New in 0.32.0 — three additions.**
 > - **Fact export and physical erasure.** `fact_export` returns every version and source; `fact_erase` deletes rows, history and FTS with a reason, a scope, `confirm=True`, a backup in `.ragraf/backups/` and an audit note (admin scope only); `forget` stays soft — see [45 · Fact Export and Erase](45-Fact-Export-Erase).
 > - **Fact supersession.** `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
