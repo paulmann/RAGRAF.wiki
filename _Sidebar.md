@@ -53,6 +53,7 @@
 - [44 · Fact Supersession](44-Fact-Supersession)
 - [46 · Ensure Missing Index](46-Ensure-Missing-Index)
 - [45 · Fact Export and Erase](45-Fact-Export-Erase)
+- [47 · AB Journal V2](47-AB-Journal-V2)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
