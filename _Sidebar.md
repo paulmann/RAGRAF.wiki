@@ -55,6 +55,7 @@
 - [45 · Fact Export and Erase](45-Fact-Export-Erase)
 - [47 · AB Journal V2](47-AB-Journal-V2)
 - [48 · Ensure Entry Config](48-Ensure-Entry-Config)
+- [49 · Passage from Outline](49-Passage-Outline)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
