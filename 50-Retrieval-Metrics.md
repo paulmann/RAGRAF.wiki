@@ -54,9 +54,9 @@ catches a retrieval change on the same revision, equal metrics → «без
 agrees with the files; live integration: `suite(ops=facade)` returns both
 layers and the digest matches the run without `ops`.
 
-Live run on rev-2117: code — context_relevance 0.145, evidence_recall 0.781,
-faithfulness 0.549 (16 questions); documents — context_relevance 0.5,
-evidence_recall 1.0, faithfulness 1.0 (6 questions). Low code CR is honest:
+Live run on rev-2121 (25.12.2026): code — context_relevance 0.145,
+evidence_recall 0.781, faithfulness 0.575 (16 questions); documents —
+context_relevance 0.4, evidence_recall 1.0, faithfulness 1.0 (6 questions). Low code CR is honest:
 top-5 hits are often documents and other files; some `eval.yaml` definition
 lines have drifted from the code, so definition ER matches the symbol by the
 gold file rather than the old line.
