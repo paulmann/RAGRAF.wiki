@@ -12,6 +12,8 @@
 
 > **What the counts describe.** The figures on this wiki describe the release **0.32.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f8c76f04d9d` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
+> **Also ready (after 0.33.0).** Retrieval metrics on provenance (RAGAs-style, no LLM judge): Context Relevance, Evidence Recall, Faithfulness on both code and document layers, closed into quality-loop as a `retrieval` block (excluded from digest, `quality_diff` reports changes) — see [50 · Retrieval Metrics](50-Retrieval-Metrics).
+
 > **Also ready (after 0.33.0).** Outline passages: a Markdown/JSON section that fits is one passage with a file-line address and an importance estimate (`chunk_map.importance`), bigger units split by subheadings and lines — see [49 · Passage from Outline](49-Passage-Outline).
 
 > **Also ready (after 0.32.0).** `ensure <directory>` no longer fails with ConfigError on a broken registry entry: a YAML is resolved by root/category/project name, the entry is repaired and named in notes, and without a candidate `ensure` returns an error naming the broken value (never an exception); `Catalog.register` stores only a file — see [48 · Ensure Entry Config](48-Ensure-Entry-Config).
