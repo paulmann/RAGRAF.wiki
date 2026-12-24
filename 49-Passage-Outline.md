@@ -20,7 +20,7 @@ estimate.
 
 - **Markdown** (`reader="text"`, `.md`/`.markdown`): ATX headings `#`..`######`
   outside ```/~~~ fences build a section tree. A section that fits the section
-  budget (`docchunk.BUDGETS["section"]` — 1200 tokens → 5040 chars) and 120
+  budget (`docchunk.BUDGETS["section"][0]` — 500 tokens → 2100 chars) and 120
   lines is one passage with address `path:start-end` (heading line included).
   A big section is split by subheadings; its own preamble is a passage when at
   least 3 lines, otherwise it is prepended to the first subheading passage
@@ -50,6 +50,16 @@ estimate.
   NULL. `ChunkRec.importance: float | None = None`.
 
 ## Measured (24.12.2026)
+
+§4a on this tree (CONBAT unchanged: C# 10/10, @1 7, @3 9, @5 10, rank 1.6;
+A/B VER_label rank 1, DischargePolicy rank 1, invented 0): RAGRAF outline
+passages — `mode=code` 8/10 (@3 5, @5 8, mean rank 3.25; base 0.21.0 8/10;
+before this change on the same tree 7/10, R06 rose from 0 to rank 5);
+`mode=auto` 6/10 (@5 4, mean 4.67) vs 6/10 before the change on the same
+tree (mean 3.5): same found questions, R05/R07/R09 ranks dropped (bigger doc
+passages rank higher); the auto shortfall vs base 7/10 predates this change
+(measured without outline: 6/10). Passage budget tested at 1200 and 300
+tokens — found questions the same; 500 is the section target minimum.
 
 `tests/test_outline_passages.py` 47/47: small Markdown/JSON → one passage;
 Markdown sections → addresses, label «H1 › H2 › H3», importance levels, line
