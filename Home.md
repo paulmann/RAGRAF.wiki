@@ -8,27 +8,18 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-125%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-118%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.32.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.34.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.32.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3f8c76f04d9d` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.34.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `d755c035b7da` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **Also ready (after 0.33.0).** Retrieval metrics on provenance (RAGAs-style, no LLM judge): Context Relevance, Evidence Recall, Faithfulness on both code and document layers, closed into quality-loop as a `retrieval` block (excluded from digest, `quality_diff` reports changes) — see [50 · Retrieval Metrics](50-Retrieval-Metrics).
+> **New in 0.34.0 — three additions.**
+> - **Retrieval metrics on provenance.** RAGAs-style, no LLM judge: Context Relevance, Evidence Recall, Faithfulness on both code and document layers, closed into quality-loop as a `retrieval` block (excluded from digest, `quality_diff` reports changes) — see [50 · Retrieval Metrics](50-Retrieval-Metrics).
+> - **Outline passages.** A Markdown/JSON section that fits is one passage with a file-line address and an importance estimate (`chunk_map.importance`), bigger units split by subheadings and lines — see [49 · Passage from Outline](49-Passage-Outline).
+> - **Round 2 A/B follow-up.** Honest `dead_code` classification, exact-first `symbol`, and a complete measurement journal (`args_digest`, `phase_source`, `query_id_conformance`, `ab_metrics.py`, stricter `ab_audit.py`).
 
-> **Also ready (after 0.33.0).** Outline passages: a Markdown/JSON section that fits is one passage with a file-line address and an importance estimate (`chunk_map.importance`), bigger units split by subheadings and lines — see [49 · Passage from Outline](49-Passage-Outline).
+> **New in 0.33.0.** A/B follow-up: 13 ideas from the MD.Viewer.Windows run, including skill/CLI help/telemetry sync, light corpus profile and size estimate, duplicate-name share by source, read-only freshness, pre-index excludes, isolated test gate sessions, and `ensure` fixes — see [46 · Ensure Missing Index](46-Ensure-Missing-Index), [47 · AB Journal V2](47-AB-Journal-V2), [48 · Ensure Entry Config](48-Ensure-Entry-Config).
 
-> **Also ready (after 0.32.0).** `ensure <directory>` no longer fails with ConfigError on a broken registry entry: a YAML is resolved by root/category/project name, the entry is repaired and named in notes, and without a candidate `ensure` returns an error naming the broken value (never an exception); `Catalog.register` stores only a file — see [48 · Ensure Entry Config](48-Ensure-Entry-Config).
-
-> **Also ready (after 0.32.0).** A/B v2 journal: `phase`, `query_id`, `accepted`, `hits`, `exit` in `usage_call`/`usage_session`; every CLI command journaled; `journal_completeness`, ts-boundary snapshot and the `ab_audit.py` gate — see [47 · AB Journal V2](47-AB-Journal-V2).
-
-> **Also ready (after 0.32.0).** Ensure no longer calls a deleted index
-> «actual»: `storage_gap` checks graph/lexvec stores and a ready revision; a
-> missing index forces a full rebuild and `--no-index` returns an error — see
-> [46 · Ensure Missing Index](46-Ensure-Missing-Index).
-
-> **New in 0.32.0 — three additions.**
-> - **Fact export and physical erasure.** `fact_export` returns every version and source; `fact_erase` deletes rows, history and FTS with a reason, a scope, `confirm=True`, a backup in `.ragraf/backups/` and an audit note (admin scope only); `forget` stays soft — see [45 · Fact Export and Erase](45-Fact-Export-Erase).
-> - **Fact supersession.** `fact_supersede` requires a reason and takes `valid_to`, history stores `superseded_by`, a high-confidence contradiction on a close predicate requires a reason, and `fact_contradictions` lists conflicting pairs with provenance — see [44 · Fact Supersession](44-Fact-Supersession).
-> - **Flaky vs regression.** A flipped case is blocked first, then classified by reruns (deterministic fail = regression, 0–1 of 3 = flaky with an owner; quarantine only after classification, as debt) — see [43 · Flaky vs Regression](43-Flaky-Classification).
+> **New in 0.32.0.** Fact export and physical erasure, fact supersession, flaky vs regression — see [45 · Fact Export and Erase](45-Fact-Export-Erase), [44 · Fact Supersession](44-Fact-Supersession), [43 · Flaky vs Regression](43-Flaky-Classification).
 
 > **New in 0.31.0.** Fact quality bench and answer scenario strata — see [42 · Fact Quality Bench](42-Fact-Quality-Bench), [41 · Answer Scenario Strata](41-Answer-Scenario-Strata).
 
