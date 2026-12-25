@@ -57,7 +57,8 @@
 - [48 · Ensure Entry Config](48-Ensure-Entry-Config)
 - [49 · Passage from Outline](49-Passage-Outline)
 - [50 · Retrieval Metrics](50-Retrieval-Metrics)
-- [51 · Registry vs Index](51-Registry-Index-Consistency)
+- [51 · Registry Index Consistency](51-Registry-Index-Consistency)
+- [52 · Answer Cache Rev Bound](52-Answer-Cache-Rev-Bound)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
