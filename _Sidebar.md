@@ -59,6 +59,7 @@
 - [50 · Retrieval Metrics](50-Retrieval-Metrics)
 - [51 · Registry Index Consistency](51-Registry-Index-Consistency)
 - [52 · Answer Cache Rev Bound](52-Answer-Cache-Rev-Bound)
+- [53 · Visual Evidence Crop](53-Visual-Evidence-Crop)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations

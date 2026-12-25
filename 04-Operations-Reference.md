@@ -2,7 +2,7 @@
 
 *The complete list of RAGRAF facade operations: edition, what each one answers, the parameters it takes and where its answer stops.*
 
-There are exactly **93 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `6298a2597658` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
+There are exactly **94 facade operations** — a fixed set. There is no graph query language, and none is planned: instead of a free-form "ask anything", the agent picks an operation from the list, and the answer carries a `file:line` address, the kind of evidence and the boundaries. The list below is built from the product code (`src/ragraf/facade.py`), so the names and the count match what is installed on your machine. The same measurement has a fingerprint: `3cb8055c3f28` — `python tools/surface_gen.py --check` prints it next to the counts, and a different value means a different surface, not a typo.
 
 An operation name is what you pass to the CLI (`ragraf query <operation>`) and what follows `ragraf_` in the MCP tool name. The edition next to a name is the licence level that opens the operation: `community` works without a licence, `pro` and `enterprise` require a signed file.
 
@@ -78,6 +78,7 @@ The document layer: fragment address, structure, markup validation, scan recogni
 | Operation | Edition | What it answers | Parameters |
 |---|---|---|---|
 | [`doc_search`](op-doc_search) | community | Search across document chunks: the fact, its address, its provenance | `query`, `limit`, `kind`, `doc` |
+| [`doc_crop`](op-doc_crop) | enterprise | Visual evidence crop of a document: PDF page (around a found quote), Excel sheet range, slide, Word table | `locator`, `quote`, `dpi`, `inline` |
 | [`doc_get`](op-doc_get) | community | Text by document address, with provenance: from the index or from disk | `locator`, `with_provenance`, `asof` |
 | [`doc_status`](op-doc_status) | community | State of the document layer: statuses, reasons, budgets | `doc_id` |
 | [`doc_validate`](op-doc_validate) | community | Checking the integrity of the chunking: a verdict, not an impression | `doc_id` |

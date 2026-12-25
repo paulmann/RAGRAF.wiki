@@ -1,6 +1,6 @@
 # Operations A–Z
 
-All **93** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
+All **94** operations of the facade, alphabetically. Each name links to its own page; the same operations grouped by task are on [04 · Operations reference](04-Operations-Reference).
 
 | Operation | Group | Edition | MCP | CLI | What it answers |
 |---|---|---|---|---|---|
@@ -30,6 +30,7 @@ All **93** operations of the facade, alphabetically. Each name links to its own 
 | [`dependents`](op-dependents) | [Provenance and staleness](04-Operations-Reference#provenance-and-staleness) | pro | yes | yes | What relied on a fact: direct and transitive dependencies along the edges |
 | [`diff`](op-diff) | [Code graph](04-Operations-Reference#code-graph) | community | yes | yes | P2-1. What changed between revisions: files, symbols, edges, regressions |
 | [`doc_asof`](op-doc_asof) | [Provenance and staleness](04-Operations-Reference#provenance-and-staleness) | pro | yes | yes | Search across documents valid on a date (the validity interval) |
+| [`doc_crop`](op-doc_crop) | [Documents](04-Operations-Reference#documents) | enterprise | yes | yes | Visual evidence crop: PDF page around a quote, Excel sheet range, slide, Word table |
 | [`doc_get`](op-doc_get) | [Documents](04-Operations-Reference#documents) | community | yes | yes | Text by document address, with provenance: from the index or from disk |
 | [`doc_ocr`](op-doc_ocr) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | State of the OCR capability and the decision for one particular file |
 | [`doc_relations`](op-doc_relations) | [Documents](04-Operations-Reference#documents) | pro | yes | yes | Document links through shared entities: addresses on both sides |

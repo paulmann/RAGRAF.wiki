@@ -6,13 +6,15 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PowerShell 7.6+](https://img.shields.io/badge/PowerShell-7.6%2B-5391FE?logo=powershell&logoColor=white)](https://aka.ms/pwsh)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
-[![MCP tools](https://img.shields.io/badge/MCP-125%20tools-8A2BE2)](06-MCP-Integration)
-[![Facade ops](https://img.shields.io/badge/facade-118%20operations-success)](04-Operations-Reference)
+[![MCP tools](https://img.shields.io/badge/MCP-126%20tools-8A2BE2)](06-MCP-Integration)
+[![Facade ops](https://img.shields.io/badge/facade-119%20operations-success)](04-Operations-Reference)
 [![Version](https://img.shields.io/badge/version-0.34.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.34.0**: **118 operations**, **125 tools**, **28 subcommands**, **87 data formats** and **33 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `d755c035b7da` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.34.0**: **119 operations**, **126 tools**, **28 subcommands**, **87 data formats** and **34 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3cb8055c3f28` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
 > **Also ready (after 0.34.0).** Answer cache bound to the index revision and the build: key (op, args, rev_id, code_fingerprint), hit returns the stored envelope byte-identically without model/search, reindex invalidates the cache, `cache {hit, key_rev, age_s, exact_only}` — see [52 · Answer Cache Rev Bound](52-Answer-Cache-Rev-Bound).
+
+> **Also ready (after 0.34.0).** Visual evidence of a document: `doc_crop` returns a PNG crop at the same document-layer address — a PDF page (around a found quote), an Excel sheet range (recorded cell bounds), a slide, a Word table; crop in `.ragraf/crops/`, Enterprise capability `visual-evidence` — see [53 · Visual Evidence Crop](53-Visual-Evidence-Crop).
 
 > **Also ready (after 0.34.0).** Registry vs index: `ensure` checks the registry
 > entry against the actual graph revision and reports `catalog_mismatch` (never
