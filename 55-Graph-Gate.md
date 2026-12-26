@@ -61,6 +61,15 @@ to run than the flat search (41 vs 365 ms); on a single fact the gate keeps the
 graph out and flat search gives top-1 4/4; a summary gets the named community
 channel instead of an edge walk.
 
+## Along the way: `mode=code` candidate pool
+
+The §4a base caught a neighbouring defect: `search mode=code` fetched only
+`limit*3` candidates before the material filter, so documents about the same
+words crowded the code out (R10 returned 2 hits instead of 3). `mode=code` now
+uses the chunk-kind filter's pool (`max(limit*20, 200)`): RAGRAF `code` found
+8/10 → 9/10 (R08 found, R10 back at rank 3), `auto` unchanged (6/10, mean
+4.83); check `tests/test_search_code_fetch.py` (6 properties).
+
 ## Surface and contract
 
 New parameter `entity` on `route_question` (facade, CLI `--entity`, MCP schema
