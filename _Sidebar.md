@@ -62,6 +62,7 @@
 - [53 · Visual Evidence Crop](53-Visual-Evidence-Crop)
 - [54 · Answer Budget](54-Answer-Budget)
 - [55 · Graph Gate](55-Graph-Gate)
+- [56 · Fact Observations](56-Fact-Observations)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
