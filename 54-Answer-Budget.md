@@ -20,10 +20,10 @@ return `budget {limit, used, truncated, reason}` with the result:
 
 | Operation | Ceiling | Measured max | Measured mean | Normal call of the set |
 |---|---:|---:|---:|---|
-| `search` | 5000 | 4830 | 3690 | `op_search(query)` — limit 20 |
+| `search` | 5000 | 4775 | 3644 | `op_search(query)` — limit 20 |
 | `symbol` | 1000 | 527 | 322 | `op_symbol(name)` — limit 20 |
 | `code` | 1500 | 1280 | 561 | `op_code(name)` — limit 5 |
-| `callers` | 3500 | 3436 | 1344 | `op_callers(fqn)` — limit 200 |
+| `callers` | 3500 | 3435 | 1344 | `op_callers(fqn)` — limit 200 |
 | `live_read` | 6000 | 5592 | 4330 | `op_live_read(path)` — 400-line window |
 
 Ceilings are **measured, not eyeballed**: `tools/measure_answer_budget.py`
