@@ -63,6 +63,7 @@
 - [54 · Answer Budget](54-Answer-Budget)
 - [55 · Graph Gate](55-Graph-Gate)
 - [56 · Fact Observations](56-Fact-Observations)
+- [57 · Input Source Journal](57-Input-Source-Journal)
 - [21 · Interpreter & Dependencies](21-Interpreter-and-Dependencies)
 
 ### 🔩 Operations
