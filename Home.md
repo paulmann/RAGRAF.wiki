@@ -8,26 +8,17 @@
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](https://github.com/paulmann/RAGRAF/blob/main/LICENSE)
 [![MCP tools](https://img.shields.io/badge/MCP-126%20tools-8A2BE2)](06-MCP-Integration)
 [![Facade ops](https://img.shields.io/badge/facade-119%20operations-success)](04-Operations-Reference)
-[![Version](https://img.shields.io/badge/version-0.34.0-informational)](https://github.com/paulmann/RAGRAF/releases)
+[![Version](https://img.shields.io/badge/version-0.35.0-informational)](https://github.com/paulmann/RAGRAF/releases)
 
-> **What the counts describe.** The figures on this wiki describe the release **0.34.0**: **119 operations**, **126 tools**, **28 subcommands**, **87 data formats** and **34 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `3cb8055c3f28` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
+> **What the counts describe.** The figures on this wiki describe the release **0.35.0**: **119 operations**, **126 tools**, **28 subcommands**, **87 data formats** and **34 capabilities** (community, pro and enterprise; a Pro licence opens 19). Every one of them is read from the code by `tools/surface_gen.py`, and the surface fingerprint `ef63997a1f16` is the digest of the same measurement — if your build prints a different one, the tree is not this one. The fingerprint did not change from 0.13.0 to 0.13.18: the surface itself did not change, while the tests and the checks around it did.
 
-> **Also ready (after 0.34.0).** Answer cache bound to the index revision and the build: key (op, args, rev_id, code_fingerprint), hit returns the stored envelope byte-identically without model/search, reindex invalidates the cache, `cache {hit, key_rev, age_s, exact_only}` — see [52 · Answer Cache Rev Bound](52-Answer-Cache-Rev-Bound).
+> **New in 0.35.0 — four additions.**
+> - **Answer budget.** Five read operations (`search`, `symbol`, `code`, `callers`, `live_read`) declare a token ceiling (`o200k_base`) and return `budget {limit, used, truncated, reason}`; over the ceiling the answer is cut as a ranked prefix, never in the middle; `--full` lifts the ceiling; ceilings come from measurement — see [54 · Answer Budget](54-Answer-Budget).
+> - **Visual-evidence crop.** `doc_crop` returns a PNG crop at the same document-layer address — a PDF page (around a found quote), an Excel sheet range (recorded cell bounds), a slide, a Word table; crop in `.ragraf/crops/`, Enterprise capability `visual-evidence` — see [53 · Visual Evidence Crop](53-Visual-Evidence-Crop).
+> - **Answer cache bound to revision and build.** Key (op, args, rev_id, code_fingerprint); a hit returns the stored envelope byte-identically without model/search; reindex invalidates the cache; `cache {hit, key_rev, age_s, exact_only}` — see [52 · Answer Cache Rev Bound](52-Answer-Cache-Rev-Bound).
+> - **Registry checked against the index.** `ensure` compares the registry entry with the actual graph revision and reports `catalog_mismatch` (never cancelling indexing); `catalog` shows last run date/trigger and `context` compares registry revision with disk — see [51 · Registry Index Consistency](51-Registry-Index-Consistency).
 
-> **Also ready (after 0.34.0).** Visual evidence of a document: `doc_crop` returns a PNG crop at the same document-layer address — a PDF page (around a found quote), an Excel sheet range (recorded cell bounds), a slide, a Word table; crop in `.ragraf/crops/`, Enterprise capability `visual-evidence` — see [53 · Visual Evidence Crop](53-Visual-Evidence-Crop).
-
-> **Also ready (after 0.34.0).** Answer budget: five read operations (`search`, `symbol`, `code`, `callers`, `live_read`) declare a token ceiling (`o200k_base`) and return `budget {limit, used, truncated, reason}`; over the ceiling the answer is cut as a ranked prefix, never in the middle; `--full` lifts the ceiling; ceilings come from `tools/measure_answer_budget.py` — see [54 · Answer Budget](54-Answer-Budget).
-
-> **Also ready (after 0.34.0).** Registry vs index: `ensure` checks the registry
-> entry against the actual graph revision and reports `catalog_mismatch` (never
-> cancelling indexing); `catalog` shows last run date/trigger and `context`
-> compares registry revision with disk — see
-> [51 · Registry vs Index](51-Registry-Index-Consistency).
-
-> **New in 0.34.0 — three additions.**
-> - **Retrieval metrics on provenance.** RAGAs-style, no LLM judge: Context Relevance, Evidence Recall, Faithfulness on both code and document layers, closed into quality-loop as a `retrieval` block (excluded from digest, `quality_diff` reports changes) — see [50 · Retrieval Metrics](50-Retrieval-Metrics).
-> - **Outline passages.** A Markdown/JSON section that fits is one passage with a file-line address and an importance estimate (`chunk_map.importance`), bigger units split by subheadings and lines — see [49 · Passage from Outline](49-Passage-Outline).
-> - **Round 2 A/B follow-up.** Honest `dead_code` classification, exact-first `symbol`, and a complete measurement journal (`args_digest`, `phase_source`, `query_id_conformance`, `ab_metrics.py`, stricter `ab_audit.py`).
+> **New in 0.34.0.** Retrieval metrics, outline passages, round 2 A/B follow-up — see [50 · Retrieval Metrics](50-Retrieval-Metrics), [49 · Passage from Outline](49-Passage-Outline).
 
 > **New in 0.33.0.** A/B follow-up: 13 ideas from the MD.Viewer.Windows run, including skill/CLI help/telemetry sync, light corpus profile and size estimate, duplicate-name share by source, read-only freshness, pre-index excludes, isolated test gate sessions, and `ensure` fixes — see [46 · Ensure Missing Index](46-Ensure-Missing-Index), [47 · AB Journal V2](47-AB-Journal-V2), [48 · Ensure Entry Config](48-Ensure-Entry-Config).
 
