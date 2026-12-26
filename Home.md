@@ -16,6 +16,8 @@
 
 > **Also ready (after 0.34.0).** Visual evidence of a document: `doc_crop` returns a PNG crop at the same document-layer address — a PDF page (around a found quote), an Excel sheet range (recorded cell bounds), a slide, a Word table; crop in `.ragraf/crops/`, Enterprise capability `visual-evidence` — see [53 · Visual Evidence Crop](53-Visual-Evidence-Crop).
 
+> **Also ready (after 0.34.0).** Answer budget: five read operations (`search`, `symbol`, `code`, `callers`, `live_read`) declare a token ceiling (`o200k_base`) and return `budget {limit, used, truncated, reason}`; over the ceiling the answer is cut as a ranked prefix, never in the middle; `--full` lifts the ceiling; ceilings come from `tools/measure_answer_budget.py` — see [54 · Answer Budget](54-Answer-Budget).
+
 > **Also ready (after 0.34.0).** Registry vs index: `ensure` checks the registry
 > entry against the actual graph revision and reports `catalog_mismatch` (never
 > cancelling indexing); `catalog` shows last run date/trigger and `context`
